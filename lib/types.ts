@@ -1,4 +1,4 @@
-export type ProjectStatusKey = "production" | "testing" | "showcase";
+export type ProjectStatusKey = "production" | "demo" | "showcase" | "client";
 
 export type ProjectMeta = {
   slug: string;
@@ -6,10 +6,12 @@ export type ProjectMeta = {
   name: string;
   statusKey: ProjectStatusKey;
   stack: readonly string[];
-  image: string;
+  /** Omit when there is no public screenshot: the card shows the name and stack instead. */
+  image?: string;
   liveHref?: string;
+  /** Public repositories only: a private one returns 404 to visitors. */
   repoHref?: string;
-  year: string;
+  year?: string;
 };
 
 export type DifferentialKey =

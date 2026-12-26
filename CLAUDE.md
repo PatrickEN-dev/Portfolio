@@ -73,6 +73,9 @@ i18n/
   routing.ts          # locales + defaults
   navigation.ts       # Link/redirect/usePathname/useRouter
   request.ts          # async messages loader
+tests/
+  unit/               # content checks (vitest)
+  e2e/                # browser smoke (playwright)
 messages/             # pt.json (source of truth) + en.json + es.json
 middleware.ts         # next-intl middleware
 public/
@@ -129,7 +132,11 @@ npm run dev        # http://localhost:3000  (default locale at /, en at /en, es 
 npm run build
 npm run lint
 npm run typecheck  # tsc --noEmit
+npm test           # vitest: content parity across locales, data references, files, links
+npm run test:e2e   # playwright smoke on 3 locales (needs `npm run build` first)
 ```
+
+`tests/unit/content.test.ts` fails when a locale misses a key, or quotes different numbers or dates. A new `repoHref` must be public and added to `PUBLIC_REPOS` there. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs everything on pull requests.
 
 ## Responsive strategy
 
@@ -144,7 +151,7 @@ Mobile-first, single breakpoint cascade: base → `sm:` (640) → `md:` (768) �
 
 ## Deploy
 
-Vercel, zero config. The repo is already wired for Vercel via `next` defaults. Domain target: `patrickengela.com`.
+Vercel, zero config. The repo is already wired for Vercel via `next` defaults. Domain target: `patrickendev.com`.
 
 ## Reference docs
 

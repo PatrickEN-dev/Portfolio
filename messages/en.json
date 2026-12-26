@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "Patrick Almeida · Portfolio",
-    "description": "Full Stack Developer with 4+ years in FinTechs, CRMs and multi-tenant SaaS in production. TypeScript, Next.js, NestJS, .NET and Python. Available for contract or full-time, remote or hybrid.",
-    "ogTitle": "Patrick Almeida · Full Stack Developer & Software Architect",
-    "ogDescription": "Systems designed as products, built to scale. 4+ years in FinTechs, CRMs and multi-tenant SaaS platforms in production, with active paying clients."
+    "title": "Patrick Almeida · Full Stack Engineer",
+    "description": "Full Stack Engineer with 4+ years in fintech, CRM and SaaS. TypeScript, React, Next.js, Node.js, Python and AI agents. Remote from Brazil on US hours, as a contractor, via EOR or full-time.",
+    "ogTitle": "Patrick Almeida · Full Stack Engineer (TypeScript, React, Node.js, Python, AI)",
+    "ogDescription": "Cut infrastructure costs by 93%, took instant-payment confirmation from 5s to 0.9s, and built tenant isolation for a CRM used by 200+ companies."
   },
   "ui": {
     "downloadCV": "Download CV",
@@ -21,42 +21,42 @@
     "close": "Close"
   },
   "hero": {
-    "eyebrow": "Software Engineer & Architect",
+    "eyebrow": "Full Stack Engineer",
     "h1Line1": "Systems designed",
     "h1Line2": "as products,",
     "h1Line3": "built",
     "h1Line4": "to scale.",
-    "subtitle": "Node.js full stack with a focus on back-end and microservices architecture. Work in FinTechs, CRMs and multi-tenant SaaS in production.",
-    "techList": "TypeScript · Next.js · NestJS · .NET · Python · Azure DevOps · AWS"
+    "subtitle": "I cut infrastructure costs by 93% and payment confirmation from 5s to 0.9s, and I build AI agents. Remote, on US hours.",
+    "techList": "TypeScript · React · Next.js · Node.js · NestJS · Python · AWS · RAG"
   },
   "about": {
     "eyebrow": "About",
-    "bioBefore": "I'm a full stack developer with over four years of experience. I grew from Junior to Mid-Level in a corporate environment and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
+    "bioBefore": "I'm a full stack developer with over four years of experience. I was promoted at a CRM used by 200+ companies and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
     "bioHighlight": "real production",
     "bioAfter": ", with the robustness that environment demands.",
     "summaryLabel": "Open to opportunities",
-    "summaryFocus": "Node.js back-end, architecture and production systems.",
+    "summaryFocus": "Full stack product work, payments and AI features.",
     "summaryDomain1": "FinTech",
     "summaryDomain2": "SaaS",
     "summaryDomain3": "CRM",
     "summaryStackLabel": "Core stack",
-    "summaryWorkModel": "Contract or Full-time · Remote or Hybrid",
+    "summaryWorkModel": "Contractor, EOR or Full-time · Remote",
     "fichaCargo": "Role",
     "fichaDominios": "Domains",
     "fichaModelo": "Work model",
     "fichaLocalizacao": "Location",
     "fichaIdiomas": "Languages",
     "fichaFormacao": "Education",
-    "valueCargo": "Software Engineer & Architect",
+    "valueCargo": "Full Stack Engineer",
     "valueSpecialty1": "Back-end",
     "valueSpecialty2": "Front-end",
     "valueSpecialty3": "Full Stack",
     "valueDominios": "FinTech · SaaS · CRM",
-    "valueModelo": "Contract or Full-time · Remote or Hybrid",
-    "valueLocalizacao": "Botucatu — SP · Brazil",
-    "valueIdiomas": "Portuguese (Native) · English (Advanced)",
-    "valueIdiomasCert": "C2 Proficient Certificate — EF SET",
-    "valueFormacao": "Bachelor in Systems Analysis and Development",
+    "valueModelo": "Contractor, EOR or Full-time · Remote",
+    "valueLocalizacao": "Botucatu, Brazil (UTC-3) · US Eastern overlap",
+    "valueIdiomas": "Portuguese (Native) · English (Advanced, daily use with a US team)",
+    "valueIdiomasCert": "EF SET English certificate",
+    "valueFormacao": "Technologist Degree in Systems Analysis and Development",
     "valueFormacaoInst": "Estácio · Completed Jul/2024",
     "valueFormacao2": "Full Stack Web Development",
     "valueFormacao2Inst": "Kenzie Academy",
@@ -65,29 +65,34 @@
     "statYears": "years of experience",
     "statClients": "active paying clients",
     "statFintechs": "FinTechs on my résumé",
-    "statSaas": "SaaS in production"
+    "statSaas": "SaaS products built"
   },
   "projects": {
-    "eyebrow": "In production",
+    "eyebrow": "Selected work",
     "title": "Projects",
     "intro": "3 SaaS products of my own · 4 active paying clients",
     "status": {
       "production": "In production",
-      "testing": "In testing",
-      "showcase": "Showcase"
+      "showcase": "Showcase",
+      "client": "Client project",
+      "demo": "Live demo"
     },
     "items": {
+      "advIa": {
+        "tagline": "Multi-agent AI system for law firms. Seven orchestrated agents draft and review contracts, monitor changes in Brazilian legislation and answer questions based on a national legislation database.",
+        "metric": "7 orchestrated AI agents"
+      },
       "coldmail": {
         "tagline": "B2B SaaS platform for large-scale cold mailing with automated domain warming, analytical conversion funnel dashboard and intelligent lead scoring by temperature. Includes campaign management, templates, LinkedIn integration and scheduled outreach.",
         "metric": "3 recurring paying clients in production"
       },
       "btBarber": {
-        "tagline": "Multi-tenant SaaS system for barbershops with three specialized interfaces: client for online booking, barber for schedule management and admin for operations management. Includes integrated e-commerce module for product sales, ratings system and scheduling calendar.",
-        "metric": "1 active client · 3 in onboarding"
+        "tagline": "Multi-tenant SaaS for barbershops with three interfaces: customers book online, barbers manage their schedule and owners run the shop. Includes a product store with card and Pix payments through Stripe. The interface is in Portuguese.",
+        "metric": "Double booking blocked by the database"
       },
       "bancoAgil": {
-        "tagline": "Conversational banking assistant with four specialized agents covering triage, credit analysis, currency exchange and financial profiling. The conversation runs on a deterministic state machine: the LLM interprets language, but never decides a credit limit.",
-        "metric": "4 specialized agents"
+        "tagline": "Conversational banking assistant with four specialized agents for triage, credit analysis, currency exchange and financial profiling. A deterministic state machine runs the conversation: the LLM interprets language, but never decides a credit limit. The interface is in Portuguese, with one-click demo customers; the first load can take about a minute.",
+        "metric": "312 back-end tests · 84% coverage"
       }
     }
   },
@@ -99,23 +104,24 @@
     "items": {
       "paytheory": {
         "company": "Pay Theory",
-        "role": "QA & DevOps Engineer (Contract)",
-        "period": "Jul/2026 — present",
+        "role": "Software Engineer (Contract)",
+        "period": "May/2026 — present",
         "bullets": [
-          "US payments-infrastructure FinTech (payments-as-a-service) for software platforms.",
-          "Release quality and reliability: E2E and integration test automation over serverless services on AWS.",
-          "CI/CD pipelines and AI agents applied to engineering and testing workflows in a regulated environment.",
-          "Working 100% in English with a US-distributed team."
+          "US payments-infrastructure fintech (payments-as-a-service) for software platforms.",
+          "Built the GitHub Actions/AWS pipeline that automates testing and deploys, and cut its run time from 1h to 28 min.",
+          "Own the Playwright E2E and integration suite for Checkout and Partner Portal in CI/CD; built 5 AI agents for testing.",
+          "Working 100% in English with a US-based team."
         ]
       },
       "sttart": {
-        "company": "Sttart Pay — Financial Movements",
-        "role": "Full Stack Developer, Mid-Level (Contract)",
+        "company": "Sttart Pay",
+        "role": "Full Stack Developer (Contract)",
         "period": "Feb/2026 — Jul/2026",
         "bullets": [
-          "FinTech for financial transactions: PIX, TED, card processing and USDT (crypto) operations.",
-          "Python back-end services on AWS Lambda; CI/CD on Azure DevOps in a regulated environment.",
-          "Focus on transaction validation, retry with backoff, observability and core security."
+          "Fintech for Pix (Brazil's instant payments), wire transfers, POS terminals and USDT.",
+          "Moved the platform from Lovable to own servers and AWS Lambda with 2 other engineers, cutting infrastructure costs by 93%.",
+          "Cut Pix confirmation from 5s to 0.9s by moving to idempotent provider-webhook confirmation.",
+          "Took part in the on-call rotation, diagnosing and fixing production payment incidents."
         ]
       },
       "freelancer": {
@@ -130,18 +136,18 @@
       },
       "datacrazy": {
         "company": "CRM Datacrazy",
-        "role": "Full Stack Developer, Junior → Mid-Level (Contract)",
-        "period": "Feb/2023 — Feb/2026",
+        "role": "Full Stack Developer (Contract)",
+        "period": "Dec/2022 — Feb/2026",
         "bullets": [
-          "Promoted to Mid-Level in 2025 for consistent delivery and technical merit, after 3 years at the company.",
-          "Microservices with DDD and SOLID; bounded contexts and separation of concerns in Node.js/NestJS and C# .NET APIs.",
-          "REST/Webhook integrations with WhatsApp Business and Instagram Graph API; multi-tenant CRM support.",
-          "CI/CD pipelines on Docker, Kubernetes, GitHub Actions and Azure DevOps; staging environment with smoke tests."
+          "Built multi-tenant isolation (tenant_id + PostgreSQL Row-Level Security) for a CRM used by 200+ companies.",
+          "Co-built a RAG-based AI support agent that qualifies leads, opens tickets and hands off to a human.",
+          "Shipped NestJS and C# .NET microservices (DDD, SOLID) and React/Next.js interfaces for the WhatsApp and Instagram inbox.",
+          "Promoted to mid-level in 2025; onboarded and reviewed code for 3 junior developers."
         ]
       },
       "fcs": {
         "company": "FCS — Fluxo de Caixa Simples (AR Digital Labs)",
-        "role": "Full Stack Developer, Junior (Contract)",
+        "role": "Full Stack Developer (Contract)",
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech for SMB financial management, with cash flow, reconciliation and reporting.",
@@ -237,6 +243,6 @@
       "GitHub": "GitHub"
     },
     "footer": "© 2026 Patrick Almeida",
-    "footerRight": "Software Engineer & Architect"
+    "footerRight": "Full Stack Engineer"
   }
 }

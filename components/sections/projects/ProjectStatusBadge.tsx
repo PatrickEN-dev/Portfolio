@@ -3,8 +3,9 @@ import { cn } from "@/lib/utils";
 
 const DOT_CLASS: Record<ProjectStatusKey, string> = {
   production: "bg-emerald-600",
-  testing: "bg-caramel",
+  demo: "bg-caramel",
   showcase: "bg-warmgray",
+  client: "bg-emerald-600",
 };
 
 type Props = {

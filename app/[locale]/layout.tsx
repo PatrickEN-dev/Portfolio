@@ -10,7 +10,7 @@ import MotionProvider from "@/components/providers/MotionProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import "../globals.css";
 
-const SITE_URL = "https://patrickengela.com";
+const SITE_URL = "https://patrickendev.com";
 
 const OG_LOCALE: Record<string, string> = {
   pt: "pt_BR",

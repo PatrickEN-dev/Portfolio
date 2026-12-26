@@ -49,8 +49,12 @@ export default function ProjectCard({
 
       <div className={cn(reversed && "md:order-1")}>
         <div className="font-mono text-label-xs uppercase text-ink-soft mb-3 flex items-center gap-3">
-          <span>{project.year}</span>
-          <span className="h-px w-6 bg-ink-soft/40" />
+          {project.year && (
+            <>
+              <span>{project.year}</span>
+              <span className="h-px w-6 bg-ink-soft/40" />
+            </>
+          )}
           <span>
             {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>

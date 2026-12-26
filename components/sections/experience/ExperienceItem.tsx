@@ -105,7 +105,12 @@ export default function ExperienceItem({
             </span>
           )}
         </h3>
-        <div className="mt-2 flex flex-wrap items-center gap-2 md:gap-2.5">
+        <div
+          className={cn(
+            "mt-2 flex flex-wrap items-center gap-2 md:gap-2.5",
+            !reversed && "md:justify-end"
+          )}
+        >
           <span className="font-mono text-[0.65rem] uppercase tracking-widest text-caramel">
             {role}
           </span>

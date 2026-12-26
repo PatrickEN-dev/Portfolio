@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "Patrick Almeida · Portfólio",
-    "description": "Desenvolvedor Full Stack com mais de 4 anos em FinTechs, CRMs e SaaS multi-tenant em produção. TypeScript, Next.js, NestJS, .NET e Python. Disponível para PJ ou CLT, remoto ou híbrido.",
-    "ogTitle": "Patrick Almeida · Full Stack Developer & Arquiteto de Software",
-    "ogDescription": "Sistemas pensados como produto, construídos para escalar. 4+ anos em FinTechs, CRMs e plataformas SaaS multi-tenant em produção, com clientes pagantes ativos."
+    "title": "Patrick Almeida · Desenvolvedor Full Stack",
+    "description": "Desenvolvedor Full Stack com mais de 4 anos em fintech, CRM e SaaS. TypeScript, React, Next.js, Node.js, Python e agentes de IA. Disponível para PJ ou CLT, remoto ou híbrido.",
+    "ogTitle": "Patrick Almeida · Desenvolvedor Full Stack (TypeScript, React, Node.js, Python, IA)",
+    "ogDescription": "Reduzi custos de infraestrutura em 93%, levei a confirmação de Pix de 5s para 0,9s e construí o isolamento de tenants de um CRM usado por mais de 200 empresas."
   },
   "ui": {
     "downloadCV": "Baixar CV",
@@ -21,21 +21,21 @@
     "close": "Fechar"
   },
   "hero": {
-    "eyebrow": "Engenheiro & Arquiteto de Software",
+    "eyebrow": "Desenvolvedor Full Stack",
     "h1Line1": "Sistemas pensados",
     "h1Line2": "como produto,",
     "h1Line3": "construídos",
     "h1Line4": "para escalar.",
-    "subtitle": "Full stack Node.js, com foco em back-end e arquitetura de microserviços. Atuação em FinTechs, CRMs e SaaS multi-tenant em produção.",
-    "techList": "TypeScript · Next.js · NestJS · .NET · Python · Azure DevOps · AWS"
+    "subtitle": "Reduzi custos de infraestrutura em 93% e a confirmação de pagamento de 5s para 0,9s, e construo agentes de IA. Atuação em fintechs, CRMs e SaaS.",
+    "techList": "TypeScript · React · Next.js · Node.js · NestJS · Python · AWS · RAG"
   },
   "about": {
     "eyebrow": "Sobre",
-    "bioBefore": "Sou desenvolvedor full stack há mais de quatro anos. Cresci de Júnior a Pleno em ambiente corporativo e construí três SaaS próprios, com clientes pagantes ativos. Meu foco é construir sistemas preparados para ",
+    "bioBefore": "Sou desenvolvedor full stack há mais de quatro anos. Fui promovido em um CRM usado por mais de 200 empresas e construí três SaaS próprios, com clientes pagantes ativos. Meu foco é construir sistemas preparados para ",
     "bioHighlight": "produção real",
     "bioAfter": ", com a robustez que esse ambiente exige.",
     "summaryLabel": "Aberto a oportunidades",
-    "summaryFocus": "Back-end Node.js, arquitetura e sistemas em produção.",
+    "summaryFocus": "Produto full stack, pagamentos e recursos de IA.",
     "summaryDomain1": "FinTech",
     "summaryDomain2": "SaaS",
     "summaryDomain3": "CRM",
@@ -47,15 +47,15 @@
     "fichaLocalizacao": "Localização",
     "fichaIdiomas": "Idiomas",
     "fichaFormacao": "Formação",
-    "valueCargo": "Engenheiro & Arquiteto de Software",
+    "valueCargo": "Desenvolvedor Full Stack",
     "valueSpecialty1": "Back-end",
     "valueSpecialty2": "Front-end",
     "valueSpecialty3": "Full Stack",
     "valueDominios": "FinTech · SaaS · CRM",
     "valueModelo": "PJ ou CLT · Remoto ou Híbrido",
     "valueLocalizacao": "Botucatu — SP · Brasil",
-    "valueIdiomas": "Português (Nativo) · Inglês (Avançado)",
-    "valueIdiomasCert": "Certificado C2 Proficient — EF SET",
+    "valueIdiomas": "Português (Nativo) · Inglês (Avançado, uso diário com time dos EUA)",
+    "valueIdiomasCert": "Certificado de inglês EF SET",
     "valueFormacao": "Análise e Desenvolvimento de Sistemas",
     "valueFormacaoInst": "Estácio · Concluído Jul/2024",
     "valueFormacao2": "Desenvolvimento Web Full Stack",
@@ -65,29 +65,34 @@
     "statYears": "anos de experiência",
     "statClients": "clientes pagantes ativos",
     "statFintechs": "FinTechs no currículo",
-    "statSaas": "SaaS em produção"
+    "statSaas": "SaaS construídos"
   },
   "projects": {
-    "eyebrow": "Em produção",
+    "eyebrow": "Projetos selecionados",
     "title": "Projetos",
     "intro": "3 SaaS próprios · 4 clientes pagantes ativos",
     "status": {
       "production": "Em produção",
-      "testing": "Em testes",
-      "showcase": "Showcase"
+      "showcase": "Showcase",
+      "client": "Projeto de cliente",
+      "demo": "Demo online"
     },
     "items": {
+      "advIa": {
+        "tagline": "Sistema de IA multiagente para escritórios de advocacia. Sete agentes orquestrados redigem e revisam contratos, monitoram mudanças na legislação brasileira e respondem dúvidas com base em um banco nacional de legislação.",
+        "metric": "7 agentes de IA orquestrados"
+      },
       "coldmail": {
         "tagline": "Plataforma SaaS B2B de cold mailing em larga escala com aquecimento automático de domínios, dashboard analítico de funil de conversão e classificação inteligente de leads por temperatura. Inclui gestão de campanhas, templates, integração com LinkedIn e disparos agendados.",
         "metric": "3 clientes pagantes em produção"
       },
       "btBarber": {
-        "tagline": "Sistema SaaS multi-tenant para barbearias com três interfaces especializadas: cliente para agendamento online, barbeiro para gestão da agenda e administrador para gestão da operação. Inclui módulo de e-commerce integrado para venda de produtos, sistema de avaliações e calendário de horários.",
-        "metric": "1 cliente em operação · 3 em onboarding"
+        "tagline": "SaaS multi-tenant para barbearias com três interfaces: clientes agendam online, barbeiros gerenciam a agenda e donos administram a operação. Inclui loja de produtos com pagamento por cartão e Pix via Stripe.",
+        "metric": "Reserva dupla bloqueada pelo banco de dados"
       },
       "bancoAgil": {
         "tagline": "Assistente bancário conversacional com quatro agentes especializados em triagem, análise de crédito, câmbio e perfil financeiro. A conversa roda sobre uma máquina de estados determinística: o LLM interpreta linguagem, mas nunca decide um valor de crédito.",
-        "metric": "4 agentes especializados"
+        "metric": "312 testes no back-end · 84% de cobertura"
       }
     }
   },
@@ -99,28 +104,29 @@
     "items": {
       "paytheory": {
         "company": "Pay Theory",
-        "role": "QA & DevOps Engineer (PJ)",
-        "period": "Jul/2026 — atual",
+        "role": "Software Engineer (PJ)",
+        "period": "Mai/2026 — atual",
         "bullets": [
           "FinTech americana de infraestrutura de pagamentos (payments-as-a-service) para plataformas de software.",
-          "Qualidade e confiabilidade de releases: automação de testes E2E e de integração sobre serviços serverless na AWS.",
-          "Pipelines de CI/CD e agentes de IA aplicados aos fluxos de engenharia e testes em ambiente regulado.",
-          "Trabalho 100% em inglês com time distribuído nos Estados Unidos."
+          "Construí o pipeline em GitHub Actions/AWS que automatiza testes e deploys e reduzi o tempo de execução de 1h para 28 min.",
+          "Responsável pela suíte Playwright de testes E2E e de integração do Checkout e do Partner Portal no CI/CD; criei 5 agentes de IA para testes.",
+          "Trabalho 100% em inglês com time nos Estados Unidos."
         ]
       },
       "sttart": {
-        "company": "Sttart Pay — Movimentos Financeiros",
-        "role": "Full Stack Pleno (PJ)",
+        "company": "Sttart Pay",
+        "role": "Desenvolvedor Full Stack (PJ)",
         "period": "Fev/2026 — Jul/2026",
         "bullets": [
-          "FinTech de movimentações financeiras: PIX, TED, maquininhas e operações com USDT (cripto).",
-          "Serviços back-end em Python sobre AWS Lambda; CI/CD com Azure DevOps em ambiente regulado.",
-          "Foco em validações de transação, retry com backoff, observabilidade e segurança do core financeiro."
+          "FinTech de Pix, TED, maquininhas e operações com USDT.",
+          "Migrei a plataforma do Lovable para servidores próprios e AWS Lambda com outros 2 engenheiros, reduzindo custos de infraestrutura em 93%.",
+          "Reduzi a confirmação de Pix de 5s para 0,9s ao adotar confirmação idempotente por webhook do provedor.",
+          "Participei do plantão de produção, diagnosticando e corrigindo incidentes de pagamento."
         ]
       },
       "freelancer": {
         "company": "Freelancer / Autônomo",
-        "role": "Full Stack (PJ)",
+        "role": "Desenvolvedor Full Stack (PJ)",
         "period": "Mai/2024 — atual",
         "bullets": [
           "Atuação fim-a-fim em SaaS próprios, do zero ao deploy: requisitos, arquitetura, banco de dados, publicação na Vercel/AWS e manutenção contínua.",
@@ -130,18 +136,18 @@
       },
       "datacrazy": {
         "company": "CRM Datacrazy",
-        "role": "Full Stack Júnior → Pleno (PJ)",
-        "period": "Fev/2023 — Fev/2026",
+        "role": "Desenvolvedor Full Stack (PJ)",
+        "period": "Dez/2022 — Fev/2026",
         "bullets": [
-          "Promovido a Pleno em 2025 por consistência de entrega e mérito técnico, após 3 anos na empresa.",
-          "Microserviços com DDD e SOLID; bounded contexts e separação de responsabilidades nas APIs em Node.js/NestJS e C# .NET.",
-          "Integrações REST/Webhook com WhatsApp Business e Instagram Graph API; suporte a múltiplos tenants do CRM.",
-          "Pipelines de CI/CD em Docker, Kubernetes, GitHub Actions e Azure DevOps; ambiente de staging com smoke tests."
+          "Construí o isolamento multi-tenant (tenant_id + Row-Level Security no PostgreSQL) de um CRM usado por mais de 200 empresas.",
+          "Cocriei um agente de atendimento com IA e RAG que qualifica leads, abre tickets e transfere para um humano.",
+          "Entreguei microserviços em NestJS e C# .NET (DDD, SOLID) e interfaces em React/Next.js para a caixa de entrada de WhatsApp e Instagram.",
+          "Promovido a Pleno em 2025; fiz onboarding e code review de 3 desenvolvedores juniores."
         ]
       },
       "fcs": {
         "company": "FCS — Fluxo de Caixa Simples (AR Digital Labs)",
-        "role": "Full Stack Júnior (PJ)",
+        "role": "Desenvolvedor Full Stack (PJ)",
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech de gestão financeira empresarial para PMEs, com fluxo de caixa, conciliação e relatórios.",
@@ -237,6 +243,6 @@
       "GitHub": "GitHub"
     },
     "footer": "© 2026 Patrick Almeida",
-    "footerRight": "Engenheiro & Arquiteto de Software"
+    "footerRight": "Desenvolvedor Full Stack"
   }
 }

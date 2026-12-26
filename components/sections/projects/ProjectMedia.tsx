@@ -34,7 +34,7 @@ export default function ProjectMedia({ project, statusLabel }: Props) {
       </div>
 
       <div className="relative aspect-[16/10] bg-sand">
-        {!imgError ? (
+        {project.image && !imgError ? (
           <Image
             src={project.image}
             alt={`Screenshot ${project.name}`}

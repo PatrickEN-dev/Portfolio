@@ -4,7 +4,7 @@ Site pessoal de **Patrick de Almeida Engela** — Full Stack Developer, 4+ anos 
 
 O repositório é tratado como demonstração técnica: arquitetura, tipagem, performance e i18n produção-ready.
 
-**Live:** [patrickengela.com](https://patrickengela.com) · **CV:** [PT](public/cv/patrick-engela-pt.pdf) · [EN](public/cv/patrick-engela-en.pdf) · [ES](public/cv/patrick-engela-es.pdf)
+**Live:** [patrickendev.com](https://patrickendev.com) · **CV:** [PT](public/cv/patrick-engela-pt.pdf) · [EN](public/cv/patrick-engela-en.pdf) · [ES](public/cv/patrick-engela-es.pdf)
 
 > **For international recruiters —** This is a single-page, scroll-driven portfolio built with Next.js 15 (App Router, RSC), TypeScript strict, Tailwind, Framer Motion and Lenis. Trilingual (PT/EN/ES) via next-intl, light/dark theme, performance-tuned for Chrome on commodity hardware (lerp-mode Lenis, `content-visibility: auto`, IntersectionObserver consolidation). Code is intentionally readable: zero `any`, discriminated unions, server components by default. See engineering decisions below.
 
@@ -33,13 +33,12 @@ O repositório é tratado como demonstração técnica: arquitetura, tipagem, pe
 - **Performance medida, não estimada:**
   - **Lenis em modo `lerp`** com `autoRaf` (mais leve que o modo `duration`). Desligado em pointers coarse — mobile usa scroll nativo, sempre mais fluido em touch.
   - **`ScrollProgress` sem `useSpring`.** Lenis já entrega valores suavizados; o spring duplicava trabalho a cada frame de scroll.
-  - **`CountUp` escreve via `ref.textContent`** — não dispara re-render React por frame de animação.
   - **`content-visibility: auto`** + `contain-intrinsic-size` em todas as sections abaixo da fold (Projects, Experience, Differentials, Skills, ForYou, Contact). Browser pula layout e paint enquanto estão fora da viewport.
   - **IntersectionObservers consolidados** via `staggerChildren` quando filhos entram juntos (AboutFichaTecnica: 6→1, ScenarioPanel: 4→1, ExperienceItem: 2→1 por item).
   - **`BackToTop` via IntersectionObserver** com sentinela em `top:90vh` em vez de listener de scroll — zero trabalho durante scroll.
   - **`transition-[transform,color,...]`** com propriedades específicas em vez de `transition-all` (paint cost menor).
   - **`next/image` em toda imagem**, com `quality` calibrada por uso (Hero 85 + `fetchPriority="high"`, projetos 80 lazy, headshot 80 lazy).
-- **Acessibilidade.** `prefers-reduced-motion` respeitado em Lenis, RevealText, SlideIn, CountUp, ScenarioPanel, BackToTop. Touch targets ≥ 44px em mobile. Safe-areas iOS via `env(safe-area-inset-*)`. `aria-label` em todo chrome flutuante.
+- **Acessibilidade.** `prefers-reduced-motion` respeitado em Lenis, RevealText, SlideIn, ScenarioPanel, BackToTop. Touch targets ≥ 44px em mobile. Safe-areas iOS via `env(safe-area-inset-*)`. `aria-label` em todo chrome flutuante.
 - **Responsividade.** Mobile-first com display type fluido via `clamp()`. Hero stacka em `<md` (portrait acima, conteúdo abaixo). Chrome flutuante (ThemeToggle, LocaleSwitcher, ScrollProgress) com z-index estável em ambos os tamanhos.
 
 ## Estrutura
@@ -49,7 +48,7 @@ app/[locale]/         layout (fonts, providers, metadata) + page (composição)
 components/
   sections/           Hero · About · Projects · Experience · Differentials · Skills · ForYou · Contact
   ui/                 CTAButton, IconCircleButton, SectionEyebrow, RevealText, SlideIn,
-                      ScrollProgress, ThemeToggle, LocaleSwitcher, BackToTop, CountUp
+                      ScrollProgress, ThemeToggle, LocaleSwitcher, BackToTop
   providers/          LenisProvider, ThemeProvider
 lib/
   data.ts             perfil, contatos, stats, experiências, projetos (sem copy)
@@ -74,11 +73,22 @@ npm run dev          # http://localhost:3000 (pt em /, en em /en, es em /es)
 npm run build
 npm run typecheck    # tsc --noEmit
 npm run lint
+npm test             # conteúdo: traduções, dados, arquivos e links
+npm run build && npx playwright install chromium && npm run test:e2e   # navegador, nos 3 idiomas
 ```
+
+## Testes
+
+O site é quase todo conteúdo, então os testes protegem o que um visitante perceberia:
+
+- **Conteúdo (Vitest):** os três idiomas têm as mesmas chaves, números e datas; tudo que `lib/data.ts` referencia existe; nenhum link aponta para repositório privado.
+- **Navegador (Playwright, desktop e celular):** cada idioma abre sem erro no console, o CV baixa, os cards mostram só os links que têm e a imagem de compartilhamento é gerada.
+
+O CI roda lint, tipos, testes e build em todo pull request.
 
 ## Deploy
 
-Vercel, zero config. Static generation por locale via `generateStaticParams`. Domínio: `patrickengela.com`.
+Vercel, zero config. Static generation por locale via `generateStaticParams`. Domínio: `patrickendev.com`.
 
 ## Contato
 

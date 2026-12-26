@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import CountUp from "@/components/ui/CountUp";
 import { stats } from "@/lib/data";
 import { cardClasses } from "@/lib/ui-classes";
 
@@ -15,7 +14,8 @@ export default async function AboutStats() {
         {stats.map((s) => (
           <div key={s.key} className={cardClasses({ padding: "sm", hover: false })}>
             <div className="font-display text-display-md text-caramel tabular-nums leading-none">
-              <CountUp value={s.value} suffix={s.suffix} />
+              {s.value}
+              {s.suffix}
             </div>
             <div className="mt-3 text-sm font-medium text-ink leading-snug">
               {t(`stat${s.key}`)}
