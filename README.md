@@ -73,7 +73,18 @@ npm run dev          # http://localhost:3000 (pt em /, en em /en, es em /es)
 npm run build
 npm run typecheck    # tsc --noEmit
 npm run lint
+npm test             # conteúdo: traduções, dados, arquivos e links
+npm run build && npx playwright install chromium && npm run test:e2e   # navegador, nos 3 idiomas
 ```
+
+## Testes
+
+O site é quase todo conteúdo, então os testes protegem o que um visitante perceberia:
+
+- **Conteúdo (Vitest):** os três idiomas têm as mesmas chaves, números e datas; tudo que `lib/data.ts` referencia existe; nenhum link aponta para repositório privado.
+- **Navegador (Playwright, desktop e celular):** cada idioma abre sem erro no console, o CV baixa, os cards mostram só os links que têm e a imagem de compartilhamento é gerada.
+
+O CI roda lint, tipos, testes e build em todo pull request.
 
 ## Deploy
 
