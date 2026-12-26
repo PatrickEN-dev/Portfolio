@@ -65,7 +65,7 @@
     "statYears": "years of experience",
     "statClients": "active paying clients",
     "statFintechs": "FinTechs on my résumé",
-    "statSaas": "SaaS in production"
+    "statSaas": "SaaS products built"
   },
   "projects": {
     "eyebrow": "Selected work",
@@ -74,7 +74,8 @@
     "status": {
       "production": "In production",
       "showcase": "Showcase",
-      "client": "Client project"
+      "client": "Client project",
+      "demo": "Live demo"
     },
     "items": {
       "advIa": {
@@ -87,7 +88,7 @@
       },
       "btBarber": {
         "tagline": "Multi-tenant SaaS for barbershops with three interfaces: customers book online, barbers manage their schedule and owners run the shop. Includes a product store with card and Pix payments through Stripe. The interface is in Portuguese.",
-        "metric": "1 active client · 3 in onboarding"
+        "metric": "Double booking blocked by the database"
       },
       "bancoAgil": {
         "tagline": "Conversational banking assistant with four specialized agents for triage, credit analysis, currency exchange and financial profiling. A deterministic state machine runs the conversation: the LLM interprets language, but never decides a credit limit. The interface is in Portuguese, with one-click demo customers; the first load can take about a minute.",
