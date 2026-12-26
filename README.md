@@ -4,7 +4,7 @@ Site pessoal de **Patrick de Almeida Engela** — Full Stack Developer, 4+ anos 
 
 O repositório é tratado como demonstração técnica: arquitetura, tipagem, performance e i18n produção-ready.
 
-**Live:** [patrickengela.com](https://patrickengela.com) · **CV:** [PT](public/cv/patrick-engela-pt.pdf) · [EN](public/cv/patrick-engela-en.pdf) · [ES](public/cv/patrick-engela-es.pdf)
+**Live:** [patrickendev.com](https://patrickendev.com) · **CV:** [PT](public/cv/patrick-engela-pt.pdf) · [EN](public/cv/patrick-engela-en.pdf) · [ES](public/cv/patrick-engela-es.pdf)
 
 > **For international recruiters —** This is a single-page, scroll-driven portfolio built with Next.js 15 (App Router, RSC), TypeScript strict, Tailwind, Framer Motion and Lenis. Trilingual (PT/EN/ES) via next-intl, light/dark theme, performance-tuned for Chrome on commodity hardware (lerp-mode Lenis, `content-visibility: auto`, IntersectionObserver consolidation). Code is intentionally readable: zero `any`, discriminated unions, server components by default. See engineering decisions below.
 
@@ -78,7 +78,7 @@ npm run lint
 
 ## Deploy
 
-Vercel, zero config. Static generation por locale via `generateStaticParams`. Domínio: `patrickengela.com`.
+Vercel, zero config. Static generation por locale via `generateStaticParams`. Domínio: `patrickendev.com`.
 
 ## Contato
 

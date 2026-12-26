@@ -44,7 +44,7 @@ const experienceEntries: readonly ExperienceMeta[] = [
     year: "2026",
     current: true,
     location: "usa",
-    stack: ["JavaScript", "TypeScript", "AI Agents", "CI/CD", "AWS"],
+    stack: ["TypeScript", "Playwright", "AI Agents", "GitHub Actions", "AWS"],
   },
 ];
 
@@ -64,6 +64,13 @@ export const experience: readonly ExperienceMeta[] = [...experienceEntries].sort
 
 export const projects: readonly ProjectMeta[] = [
   {
+    slug: "adv-ia",
+    msgKey: "advIa",
+    name: "ADV-IA",
+    statusKey: "client",
+    stack: ["LangGraph", "Anthropic", "RAG", "N8N"],
+  },
+  {
     slug: "coldmail",
     msgKey: "coldmail",
     name: "Coldmail",
@@ -79,7 +86,7 @@ export const projects: readonly ProjectMeta[] = [
     msgKey: "btBarber",
     name: "BT Barber",
     statusKey: "testing",
-    stack: ["Next.js", "NestJS", "AWS S3", "Tailwind"],
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
     image: "/projects/bt-barber.webp",
     liveHref: "https://bt-barber.vercel.app",
     repoHref: "https://github.com/PatrickEN-dev/BT-Barber",
@@ -109,7 +116,7 @@ export const skillsCategories: readonly SkillCategory[] = [
   { key: "data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma", "TypeORM"] },
   { key: "devops", items: ["Docker", "Kubernetes", "GitHub Actions", "Azure DevOps", "AWS", "GCP"] },
   { key: "architecture", items: ["DDD", "SOLID", "Microserviços", "Serverless"] },
-  { key: "ai", items: ["LLMs", "RAG", "Agentes", "N8N"] },
+  { key: "ai", items: ["LLMs", "RAG", "LangGraph", "Agentes", "N8N"] },
 ];
 
 const CV_PATH: Record<AppLocale, string> = {

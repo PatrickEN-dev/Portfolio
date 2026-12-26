@@ -56,7 +56,7 @@
     "valueLocalizacao": "Botucatu — SP · Brasil",
     "valueIdiomas": "Portugués (Nativo) · Inglés (Avanzado)",
     "valueIdiomasCert": "Certificado C2 Proficient — EF SET",
-    "valueFormacao": "Licenciatura en Análisis y Desarrollo de Sistemas",
+    "valueFormacao": "Tecnólogo en Análisis y Desarrollo de Sistemas",
     "valueFormacaoInst": "Estácio · Concluido Jul/2024",
     "valueFormacao2": "Desarrollo Web Full Stack",
     "valueFormacao2Inst": "Kenzie Academy",
@@ -74,9 +74,14 @@
     "status": {
       "production": "En producción",
       "testing": "En pruebas",
-      "showcase": "Showcase"
+      "showcase": "Showcase",
+      "client": "Proyecto para cliente"
     },
     "items": {
+      "advIa": {
+        "tagline": "Sistema de IA multiagente para estudios jurídicos. Siete agentes orquestados redactan y revisan contratos, monitorean cambios en la legislación brasileña y responden dudas a partir de una base nacional de legislación.",
+        "metric": "7 agentes de IA orquestados"
+      },
       "coldmail": {
         "tagline": "Plataforma SaaS B2B de cold mailing a gran escala con calentamiento automático de dominios, dashboard analítico de embudo de conversión y clasificación inteligente de leads por temperatura. Incluye gestión de campañas, plantillas, integración con LinkedIn y envíos programados.",
         "metric": "3 clientes pagantes en producción"

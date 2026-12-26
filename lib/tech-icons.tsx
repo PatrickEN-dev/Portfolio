@@ -25,6 +25,8 @@ import {
   SiGithubactions,
   SiGooglecloud,
   SiOpenai,
+  SiAnthropic,
+  SiStripe,
   SiN8N,
   SiHtml5,
   SiCss,
@@ -68,9 +70,11 @@ const TECH: Record<string, TechSpec> = {
   Redis: { icon: SiRedis, color: "#DC382D" },
   Prisma: { icon: SiPrisma, color: "#2D3748" },
   TypeORM: { icon: TbDatabase, color: "#E83524" },
+  Stripe: { icon: SiStripe, color: "#635BFF" },
   SQL: { icon: TbDatabase, color: "#336791" },
 
   // DevOps & Cloud
+  Playwright: { icon: TbCode, color: "#2EAD33" },
   Docker: { icon: SiDocker, color: "#2496ED" },
   Kubernetes: { icon: SiKubernetes, color: "#326CE5" },
   "GitHub Actions": { icon: SiGithubactions, color: "#2088FF" },
@@ -82,6 +86,8 @@ const TECH: Record<string, TechSpec> = {
 
   // AI & Automation
   OpenAI: { icon: SiOpenai, color: "#412991" },
+  Anthropic: { icon: SiAnthropic, color: "#191919" },
+  LangGraph: { icon: TbBoxModel, color: "#1C3C3C" },
   LLMs: { icon: TbCpu, color: "#8B5E34" },
   RAG: { icon: TbCpu, color: "#8B5E34" },
   Agentes: { icon: TbCpu, color: "#8B5E34" },

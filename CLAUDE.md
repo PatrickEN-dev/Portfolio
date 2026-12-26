@@ -144,7 +144,7 @@ Mobile-first, single breakpoint cascade: base → `sm:` (640) → `md:` (768) �
 
 ## Deploy
 
-Vercel, zero config. The repo is already wired for Vercel via `next` defaults. Domain target: `patrickengela.com`.
+Vercel, zero config. The repo is already wired for Vercel via `next` defaults. Domain target: `patrickendev.com`.
 
 ## Reference docs
 

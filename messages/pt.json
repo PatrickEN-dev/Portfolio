@@ -74,9 +74,14 @@
     "status": {
       "production": "Em produção",
       "testing": "Em testes",
-      "showcase": "Showcase"
+      "showcase": "Showcase",
+      "client": "Projeto de cliente"
     },
     "items": {
+      "advIa": {
+        "tagline": "Sistema de IA multiagente para escritórios de advocacia. Sete agentes orquestrados redigem e revisam contratos, monitoram mudanças na legislação brasileira e respondem dúvidas com base em um banco nacional de legislação.",
+        "metric": "7 agentes de IA orquestrados"
+      },
       "coldmail": {
         "tagline": "Plataforma SaaS B2B de cold mailing em larga escala com aquecimento automático de domínios, dashboard analítico de funil de conversão e classificação inteligente de leads por temperatura. Inclui gestão de campanhas, templates, integração com LinkedIn e disparos agendados.",
         "metric": "3 clientes pagantes em produção"
