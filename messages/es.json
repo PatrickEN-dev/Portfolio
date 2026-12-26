@@ -31,7 +31,7 @@
   },
   "about": {
     "eyebrow": "Sobre mí",
-    "bioBefore": "Soy desarrollador full stack con más de cuatro años de experiencia. Crecí de Junior a Semisenior en entorno corporativo y construí tres SaaS propios, con clientes pagantes activos. Mi foco es construir sistemas preparados para ",
+    "bioBefore": "Soy desarrollador full stack con más de cuatro años de experiencia. Fui promovido en un CRM usado por más de 200 empresas y construí tres SaaS propios, con clientes pagantes activos. Mi foco es construir sistemas preparados para ",
     "bioHighlight": "producción real",
     "bioAfter": ", con la robustez que ese entorno exige.",
     "summaryLabel": "Abierto a oportunidades",
@@ -54,8 +54,8 @@
     "valueDominios": "FinTech · SaaS · CRM",
     "valueModelo": "Contrato o Tiempo completo · Remoto o Híbrido",
     "valueLocalizacao": "Botucatu — SP · Brasil",
-    "valueIdiomas": "Portugués (Nativo) · Inglés (Avanzado)",
-    "valueIdiomasCert": "Certificado C2 Proficient — EF SET",
+    "valueIdiomas": "Portugués (Nativo) · Inglés (Avanzado, uso diario con equipo de EE. UU.)",
+    "valueIdiomasCert": "Certificado de inglés EF SET",
     "valueFormacao": "Tecnólogo en Análisis y Desarrollo de Sistemas",
     "valueFormacaoInst": "Estácio · Concluido Jul/2024",
     "valueFormacao2": "Desarrollo Web Full Stack",
@@ -73,7 +73,6 @@
     "intro": "3 SaaS propios · 4 clientes pagantes activos",
     "status": {
       "production": "En producción",
-      "testing": "En pruebas",
       "showcase": "Showcase",
       "client": "Proyecto para cliente"
     },
@@ -105,7 +104,7 @@
       "paytheory": {
         "company": "Pay Theory",
         "role": "QA & DevOps Engineer (Contrato)",
-        "period": "Jul/2026 — actualidad",
+        "period": "May/2026 — actualidad",
         "bullets": [
           "FinTech estadounidense de infraestructura de pagos (payments-as-a-service) para plataformas de software.",
           "Calidad y confiabilidad de releases: automatización de pruebas E2E y de integración sobre servicios serverless en AWS.",
@@ -135,8 +134,8 @@
       },
       "datacrazy": {
         "company": "CRM Datacrazy",
-        "role": "Full Stack Junior → Semisenior (Contrato)",
-        "period": "Feb/2023 — Feb/2026",
+        "role": "Full Stack Semisenior (Contrato)",
+        "period": "Dic/2022 — Feb/2026",
         "bullets": [
           "Promovido a Semisenior en 2025 por consistencia de entrega y mérito técnico, tras 3 años en la empresa.",
           "Microservicios con DDD y SOLID; bounded contexts y separación de responsabilidades en APIs Node.js/NestJS y C# .NET.",
@@ -146,7 +145,7 @@
       },
       "fcs": {
         "company": "FCS — Fluxo de Caixa Simples (AR Digital Labs)",
-        "role": "Full Stack Junior (Contrato)",
+        "role": "Desarrollador Full Stack (Contrato)",
         "period": "Jun/2024 — Ene/2025",
         "bullets": [
           "FinTech de gestión financiera empresarial para PyMEs, con flujo de caja, conciliación e informes.",

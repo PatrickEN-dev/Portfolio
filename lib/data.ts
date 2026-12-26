@@ -35,7 +35,7 @@ export const stats: readonly StatMeta[] = [
 ];
 
 const experienceEntries: readonly ExperienceMeta[] = [
-  { key: "datacrazy", year: "2023", current: false, stack: ["React", "Next.js", "NestJS", "C# .NET", "Kubernetes"] },
+  { key: "datacrazy", year: "2022", current: false, stack: ["React", "Next.js", "NestJS", "C# .NET", "Kubernetes"] },
   { key: "fcs", year: "2024", current: false, stack: [".NET Core", "React", "AWS Lambda", "SQL"] },
   { key: "freelancer", year: "2024", current: true, stack: ["Next.js", "NestJS", "N8N", "OpenAI"] },
   { key: "sttart", year: "2026", current: false, stack: ["Python", "AWS Lambda", "Azure DevOps"] },
@@ -85,7 +85,7 @@ export const projects: readonly ProjectMeta[] = [
     slug: "bt-barber",
     msgKey: "btBarber",
     name: "BT Barber",
-    statusKey: "testing",
+    statusKey: "production",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Stripe"],
     image: "/projects/bt-barber.webp",
     liveHref: "https://bt-barber.vercel.app",

@@ -31,7 +31,7 @@
   },
   "about": {
     "eyebrow": "About",
-    "bioBefore": "I'm a full stack developer with over four years of experience. I grew from Junior to Mid-Level in a corporate environment and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
+    "bioBefore": "I'm a full stack developer with over four years of experience. I was promoted at a CRM used by 200+ companies and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
     "bioHighlight": "real production",
     "bioAfter": ", with the robustness that environment demands.",
     "summaryLabel": "Open to opportunities",
@@ -54,7 +54,7 @@
     "valueDominios": "FinTech · SaaS · CRM",
     "valueModelo": "Contractor, EOR or Full-time · Remote",
     "valueLocalizacao": "Botucatu, Brazil (UTC-3) · US Eastern overlap",
-    "valueIdiomas": "Portuguese (Native) · English (Daily work with a US team)",
+    "valueIdiomas": "Portuguese (Native) · English (Advanced, daily use with a US team)",
     "valueIdiomasCert": "EF SET English certificate",
     "valueFormacao": "Technologist Degree in Systems Analysis and Development",
     "valueFormacaoInst": "Estácio · Completed Jul/2024",
@@ -73,7 +73,6 @@
     "intro": "3 SaaS products of my own · 4 active paying clients",
     "status": {
       "production": "In production",
-      "testing": "In testing",
       "showcase": "Showcase",
       "client": "Client project"
     },
@@ -105,7 +104,7 @@
       "paytheory": {
         "company": "Pay Theory",
         "role": "Software Engineer (Contract)",
-        "period": "Jul/2026 — present",
+        "period": "May/2026 — present",
         "bullets": [
           "US payments-infrastructure fintech (payments-as-a-service) for software platforms.",
           "Built the GitHub Actions/AWS pipeline that automates testing and deploys, and cut its run time from 1h to 28 min.",
@@ -115,7 +114,7 @@
       },
       "sttart": {
         "company": "Sttart Pay",
-        "role": "Full Stack Developer, Mid-Level (Contract)",
+        "role": "Full Stack Developer (Contract)",
         "period": "Feb/2026 — Jul/2026",
         "bullets": [
           "Fintech for Pix (Brazil's instant payments), wire transfers, POS terminals and USDT.",
@@ -136,18 +135,18 @@
       },
       "datacrazy": {
         "company": "CRM Datacrazy",
-        "role": "Full Stack Developer, Junior → Mid-Level (Contract)",
-        "period": "Feb/2023 — Feb/2026",
+        "role": "Full Stack Developer (Contract)",
+        "period": "Dec/2022 — Feb/2026",
         "bullets": [
           "Built multi-tenant isolation (tenant_id + PostgreSQL Row-Level Security) for a CRM used by 200+ companies.",
           "Co-built a RAG-based AI support agent that qualifies leads, opens tickets and hands off to a human.",
           "Shipped NestJS and C# .NET microservices (DDD, SOLID) and React/Next.js interfaces for the WhatsApp and Instagram inbox.",
-          "Promoted from junior to mid-level in 2025; onboarded and reviewed code for 3 junior developers."
+          "Promoted to mid-level in 2025; onboarded and reviewed code for 3 junior developers."
         ]
       },
       "fcs": {
         "company": "FCS — Fluxo de Caixa Simples (AR Digital Labs)",
-        "role": "Full Stack Developer, Junior (Contract)",
+        "role": "Full Stack Developer (Contract)",
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech for SMB financial management, with cash flow, reconciliation and reporting.",

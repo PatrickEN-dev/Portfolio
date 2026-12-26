@@ -31,7 +31,7 @@
   },
   "about": {
     "eyebrow": "Sobre",
-    "bioBefore": "Sou desenvolvedor full stack há mais de quatro anos. Cresci de Júnior a Pleno em ambiente corporativo e construí três SaaS próprios, com clientes pagantes ativos. Meu foco é construir sistemas preparados para ",
+    "bioBefore": "Sou desenvolvedor full stack há mais de quatro anos. Fui promovido em um CRM usado por mais de 200 empresas e construí três SaaS próprios, com clientes pagantes ativos. Meu foco é construir sistemas preparados para ",
     "bioHighlight": "produção real",
     "bioAfter": ", com a robustez que esse ambiente exige.",
     "summaryLabel": "Aberto a oportunidades",
@@ -54,8 +54,8 @@
     "valueDominios": "FinTech · SaaS · CRM",
     "valueModelo": "PJ ou CLT · Remoto ou Híbrido",
     "valueLocalizacao": "Botucatu — SP · Brasil",
-    "valueIdiomas": "Português (Nativo) · Inglês (Avançado)",
-    "valueIdiomasCert": "Certificado C2 Proficient — EF SET",
+    "valueIdiomas": "Português (Nativo) · Inglês (Avançado, uso diário com time dos EUA)",
+    "valueIdiomasCert": "Certificado de inglês EF SET",
     "valueFormacao": "Análise e Desenvolvimento de Sistemas",
     "valueFormacaoInst": "Estácio · Concluído Jul/2024",
     "valueFormacao2": "Desenvolvimento Web Full Stack",
@@ -73,7 +73,6 @@
     "intro": "3 SaaS próprios · 4 clientes pagantes ativos",
     "status": {
       "production": "Em produção",
-      "testing": "Em testes",
       "showcase": "Showcase",
       "client": "Projeto de cliente"
     },
@@ -105,7 +104,7 @@
       "paytheory": {
         "company": "Pay Theory",
         "role": "QA & DevOps Engineer (PJ)",
-        "period": "Jul/2026 — atual",
+        "period": "Mai/2026 — atual",
         "bullets": [
           "FinTech americana de infraestrutura de pagamentos (payments-as-a-service) para plataformas de software.",
           "Qualidade e confiabilidade de releases: automação de testes E2E e de integração sobre serviços serverless na AWS.",
@@ -135,8 +134,8 @@
       },
       "datacrazy": {
         "company": "CRM Datacrazy",
-        "role": "Full Stack Júnior → Pleno (PJ)",
-        "period": "Fev/2023 — Fev/2026",
+        "role": "Full Stack Pleno (PJ)",
+        "period": "Dez/2022 — Fev/2026",
         "bullets": [
           "Promovido a Pleno em 2025 por consistência de entrega e mérito técnico, após 3 anos na empresa.",
           "Microserviços com DDD e SOLID; bounded contexts e separação de responsabilidades nas APIs em Node.js/NestJS e C# .NET.",
@@ -146,7 +145,7 @@
       },
       "fcs": {
         "company": "FCS — Fluxo de Caixa Simples (AR Digital Labs)",
-        "role": "Full Stack Júnior (PJ)",
+        "role": "Desenvolvedor Full Stack (PJ)",
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech de gestão financeira empresarial para PMEs, com fluxo de caixa, conciliação e relatórios.",
