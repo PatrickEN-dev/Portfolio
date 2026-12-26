@@ -92,7 +92,7 @@
       },
       "bancoAgil": {
         "tagline": "Assistente bancário conversacional com quatro agentes especializados em triagem, análise de crédito, câmbio e perfil financeiro. A conversa roda sobre uma máquina de estados determinística: o LLM interpreta linguagem, mas nunca decide um valor de crédito.",
-        "metric": "292 testes no back-end · 84% de cobertura"
+        "metric": "312 testes no back-end · 84% de cobertura"
       }
     }
   },

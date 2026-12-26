@@ -92,7 +92,7 @@
       },
       "bancoAgil": {
         "tagline": "Conversational banking assistant with four specialized agents for triage, credit analysis, currency exchange and financial profiling. A deterministic state machine runs the conversation: the LLM interprets language, but never decides a credit limit. The interface is in Portuguese, with one-click demo customers; the first load can take about a minute.",
-        "metric": "292 back-end tests · 84% coverage"
+        "metric": "312 back-end tests · 84% coverage"
       }
     }
   },
