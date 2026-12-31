@@ -14,7 +14,6 @@ const locales = routing.locales;
 
 /** Confirmed public. A private repository is a 404 for whoever clicks the link. */
 const PUBLIC_REPOS = [
-  "https://github.com/PatrickEN-dev/BT-Barber",
   "https://github.com/PatrickEN-dev/IA-Agent-Tech-For-Humans-Back-end",
 ];
 

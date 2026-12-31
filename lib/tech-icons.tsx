@@ -8,6 +8,8 @@ import {
   SiNextdotjs,
   SiTailwindcss,
   SiAntdesign,
+  SiReactquery,
+  SiWebgl,
   SiShadcnui,
   SiNodedotjs,
   SiNestjs,
@@ -53,6 +55,8 @@ const TECH: Record<string, TechSpec> = {
   Tailwind: { icon: SiTailwindcss, color: "#06B6D4" },
   "shadcn/ui": { icon: SiShadcnui, color: "#000000" },
   "Ant Design": { icon: SiAntdesign, color: "#1677FF" },
+  "TanStack Query": { icon: SiReactquery, color: "#FF4154" },
+  WebGL: { icon: SiWebgl, color: "#990000" },
 
   // Backend
   "Node.js": { icon: SiNodedotjs, color: "#5FA04E" },

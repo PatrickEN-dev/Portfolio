@@ -86,9 +86,9 @@
         "tagline": "B2B SaaS platform for large-scale cold mailing with automated domain warming, analytical conversion funnel dashboard and intelligent lead scoring by temperature. Includes campaign management, templates, LinkedIn integration and scheduled outreach.",
         "metric": "3 recurring paying clients in production"
       },
-      "btBarber": {
-        "tagline": "Multi-tenant SaaS for barbershops with three interfaces: customers book online, barbers manage their schedule and owners run the shop. Includes a product store with card and Pix payments through Stripe. The interface is in Portuguese.",
-        "metric": "Double booking blocked by the database"
+      "fleetOps": {
+        "tagline": "Dashboard for road freight carriers: dispatchers type a plate, invoice or city and see where the truck is and when it arrives. Includes a fleet map, part wear shown on a 3D truck, profit by route and Excel import with a review before saving. Front end with fictional data, in English and Portuguese.",
+        "metric": "3D engine and map written from scratch"
       },
       "bancoAgil": {
         "tagline": "Conversational banking assistant with four specialized agents for triage, credit analysis, currency exchange and financial profiling. A deterministic state machine runs the conversation: the LLM interprets language, but never decides a credit limit. The interface is in Portuguese, with one-click demo customers; the first load can take about a minute.",
