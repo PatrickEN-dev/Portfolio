@@ -46,7 +46,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.9 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="md:hidden fixed z-40 bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] right-[max(1.25rem,env(safe-area-inset-right))] touch-target flex h-12 w-12 items-center justify-center rounded-full bg-caramel text-linen shadow-lg shadow-espresso/15 active:scale-95 transition-transform"
+          className="area md:hidden fixed z-40 bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] right-[max(1.25rem,env(safe-area-inset-right))] touch-target flex h-12 w-12 items-center justify-center rounded-full bg-caramel text-linen shadow-lg shadow-black/20 active:scale-95 transition-transform"
         >
           <ArrowUp className="h-5 w-5" strokeWidth={2} />
         </m.button>

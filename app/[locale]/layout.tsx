@@ -9,6 +9,7 @@ import LenisProvider from "@/components/providers/LenisProvider";
 import MotionProvider from "@/components/providers/MotionProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import "../globals.css";
+import "../areas.css";
 
 const SITE_URL = "https://patrickendev.com";
 

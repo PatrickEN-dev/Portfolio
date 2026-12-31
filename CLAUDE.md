@@ -48,40 +48,45 @@ app/
     layout.tsx        # fonts, providers, metadata + alternates
     page.tsx          # composes all sections
   globals.css         # tokens, grain, reduced-motion, .cv-auto helper, lenis hooks
+  areas.css           # wall colour and tokens of each project area
   icon.svg
 components/
   sections/           # Hero, About, Projects, Experience, Differentials, Skills, ForYou, Contact
     about/            # AboutFichaTecnica, AboutSummary, AboutStats
-    projects/         # ProjectCard, ProjectMedia, ProjectStatusBadge
+    projects/         # ProjectCard, ProjectMedia, ProjectFilm, MotionButton, SceneButton, ProjectStatusBadge, ProjectAreas
     experience/       # ExperienceItem (alternating timeline)
     differentials/    # DifferentialCard, DifferentialPhotoCard
     skills/           # SkillCategoryCard
     for-you/          # ScenarioPanel
   ui/                 # CTAButton, IconCircleButton, SectionEyebrow, RevealText,
                       # SlideIn, ScrollProgress, ThemeToggle, LocaleSwitcher,
-                      # BackToTop, CountUp
+                      # BackToTop
   providers/          # LenisProvider, ThemeProvider
 lib/
   data.ts             # profile, contacts, stats, experience, projects, forYouKeys (no copy)
   types.ts            # discriminated types for above
   tech-icons.tsx      # name → icon + brand color mapping
   ui-classes.ts       # cardClasses(), monoLabelClasses()
+  scenes/             # the 3D behind the projects: workshop (WebGL2), placing (solids), stage (loop), one file per project, catalog
+  motion.ts           # the visitor's one pause for films and scenes
   utils.ts            # cn() = clsx + tailwind-merge
 hooks/
   useMounted.ts
+  useMediaQuery.ts
 i18n/
   routing.ts          # locales + defaults
   navigation.ts       # Link/redirect/usePathname/useRouter
   request.ts          # async messages loader
 tests/
-  unit/               # content checks (vitest)
-  e2e/                # browser smoke (playwright)
+  unit/               # content, area and scene checks (vitest)
+  e2e/                # smoke, films and project areas (playwright)
 messages/             # pt.json (source of truth) + en.json + es.json
 middleware.ts         # next-intl middleware
 public/
   me/portrait.jpg     # hero portrait
   me/headshot.jpg     # differentials photo card
-  projects/<slug>.webp # project screenshots (pre-compressed WebP q80 — don't commit raw PNGs)
+  projects/<slug>[-en].webp # stills, 1440 × 900 (pre-compressed WebP q80 — don't commit raw PNGs)
+  films/<slug>[-en]    # .webm (1440 × 900), -small.webm (960 × 600) and .mp4 (960 × 600, Safari without VP9)
   cv/patrick-engela-<locale>.pdf
 ```
 
@@ -110,8 +115,17 @@ This order was finalized after user feedback — do not reorder without asking.
 - **Icons**: prefer mapping names through [tech-icons.tsx](lib/tech-icons.tsx). Add new techs to the `TECH` object with a brand color.
 - **Cards**: use `cardClasses({ padding })` instead of re-inventing the surface.
 - **Images**: use `next/image` everywhere. Calibrate `quality` per use (Hero 85 + `fetchPriority="high"`, projetos 80 lazy, headshot 80 lazy). Project screenshots have a state-driven error fallback in [ProjectMedia](components/sections/projects/ProjectMedia.tsx).
-- **No new providers without checking [layout.tsx](app/[locale]/layout.tsx#L134-L144)** — order matters (NextIntl → Theme → Lenis → Motion).
+- **No new providers without checking [layout.tsx](app/[locale]/layout.tsx)** — order matters (NextIntl → Theme → Lenis → Motion).
 - **Client i18n payload is trimmed**: `NextIntlClientProvider` only receives the `ui` namespace. If a new client component needs another namespace, add it explicitly in [layout.tsx](app/[locale]/layout.tsx) — don't pass all messages back.
+
+### Project areas and films
+- **Each project has its own area**: [ProjectAreas](components/sections/projects/ProjectAreas.tsx) puts `data-wall` and `data-area` on `<html>` with the last project whose top has passed the middle of the screen. Colours live in [areas.css](app/areas.css), keyed by slug, for both themes. A new project needs its four rules there and a scene in `lib/scenes/catalog.ts` (`tests/unit/scenes.test.ts` checks both).
+- **Tokens never glide.** The wall glides for 600 ms and the tokens of `.area` swap in one frame half way. Interpolating them makes text vanish into the wall and restyles some 200 elements per frame.
+- **`.area` = `#projetos` + the fixed controls.** They follow the colours of the area, so don't give them `dark:` classes.
+- **Contrast is WCAG AA on every wall**, also over the scene. Check it again when a colour changes.
+- **The 3D is our own WebGL2** (no library), loaded only when the section is near. One canvas for the section, no frames off screen or in a hidden tab, one still picture under `prefers-reduced-motion`, and the plain wall without WebGL2, without a graphics card (CI included) or when frames stay slow at the lowest resolution. The loop sleeps when the picture stops changing. A scene is a pure function of time and place: it keeps no state.
+- **The section uses `overflow-clip`**, because `overflow-hidden` would break the sticky canvas.
+- **Films are silent, start alone on the screen and load only when near.** Under `prefers-reduced-motion`, data saver or a browser that refuses to play alone, they wait for the button. The button follows what the visitor wants, not whether the film is moving, and the button of any window pauses all films and scenes (WCAG 2.2.2, `lib/motion.ts`). `film: "localized"` in `lib/data.ts` means `/en` and `/es` get the `-en` files. Only fictional data may appear. The size limits are in `tests/unit/content.test.ts`.
 
 ### Animation & scroll (performance-tuned, don't regress)
 - **Animations must respect `prefers-reduced-motion`** — use Framer's `useReducedMotion()` or check inside effects (see [LenisProvider](components/providers/LenisProvider.tsx#L8-L9)).
@@ -122,7 +136,6 @@ This order was finalized after user feedback — do not reorder without asking.
 - **`BackToTop` uses IntersectionObserver**, not a scroll listener. Don't reintroduce `addEventListener("scroll")` for visibility toggles.
 - **`transition-all` is banned.** Use specific properties: `transition-[transform,color,border-color,background-color]`. Paint cost matters.
 - **`content-visibility: auto`** via the `.cv-auto` class is applied on every section below the fold (Projects, Experience, Differentials, Skills, ForYou, Contact). The class also sets `contain-intrinsic-size` to stabilize scrollbars. When adding a new section below the fold, add `cv-auto` to its outer `<section>`.
-- **`CountUp` writes via `ref.textContent`**, not React state. Don't move it back to `setState`.
 
 ## Scripts
 
@@ -132,8 +145,8 @@ npm run dev        # http://localhost:3000  (default locale at /, en at /en, es 
 npm run build
 npm run lint
 npm run typecheck  # tsc --noEmit
-npm test           # vitest: content parity across locales, data references, files, links
-npm run test:e2e   # playwright smoke on 3 locales (needs `npm run build` first)
+npm test           # vitest: content parity across locales, data references, files, links, project areas and scenes
+npm run test:e2e   # playwright: smoke on 3 locales, films and areas (needs `npm run build` first)
 ```
 
 `tests/unit/content.test.ts` fails when a locale misses a key, or quotes different numbers or dates. A new `repoHref` must be public and added to `PUBLIC_REPOS` there. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs everything on pull requests.
@@ -143,7 +156,7 @@ npm run test:e2e   # playwright smoke on 3 locales (needs `npm run build` first)
 Mobile-first, single breakpoint cascade: base → `sm:` (640) → `md:` (768) → `lg:` (1024) → `xl:` (1280).
 
 - Fluid display type via `clamp()` (already baked into the `display-*` font-size tokens)
-- Section padding pattern: `px-6 md:px-12 py-20 md:py-32` (Projects/Experience get `md:py-40`)
+- Section padding pattern: `px-6 md:px-12 py-20 md:py-32` (Experience gets `md:py-40`; Projects gets `pt-20 md:pt-40 pb-44 md:pb-72`, room for the last scene and the closing gradient)
 - Hero swaps to a single-column stack on `<md`, portrait first (`order-1`), content second (`order-2`)
 - The fixed UI chrome (ThemeToggle right-5, LocaleSwitcher right-20, ScrollProgress right edge) stays on both sizes — keep their z-index and don't overlap them
 - Touch targets: keep interactive elements ≥ 44 × 44 px on mobile
@@ -156,5 +169,4 @@ Vercel, zero config. The repo is already wired for Vercel via `next` defaults. D
 ## Reference docs
 
 - [README.md](README.md) — public-facing intro (bilingual)
-- [DECISIONS.md](DECISIONS.md) — historical design/tech rationale (stale on fonts and Hero background; defer to current code if in doubt)
 - [prompt-portfolio-patrick-v2.md](prompt-portfolio-patrick-v2.md) — original brief (historical; the CV-style copy override in project memory takes precedence)

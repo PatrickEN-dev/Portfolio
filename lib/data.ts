@@ -77,6 +77,7 @@ export const projects: readonly ProjectMeta[] = [
     statusKey: "production",
     stack: ["Next.js", "NestJS", "PostgreSQL", "N8N", "Redis"],
     image: "/projects/coldmail.webp",
+    film: "single",
     liveHref: "https://coldmail-bg-ia-labtracker.vercel.app",
     year: "2024",
   },
@@ -87,6 +88,7 @@ export const projects: readonly ProjectMeta[] = [
     statusKey: "demo",
     stack: ["Next.js", "TypeScript", "TanStack Query", "WebGL", "Playwright"],
     image: "/projects/fleet-ops.webp",
+    film: "localized",
     liveHref: "https://transportadora-modelo.vercel.app",
     year: "2026",
   },
@@ -97,11 +99,17 @@ export const projects: readonly ProjectMeta[] = [
     statusKey: "showcase",
     stack: ["Python", "FastAPI", "OpenAI", "PostgreSQL", "Next.js"],
     image: "/projects/cimbre.webp",
+    film: "localized",
     liveHref: "https://ia-agent-tech-for-humans-frontend.vercel.app",
     repoHref: "https://github.com/PatrickEN-dev/IA-Agent-Tech-For-Humans-Back-end",
     year: "2026",
   },
 ];
+
+export function getProjectMedia({ slug, image, film }: ProjectMeta, locale: AppLocale): { image?: string; film?: string } {
+  if (film !== "localized" || locale === "pt") return { image, film: film && slug };
+  return { image: image?.replace(".webp", "-en.webp"), film: `${slug}-en` };
+}
 
 export const differentialKeys = ["architecture", "product", "production", "leadership", "ai"] as const;
 

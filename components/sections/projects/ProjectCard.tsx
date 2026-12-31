@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { m } from "framer-motion";
@@ -11,18 +12,20 @@ import ProjectMedia from "./ProjectMedia";
 
 type Props = {
   project: ProjectMeta;
+  media: ComponentProps<typeof ProjectMedia>["media"];
   index: number;
   total: number;
   tagline: string;
   metric: string;
   statusLabel: string;
-  labels: { viewProject: string; repository: string };
+  labels: { viewProject: string; repository: string } & ComponentProps<typeof ProjectMedia>["labels"];
 };
 
 const ARROW_HOVER = "transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5";
 
 export default function ProjectCard({
   project,
+  media,
   index,
   total,
   tagline,
@@ -34,6 +37,7 @@ export default function ProjectCard({
 
   return (
     <m.article
+      data-project={project.slug}
       initial={{ opacity: 0, x: reversed ? 80 : -80 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: "-10%" }}
@@ -43,11 +47,11 @@ export default function ProjectCard({
         reversed && "md:grid-cols-[1fr_1.4fr]"
       )}
     >
-      <div className={cn(reversed && "md:order-2")}>
-        <ProjectMedia project={project} statusLabel={statusLabel} />
+      <div className={cn("min-w-0", reversed && "md:order-2")}>
+        <ProjectMedia project={project} media={media} statusLabel={statusLabel} labels={labels} />
       </div>
 
-      <div className={cn(reversed && "md:order-1")}>
+      <div className={cn("min-w-0", reversed && "md:order-1")}>
         <div className="font-mono text-label-xs uppercase text-ink-soft mb-3 flex items-center gap-3">
           {project.year && (
             <>
@@ -71,7 +75,7 @@ export default function ProjectCard({
             return (
               <span
                 key={t}
-                className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] md:text-[0.7rem] uppercase tracking-widest text-espresso/75 bg-espresso/5 px-2 md:px-2.5 py-1 rounded-full"
+                className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] md:text-[0.7rem] uppercase tracking-widest text-espresso/80 bg-[color-mix(in_srgb,rgb(var(--c-linen)),rgb(var(--c-espresso))_7%)] px-2 md:px-2.5 py-1 rounded-full"
               >
                 <Icon className="h-3.5 w-3.5 text-caramel" strokeWidth={1.7} />
                 {t}
@@ -95,6 +99,7 @@ export default function ProjectCard({
             <CTAButton
               href={project.repoHref}
               variant="outline"
+              className="bg-linen"
               external
               trailing={<TbBrandGithub className="h-4 w-4" />}
             >

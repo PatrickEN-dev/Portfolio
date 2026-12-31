@@ -10,6 +10,12 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
   },
+  headers: async () => [
+    {
+      source: "/films/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+    },
+  ],
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "react-icons"],
   },

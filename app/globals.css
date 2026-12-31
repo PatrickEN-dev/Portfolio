@@ -144,3 +144,8 @@ body {
     contain-intrinsic-size: 1px 1800px;
   }
 }
+
+/* About twice the guess above. With a wrong one, a jump into the section lands thousands of pixels away. */
+#projetos.cv-auto {
+  contain-intrinsic-size: 1px auto 3350px;
+}
