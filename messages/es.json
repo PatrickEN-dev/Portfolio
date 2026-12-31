@@ -90,9 +90,9 @@
         "tagline": "Panel para empresas de transporte por carretera: el operador escribe una placa, factura o ciudad y ve dónde está el camión y cuándo llega. Incluye mapa de la flota, desgaste de las piezas en un camión 3D, resultado por ruta e importación de planillas de Excel con revisión antes de guardar. Front-end con datos ficticios, en inglés y portugués.",
         "metric": "Motor 3D y mapa escritos desde cero"
       },
-      "bancoAgil": {
-        "tagline": "Asistente bancario conversacional con cuatro agentes especializados en triaje, análisis de crédito, cambio de divisas y perfil financiero. La conversación corre sobre una máquina de estados determinista: el LLM interpreta lenguaje, pero nunca decide un valor de crédito. La interfaz está en portugués.",
-        "metric": "312 pruebas en el back-end · 84% de cobertura"
+      "cimbre": {
+        "tagline": "Asistente de crédito conversacional de un banco ficticio, con cuentas en Brasil y Estados Unidos. El modelo de lenguaje ayuda a leer el mensaje, pero quien decide el crédito es el código, con la confirmación del cliente. Cada respuesta muestra cómo se decidió, y una persona puede revisarla. La interfaz está en portugués e inglés.",
+        "metric": "6600+ pruebas en el back-end · 98% de cobertura"
       }
     }
   },

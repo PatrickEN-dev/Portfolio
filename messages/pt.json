@@ -90,9 +90,9 @@
         "tagline": "Painel para transportadoras rodoviárias: o operador digita uma placa, nota fiscal ou cidade e vê onde o caminhão está e quando ele chega. Inclui mapa da frota, desgaste das peças em um caminhão 3D, resultado por rota e importação de planilhas do Excel com revisão antes de salvar. Front-end com dados fictícios.",
         "metric": "Motor 3D e mapa escritos do zero"
       },
-      "bancoAgil": {
-        "tagline": "Assistente bancário conversacional com quatro agentes especializados em triagem, análise de crédito, câmbio e perfil financeiro. A conversa roda sobre uma máquina de estados determinística: o LLM interpreta linguagem, mas nunca decide um valor de crédito.",
-        "metric": "312 testes no back-end · 84% de cobertura"
+      "cimbre": {
+        "tagline": "Assistente de crédito conversacional de um banco fictício, com contas no Brasil e nos Estados Unidos. O modelo de linguagem ajuda a ler a mensagem, mas quem decide o crédito é o código, com a confirmação do cliente. Cada resposta mostra como foi decidida, e uma pessoa pode revisar.",
+        "metric": "6600+ testes no back-end · 98% de cobertura"
       }
     }
   },
