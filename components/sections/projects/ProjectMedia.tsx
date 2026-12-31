@@ -20,16 +20,16 @@ export default function ProjectMedia({ project, statusLabel }: Props) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-espresso/10 bg-sand shadow-sm">
       <div className="flex items-center gap-1.5 px-4 py-2.5 bg-linen border-b border-espresso/10">
-        <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-400/80" />
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-yellow-400/80" />
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500/80" />
         <span className="ml-3 truncate font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft">
           {displayUrl}
         </span>
         <ProjectStatusBadge
           statusKey={project.statusKey}
           label={statusLabel}
-          className="ml-auto shadow-none"
+          className="ml-auto shrink-0 whitespace-nowrap shadow-none"
         />
       </div>
 
