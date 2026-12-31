@@ -1,7 +1,17 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { differentialKeys, experience, forYouKeys, getCvHref, profile, projects, skillsCategories, stats } from "@/lib/data";
+import {
+  differentialKeys,
+  experience,
+  forYouKeys,
+  getCvHref,
+  getProjectMedia,
+  profile,
+  projects,
+  skillsCategories,
+  stats,
+} from "@/lib/data";
 import { routing, type AppLocale } from "@/i18n/routing";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
@@ -51,6 +61,7 @@ describe("translations", () => {
 describe("content referenced by lib/data.ts", () => {
   const required = [
     ...projects.flatMap((p) => [`projects.items.${p.msgKey}.tagline`, `projects.items.${p.msgKey}.metric`, `projects.status.${p.statusKey}`]),
+    ...projects.flatMap((p) => (p.film ? [`projects.items.${p.msgKey}.film`] : [])),
     ...experience.flatMap((e) => ["company", "role", "period", "bullets"].map((field) => `experience.items.${e.key}.${field}`)),
     ...stats.map((s) => `about.stat${s.key}`),
     ...differentialKeys.map((key) => `differentials.items.${key}.title`),
@@ -86,13 +97,23 @@ describe("the three languages tell the same story", () => {
 
 describe("files and links", () => {
   const publicFile = (href: string) => path.join(process.cwd(), "public", href);
+  const media = projects.flatMap((p) => locales.map((locale) => getProjectMedia(p, locale)));
+  const images = new Set(media.flatMap(({ image }) => image ?? []));
+  const films = new Set(media.flatMap(({ film }) => film ?? []));
 
   it.each(locales)("the %s CV is a PDF in public/", (locale) => {
     expect(readFileSync(publicFile(getCvHref(locale))).subarray(0, 5).toString()).toBe("%PDF-");
   });
 
-  it.each([profile.portrait, profile.headshot, ...projects.flatMap((p) => p.image ?? [])])("%s exists", (href) => {
+  it.each([profile.portrait, profile.headshot, ...images])("%s exists", (href) => {
     expect(existsSync(publicFile(href))).toBe(true);
+  });
+
+  it.each([...films])("the %s film stays light enough to start alone", (film) => {
+    const megabytes = (file: string) => statSync(publicFile(`films/${file}`)).size / 1024 ** 2;
+    expect(megabytes(`${film}.webm`)).toBeLessThan(3.5);
+    expect(megabytes(`${film}-small.webm`)).toBeLessThan(1.5);
+    expect(megabytes(`${film}.mp4`)).toBeLessThan(3);
   });
 
   it("only links to repositories known to be public", () => {

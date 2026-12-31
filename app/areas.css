@@ -1,0 +1,104 @@
+/*
+ * Each project has its own area: a wall colour behind the whole section and a set of tokens over it.
+ * data-wall changes first and the wall glides to it. data-area changes half way through and swaps every token in one
+ * frame: tokens that glide would restyle some 200 elements per frame and cross the wall at the same gray, unreadable.
+ * Every ratio is WCAG AA on the wall and on the brightest part of the scene behind the text.
+ */
+:root {
+  --paper: var(--c-linen);
+  --wall: var(--c-linen);
+  --accent: var(--c-linen);
+  --shade: 0.15;
+}
+.dark,
+[data-area="coldmail"],
+[data-area="fleet-ops"] {
+  --shade: 0.42;
+}
+
+.area { --c-ink-soft: 100 91 78; }
+.dark .area { --c-ink-soft: 143 132 114; }
+
+[data-wall="adv-ia"] { --wall: 211 215 197; --accent: 116 137 104; }
+[data-wall="coldmail"] { --wall: 38 31 49; --accent: 133 109 185; }
+[data-wall="fleet-ops"] { --wall: 49 53 55; --accent: 237 186 117; }
+[data-wall="cimbre"] { --wall: 217 225 233; --accent: 104 142 213; }
+
+.dark[data-wall="adv-ia"] { --wall: 21 30 23; --accent: 175 199 153; }
+.dark[data-wall="coldmail"] { --wall: 28 22 37; --accent: 122 100 171; }
+.dark[data-wall="fleet-ops"] { --wall: 37 40 42; --accent: 234 183 113; }
+.dark[data-wall="cimbre"] { --wall: 17 25 41; --accent: 76 115 186; }
+
+[data-area="adv-ia"] .area {
+  --c-linen: 211 215 197; --c-sand: 193 198 173; --c-caramel: 45 80 46;
+  --c-ink-muted: 63 61 53; --c-ink-soft: 74 72 64; --c-warmgray: 74 72 64;
+}
+[data-area="cimbre"] .area {
+  --c-linen: 217 225 233; --c-sand: 196 207 220; --c-caramel: 23 70 182;
+  --c-ink-muted: 68 67 65; --c-ink-soft: 79 79 77; --c-warmgray: 79 79 77;
+}
+[data-area="coldmail"] .area {
+  --c-linen: 38 31 49; --c-sand: 50 42 64; --c-caramel: 195 173 240;
+  --c-espresso: 240 235 224; --c-ink: 240 235 224;
+  --c-ink-muted: 199 193 188; --c-ink-soft: 178 173 171; --c-warmgray: 178 173 171;
+}
+[data-area="fleet-ops"] .area {
+  --c-linen: 49 53 55; --c-sand: 61 66 70; --c-caramel: 237 186 117;
+  --c-espresso: 240 235 224; --c-ink: 240 235 224;
+  --c-ink-muted: 219 215 205; --c-ink-soft: 197 194 186; --c-warmgray: 197 194 186;
+}
+
+.dark[data-area="adv-ia"] .area {
+  --c-linen: 21 30 23; --c-sand: 31 42 33; --c-caramel: 175 199 153;
+  --c-ink-muted: 187 186 176; --c-ink-soft: 168 167 158; --c-warmgray: 168 167 158;
+}
+.dark[data-area="coldmail"] .area {
+  --c-linen: 28 22 37; --c-sand: 40 33 52; --c-caramel: 191 170 236;
+  --c-ink-muted: 184 179 174; --c-ink-soft: 166 160 159; --c-warmgray: 166 160 159;
+}
+.dark[data-area="fleet-ops"] .area {
+  --c-linen: 37 40 42; --c-sand: 49 53 56; --c-caramel: 234 183 113;
+  --c-ink-muted: 201 198 189; --c-ink-soft: 181 178 171; --c-warmgray: 181 178 171;
+}
+.dark[data-area="cimbre"] .area {
+  --c-linen: 17 25 41; --c-sand: 26 37 57; --c-caramel: 148 184 248;
+  --c-ink-muted: 185 184 179; --c-ink-soft: 164 164 162; --c-warmgray: 164 164 162;
+}
+
+/* The scene reads both colours from here in every frame, so CSS is the only clock. */
+.area-wall {
+  background-color: rgb(var(--wall));
+  color: rgb(var(--accent));
+  transition: background-color 600ms cubic-bezier(0.65, 0, 0.35, 1), color 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area-wall { transition: none; }
+}
+
+/* The window floats over the scene and throws the shadow of the same lamp. */
+.area-window {
+  box-shadow: 30px 36px 64px -6px rgb(0 0 0 / var(--shade)), 6px 8px 16px rgb(0 0 0 / calc(var(--shade) * 0.4));
+}
+
+/* The section opens and closes in the colour of the page. Shorter than its padding, so no text stands on the gradient. */
+.area-door {
+  height: 4rem;
+  background: linear-gradient(
+    rgb(var(--paper)),
+    rgb(var(--paper) / 0.9) 18%,
+    rgb(var(--paper) / 0.5) 50%,
+    rgb(var(--paper) / 0.1) 82%,
+    rgb(var(--paper) / 0)
+  );
+}
+
+@media (min-width: 768px) {
+  .area-door { height: 7rem; }
+}
+
+/* Links and buttons have colour transitions of their own, which would trail behind the swap. */
+[data-swap] .area,
+[data-swap] .area :is(a, button) {
+  transition: none !important;
+}

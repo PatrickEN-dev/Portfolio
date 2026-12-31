@@ -8,6 +8,8 @@ export type ProjectMeta = {
   stack: readonly string[];
   /** Omit when there is no public screenshot: the card shows the name and stack instead. */
   image?: string;
+  /** Silent film of the project in use, in public/films. "localized" also has an English one, with its own image. */
+  film?: "single" | "localized";
   liveHref?: string;
   /** Public repositories only: a private one returns 404 to visitors. */
   repoHref?: string;

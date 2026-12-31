@@ -9,6 +9,10 @@
     "downloadCV": "Baixar CV",
     "viewProject": "Ver projeto",
     "repository": "Repositório",
+    "playFilm": "Reproduzir vídeo",
+    "pauseFilm": "Pausar vídeo",
+    "playScene": "Reproduzir animação de fundo",
+    "pauseScene": "Pausar animação de fundo",
     "viewProjects": "Ver projetos",
     "findMeAt": "Me encontre em",
     "and": "e",
@@ -84,15 +88,18 @@
       },
       "coldmail": {
         "tagline": "Plataforma SaaS B2B de cold mailing em larga escala com aquecimento automático de domínios, dashboard analítico de funil de conversão e classificação inteligente de leads por temperatura. Inclui gestão de campanhas, templates, integração com LinkedIn e disparos agendados.",
-        "metric": "3 clientes pagantes em produção"
+        "metric": "3 clientes pagantes em produção",
+        "film": "Vídeo sem som do Coldmail em uso, com dados fictícios: os gráficos do painel se desenham, aparece o aquecimento das contas de e-mail, a tabela de uma campanha é percorrida e um contato se abre com a resposta que ele enviou."
       },
       "fleetOps": {
         "tagline": "Painel para transportadoras rodoviárias: o operador digita uma placa, nota fiscal ou cidade e vê onde o caminhão está e quando ele chega. Inclui mapa da frota, desgaste das peças em um caminhão 3D, resultado por rota e importação de planilhas do Excel com revisão antes de salvar. Front-end com dados fictícios.",
-        "metric": "Motor 3D e mapa escritos do zero"
+        "metric": "Motor 3D e mapa escritos do zero",
+        "film": "Vídeo sem som do Fleet Ops em uso, com dados fictícios: um caminhão anda pela estrada no mapa e, no modelo 3D de outro, a câmera se aproxima do pneu e do motor."
       },
       "cimbre": {
         "tagline": "Assistente de crédito conversacional de um banco fictício, com contas no Brasil e nos Estados Unidos. O modelo de linguagem ajuda a ler a mensagem, mas quem decide o crédito é o código, com a confirmação do cliente. Cada resposta mostra como foi decidida, e uma pessoa pode revisar.",
-        "metric": "6600+ testes no back-end · 98% de cobertura"
+        "metric": "6600+ testes no back-end · 98% de cobertura",
+        "film": "Vídeo sem som do Cimbre em uso, com dados fictícios: o cliente pede para a IA ignorar as regras, recebe uma recusa com o motivo, confirma um aumento dentro do limite permitido e pergunta a cotação do dólar."
       }
     }
   },

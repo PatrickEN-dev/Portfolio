@@ -37,8 +37,11 @@ O repositório é tratado como demonstração técnica: arquitetura, tipagem, pe
   - **IntersectionObservers consolidados** via `staggerChildren` quando filhos entram juntos (AboutFichaTecnica: 6→1, ScenarioPanel: 4→1, ExperienceItem: 2→1 por item).
   - **`BackToTop` via IntersectionObserver** com sentinela em `top:90vh` em vez de listener de scroll — zero trabalho durante scroll.
   - **`transition-[transform,color,...]`** com propriedades específicas em vez de `transition-all` (paint cost menor).
+  - **3D próprio em WebGL2 na seção de projetos**, sem biblioteca: um único canvas, carregado só quando a seção se aproxima e parado fora da tela ou em aba oculta.
+  - **Vídeos dos projetos** carregam só perto da tela, com uma versão menor para celular.
   - **`next/image` em toda imagem**, com `quality` calibrada por uso (Hero 85 + `fetchPriority="high"`, projetos 80 lazy, headshot 80 lazy).
-- **Acessibilidade.** `prefers-reduced-motion` respeitado em Lenis, RevealText, SlideIn, ScenarioPanel, BackToTop. Touch targets ≥ 44px em mobile. Safe-areas iOS via `env(safe-area-inset-*)`. `aria-label` em todo chrome flutuante.
+- **Áreas temáticas.** Cada projeto tem cor e cena 3D próprias. Só o fundo desliza de uma cor para a outra; os tokens de texto trocam em um único quadro, para o texto nunca sumir no meio da passagem.
+- **Acessibilidade.** Contraste WCAG AA em todas as áreas, nos dois temas. `prefers-reduced-motion` respeitado em Lenis, RevealText, SlideIn, ScenarioPanel, BackToTop, vídeos e cenas 3D. Touch targets ≥ 44px em mobile. Safe-areas iOS via `env(safe-area-inset-*)`. `aria-label` em todo chrome flutuante.
 - **Responsividade.** Mobile-first com display type fluido via `clamp()`. Hero stacka em `<md` (portrait acima, conteúdo abaixo). Chrome flutuante (ThemeToggle, LocaleSwitcher, ScrollProgress) com z-index estável em ambos os tamanhos.
 
 ## Estrutura
@@ -55,10 +58,11 @@ lib/
   types.ts            discriminated unions
   tech-icons.tsx      tech → ícone + cor da marca
   ui-classes.ts       cardClasses(), monoLabelClasses()
+  scenes/             3D dos projetos: motor WebGL2, loop e uma cena por projeto
   utils.ts            cn() = clsx + tailwind-merge
 i18n/                 routing, navigation, request (next-intl)
 messages/             pt.json (fonte) · en.json · es.json
-public/               me/portrait · me/headshot · projects/<slug>.png · cv/<locale>.pdf
+public/               me/portrait · me/headshot · projects/<slug>.webp · films/ · cv/<locale>.pdf
 ```
 
 ## Ordem das sections
@@ -81,8 +85,8 @@ npm run build && npx playwright install chromium && npm run test:e2e   # navegad
 
 O site é quase todo conteúdo, então os testes protegem o que um visitante perceberia:
 
-- **Conteúdo (Vitest):** os três idiomas têm as mesmas chaves, números e datas; tudo que `lib/data.ts` referencia existe; nenhum link aponta para repositório privado.
-- **Navegador (Playwright, desktop e celular):** cada idioma abre sem erro no console, o CV baixa, os cards mostram só os links que têm e a imagem de compartilhamento é gerada.
+- **Conteúdo (Vitest):** os três idiomas têm as mesmas chaves, números e datas; tudo que `lib/data.ts` referencia existe; nenhum link aponta para repositório privado; cada projeto tem as cores da sua área nos dois temas e uma cena 3D que se mantém íntegra no celular e no computador.
+- **Navegador (Playwright, desktop e celular):** cada idioma abre sem erro no console, o CV baixa, os cards mostram só os links que têm, os vídeos tocam e param no botão, cada projeto traz a cor da sua área e a imagem de compartilhamento é gerada.
 
 O CI roda lint, tipos, testes e build em todo pull request.
 

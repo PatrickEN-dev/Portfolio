@@ -13,7 +13,7 @@ export default function SectionEyebrow({ children, className }: Props) {
         className
       )}
     >
-      <span className="text-caramel/80">{"</>"}</span>
+      <span>{"</>"}</span>
       {children}
     </div>
   );

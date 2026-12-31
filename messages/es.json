@@ -9,6 +9,10 @@
     "downloadCV": "Descargar CV",
     "viewProject": "Ver proyecto",
     "repository": "Repositorio",
+    "playFilm": "Reproducir video",
+    "pauseFilm": "Pausar video",
+    "playScene": "Reproducir animación de fondo",
+    "pauseScene": "Pausar animación de fondo",
     "viewProjects": "Ver proyectos",
     "findMeAt": "Encuéntrame en",
     "and": "y",
@@ -84,15 +88,18 @@
       },
       "coldmail": {
         "tagline": "Plataforma SaaS B2B de cold mailing a gran escala con calentamiento automático de dominios, dashboard analítico de embudo de conversión y clasificación inteligente de leads por temperatura. Incluye gestión de campañas, plantillas, integración con LinkedIn y envíos programados.",
-        "metric": "3 clientes pagantes en producción"
+        "metric": "3 clientes pagantes en producción",
+        "film": "Video sin sonido de Coldmail en uso, con datos ficticios: los gráficos del panel se dibujan, aparece el calentamiento de las cuentas de correo, la tabla de una campaña se desplaza y un contacto se abre con la respuesta que envió."
       },
       "fleetOps": {
         "tagline": "Panel para empresas de transporte por carretera: el operador escribe una placa, factura o ciudad y ve dónde está el camión y cuándo llega. Incluye mapa de la flota, desgaste de las piezas en un camión 3D, resultado por ruta e importación de planillas de Excel con revisión antes de guardar. Front-end con datos ficticios, en inglés y portugués.",
-        "metric": "Motor 3D y mapa escritos desde cero"
+        "metric": "Motor 3D y mapa escritos desde cero",
+        "film": "Video sin sonido de Fleet Ops en uso, con datos ficticios: un camión avanza por la carretera en el mapa y, en el modelo 3D de otro, la cámara se acerca al neumático y al motor."
       },
       "cimbre": {
         "tagline": "Asistente de crédito conversacional de un banco ficticio, con cuentas en Brasil y Estados Unidos. El modelo de lenguaje ayuda a leer el mensaje, pero quien decide el crédito es el código, con la confirmación del cliente. Cada respuesta muestra cómo se decidió, y una persona puede revisarla. La interfaz está en portugués e inglés.",
-        "metric": "6600+ pruebas en el back-end · 98% de cobertura"
+        "metric": "6600+ pruebas en el back-end · 98% de cobertura",
+        "film": "Video sin sonido de Cimbre en uso, con datos ficticios: el cliente le pide a la IA que ignore las reglas, recibe un rechazo con el motivo, confirma un aumento dentro del límite permitido y pregunta la cotización del euro."
       }
     }
   },
