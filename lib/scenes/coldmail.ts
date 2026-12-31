@@ -6,6 +6,21 @@ const LANES = 9;
 const FLIGHT_SECONDS = 5.2;
 const LETTERS_IN_THE_AIR = 3;
 
+const SHEET = { width: 316, depth: 184, header: 24, index: 26, table: 196 };
+const ROWS = 7;
+const ROW_DEPTH = (SHEET.depth - SHEET.header) / ROWS;
+const ROW_SECONDS = 1.1;
+const COLUMNS = 5;
+const TALLEST = 74;
+
+const TILT = 0.73;
+
+/** The spreadsheet lies above the text, on the side of the window where no letter starts. */
+function sheetPlace({ size, top, over, text, stacked }: Place) {
+  const scale = Math.min(size, (over - top) / 212) * (stacked ? 0.9 : 1);
+  return { scale, x: text.left + (SHEET.width / 2 + 6) * scale, y: mix(over, top, 0.46) };
+}
+
 /** One unit wide. The flap is only a fold: light and shade draw the V. */
 function envelope(tone: number) {
   solid(0, 0, 0, 1, 0.05, 0.68, tone, { round: 0.04 });
@@ -17,7 +32,9 @@ function envelope(tone: number) {
 }
 
 /** Rows of envelopes leave from one point behind the window, each row in its own lane. */
-function sendMail(seconds: number, { size, width, top, bottom, window, text, depth }: Place) {
+function sendMail(seconds: number, place: Place) {
+  const { size, width, top, bottom, window, text, depth } = place;
+  const sheet = sheetPlace(place);
   const fromX = (window.left + window.right) / 2;
   const fromY = (window.top + window.bottom) / 2;
   const step = 124 * size;
@@ -30,12 +47,20 @@ function sendMail(seconds: number, { size, width, top, bottom, window, text, dep
       if (x < -60 || x > width + 60) continue;
       const rise = ease((r - 100 * size) / (260 * size));
       const lift = 64 * size * rise;
-      // They land, and become paper again, before the text and before the project above.
+      // They land, and become paper again, before the text, the spreadsheet and the project above.
       const toText = Math.hypot(
         Math.max(text.left - x, x - text.right, 0),
         Math.max(text.top - y + lift * 0.75, y - lift * 0.75 - text.bottom, 0),
       );
-      const flying = Math.min(ease((y - top + 40 * size) / (90 * size)), ease(toText / (46 * size) - 1));
+      const toSheet = Math.hypot(
+        Math.max(Math.abs(x - sheet.x) - (SHEET.width / 2) * sheet.scale, 0),
+        Math.max(Math.abs(y - lift * 0.37 - sheet.y) - (SHEET.depth / 2) * Math.sin(TILT) * sheet.scale - lift * 0.37, 0),
+      );
+      const flying = Math.min(
+        ease((y - top + 40 * size) / (90 * size)),
+        ease(toText / (46 * size) - 1),
+        ease(toSheet / (40 * size) - 0.7),
+      );
       if (flying <= 0) continue;
       save();
       move(x, flying * (lift + 4 * size * Math.sin(seconds * 0.9 + lane * 2 + r * 0.01)), depth(y));
@@ -130,11 +155,61 @@ function growChart(seconds: number, { size, width, under, bottom, window, stacke
   });
 }
 
+/** The list of contacts: each one is ticked when its letter leaves, the list goes up one row, and the chart is counted again. */
+function spreadsheet(seconds: number, place: Place) {
+  const { x, y, scale } = sheetPlace(place);
+  const { width, header, index, table } = SHEET;
+  const steps = seconds / ROW_SECONDS;
+  const gone = Math.floor(steps);
+  const passed = ease((steps - gone) / 0.45);
+  const front = SHEET.depth / 2;
+  const left = -width / 2;
+  const ink = 3;
+
+  save();
+  move(x, 0, place.depth(y));
+  turn("y", 0.1);
+  zoom(scale);
+  solid(0, 0, 0, width, 3, SHEET.depth, 1.56, { round: 5 });
+  solid(0, 3, header / 2 - front, width - 6, 1, header - 6, -1.3, { round: 3, accent: 0.75 });
+
+  const line = (x: number, z: number, w: number, d: number) => solid(x, 3, z, w, 0.5, d, -1.12);
+  for (const x of [index, index + 74, index + 134, table]) line(left + x, header / 2, 1.2, SHEET.depth - header - 4);
+  for (let r = 1; r < ROWS; r++) line(left + table / 2, header - front + r * ROW_DEPTH, table - 4, 1.2);
+
+  for (let r = 0; r <= ROWS; r++) {
+    const id = gone + r;
+    const row = r - passed;
+    // The first row closes under the header while the next one opens at the bottom.
+    const open = clamp(Math.min(row + 1, ROWS - row));
+    if (open < 0.05) continue;
+    const z = header - front + (clamp(row, 0, ROWS - 1) + 0.5) * ROW_DEPTH;
+    const cell = (x: number, w: number, d: number, tone: number, accent = 0) =>
+      solid(left + x + w / 2, 3, z, w, 1.2, d * open, tone, { round: 2, accent });
+    cell(8, 10, 5, 2.4);
+    cell(index + 8, mix(30, 58, random(id * 3)), 6, ink);
+    cell(index + 82, mix(22, 42, random(id * 5 + 1)), 6, 2.4);
+    const sent = ease((ROWS - 2.4 - row) / 0.6);
+    cell(index + 143, 18, 9, 1.95);
+    if (sent > 0.05) solid(left + index + 152, 3, z, 18 * sent, 3, 9 * open * sent, ink, { round: 4.5, accent: 0.9 });
+  }
+
+  const wide = (width - table - 22) / COLUMNS;
+  for (let c = 0; c < COLUMNS; c++) {
+    const countAt = (step: number) => mix(0.24, 0.86, c / (COLUMNS - 1)) + 0.14 * (random(step * 7 + c) * 2 - 1);
+    const height = TALLEST * mix(countAt(gone), countAt(gone + 1), passed);
+    solid(left + table + 11 + (c + 0.5) * wide, 3, front - 26, wide * 0.68, height, 15, 2, { round: 2, accent: c === COLUMNS - 1 ? 0.95 : 0.45 });
+  }
+  line((left + table + width / 2) / 2 + 2, front - 15, width - table - 18, 1.6);
+  back();
+}
+
 export const coldmail: Scene = {
-  tilt: 0.73,
+  tilt: TILT,
   pose: 3,
   build(seconds, place) {
     sendMail(seconds, place);
     growChart(seconds, place);
+    spreadsheet(seconds, place);
   },
 };
