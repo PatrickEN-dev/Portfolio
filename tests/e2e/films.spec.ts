@@ -20,17 +20,20 @@ async function openFilm(page: Page) {
     time: () => film.evaluate((video: HTMLVideoElement) => video.currentTime),
     play: card.getByRole("button", { name: pt.ui.playFilm }),
     pause: card.getByRole("button", { name: pt.ui.pauseFilm }),
-    // The sections get their real height when they come near, so the first jump may land a little off.
-    show: () =>
-      expect
+    // The card slides in, and the sections get their real height only when they come near.
+    show: async () => {
+      let restedAt: number | undefined;
+      await expect
         .poll(async () => {
           await film.scrollIntoViewIfNeeded();
-          return film.evaluate((video) => {
-            const { top, bottom } = video.getBoundingClientRect();
-            return top >= 0 && bottom <= window.innerHeight;
-          });
+          const box = await film.boundingBox();
+          if (!box) return false;
+          const isAtRest = box.x === restedAt;
+          restedAt = box.x;
+          return isAtRest && box.y >= 0 && box.y + box.height <= page.viewportSize()!.height;
         })
-        .toBe(true),
+        .toBe(true);
+    },
   };
 }
 
@@ -90,10 +93,11 @@ test("a visitor who saves data downloads a film only on request", async ({ page 
 
 test("a film that cannot load leaves the picture in its place", async ({ page }) => {
   await page.route("**/films/**", (route) => route.abort());
-  const { film, show } = await openFilm(page);
-  await show().catch(() => {});
+  const { film } = await openFilm(page);
+  const picture = page.getByAltText(`Screenshot ${project.name}`);
+  await picture.scrollIntoViewIfNeeded();
   await expect(film).toHaveCount(0);
-  await expect(page.getByAltText(`Screenshot ${project.name}`)).toBeVisible();
+  await expect(picture).toBeVisible();
 });
 
 test.describe("with less motion", () => {

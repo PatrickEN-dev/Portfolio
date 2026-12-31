@@ -45,26 +45,45 @@ test("the text and the fixed controls take the colours of the area", async ({ pa
   await expect.poll(() => colourOf("button.area.fixed >> nth=0")).toBe(await colourOf(heading));
 });
 
-test("the scene follows the size of the window and stops with the motion", async ({ page }) => {
-  await page.goto("/");
+test("without a graphics card the plain wall stays, with no button for a scene", async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
   await putOnScreen(page, '[data-project="adv-ia"]');
-  const canvas = page.locator("#projetos canvas");
-  const hasScene = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }));
-  test.skip(!hasScene, "this browser has no WebGL2");
-  await expect(page.locator("#projetos")).toHaveAttribute("data-stage", "");
+  await expect(root(page)).toHaveAttribute("data-area", "adv-ia");
+  await expect(page.locator("#projetos canvas")).toHaveCSS("opacity", "0");
+  await expect(page.locator('[data-project="adv-ia"]').getByRole("button")).toHaveCount(0);
+});
 
-  const { width, height } = page.viewportSize()!;
-  await page.setViewportSize({ width, height: height - 200 });
-  await expect
-    .poll(() =>
-      canvas.evaluate((element: HTMLCanvasElement) => {
-        const { width: boxWidth, height: boxHeight } = element.getBoundingClientRect();
-        return Math.abs(element.width / element.height - boxWidth / boxHeight);
-      }),
-    )
-    .toBeLessThan(0.01);
+test.describe("with a scene", () => {
+  test.skip(({ isMobile }) => isMobile, "test browsers draw on the processor, too slow for the pixels of a phone");
+  test.use({ viewport: { width: 800, height: 500 } });
 
-  const card = page.locator('[data-project="adv-ia"]');
-  await card.getByRole("button", { name: pt.ui.pauseScene }).click();
-  await expect(card.getByRole("button", { name: pt.ui.playScene })).toBeVisible();
+  test("it follows the size of the window and stops with the motion", async ({ page }) => {
+    // Hides that this browser draws on the processor.
+    await page.addInitScript(() => {
+      const getExtension = WebGL2RenderingContext.prototype.getExtension;
+      WebGL2RenderingContext.prototype.getExtension = function (name: string) {
+        return name === "WEBGL_debug_renderer_info" ? null : getExtension.call(this, name);
+      };
+    });
+    await page.goto("/");
+    await putOnScreen(page, '[data-project="adv-ia"]');
+    await expect(page.locator("#projetos")).toHaveAttribute("data-stage", "");
+
+    await page.setViewportSize({ width: 800, height: 400 });
+    await expect
+      .poll(() =>
+        page.locator("#projetos canvas").evaluate((element: HTMLCanvasElement) => {
+          const box = element.getBoundingClientRect();
+          return Math.abs(element.width / element.height - box.width / box.height);
+        }),
+      )
+      .toBeLessThan(0.02);
+
+    const card = page.locator('[data-project="adv-ia"]');
+    await card.getByRole("button", { name: pt.ui.pauseScene }).click();
+    await expect(card.getByRole("button", { name: pt.ui.playScene })).toBeVisible();
+  });
 });

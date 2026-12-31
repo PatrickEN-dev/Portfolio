@@ -9,8 +9,9 @@ const FOLD_MS = 300;
 const STAND_MS = 700;
 /** The table is further away than the card, so it scrolls a little slower. */
 const DRIFT = 0.94;
-const FRAMES_PER_CHECK = 90;
+const CHECK_MS = 1500;
 const SLOW_FRAME_MS = 21;
+const HOPELESS_FRAME_MS = 60;
 const LOWEST_PIXEL_RATIO = 0.75;
 /** The wall glides so softly at first that some frames in a row look the same. */
 const STILL_FRAMES_BEFORE_SLEEP = 60;
@@ -46,19 +47,30 @@ function toRgb(color: string): Rgb {
   return [red, green, blue];
 }
 
-/** Half the pixels when frames are slow. If that changes nothing the limit is elsewhere, and they come back for good. */
+/**
+ * Half the pixels when frames are slow. If that changes nothing the limit is elsewhere, such as a battery saver, and they
+ * come back for good. Returns false when this machine cannot draw the scene at all.
+ */
 function watchPace(view: View) {
   let times: number[] = [];
+  let total = 0;
   let slow = 0;
   let sharp = 0;
-  let settled = false;
-  return (passed: number) => {
-    if (settled || times.push(passed) < FRAMES_PER_CHECK) return;
-    const median = times.sort((a, b) => a - b)[FRAMES_PER_CHECK / 2] ?? 0;
+  let isSettled = false;
+  return (passed: number): boolean => {
+    if (isSettled) return true;
+    times.push(passed);
+    total += passed;
+    if (total < CHECK_MS) return true;
+    const median = times.sort((a, b) => a - b)[times.length >> 1] ?? 0;
     times = [];
-    if (slow && median > slow * 0.85) {
+    total = 0;
+    if (median > HOPELESS_FRAME_MS) {
+      if (view.pixelRatio <= LOWEST_PIXEL_RATIO) return false;
+      view.pixelRatio = LOWEST_PIXEL_RATIO;
+    } else if (slow && median > slow * 0.85) {
       view.pixelRatio = sharp;
-      settled = true;
+      isSettled = true;
     } else if (median > SLOW_FRAME_MS && view.pixelRatio > LOWEST_PIXEL_RATIO) {
       slow = median;
       sharp = view.pixelRatio;
@@ -66,6 +78,7 @@ function watchPace(view: View) {
     } else {
       slow = 0;
     }
+    return true;
   };
 }
 
@@ -184,7 +197,10 @@ export function openStage({ section, wall, door, canvas }: Stage): () => void {
     }
     const passed = last ? now - last : 0;
     last = now;
-    if (passed) pace(passed);
+    if (passed && !pace(passed)) {
+      close();
+      return;
+    }
     if (isStale || density !== screenDensity()) {
       isStale = false;
       measure();

@@ -150,7 +150,14 @@ function prismMesh(): Float32Array {
   return new Float32Array(mesh);
 }
 
-/** One mesh, one lamp and two draw calls for everything. Null without WebGL2, or when the browser says it would be slow. */
+/** Remote desktops, virtual machines and test browsers may draw on the processor, and a scene would freeze the page. */
+function drawsOnTheProcessor(gl: WebGL2RenderingContext): boolean {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer: unknown = info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+  return typeof renderer === "string" && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+}
+
+/** One mesh, one lamp and two draw calls for everything. Null without WebGL2 or a graphics card. */
 export function openWorkshop(canvas: HTMLCanvasElement): ((view: View) => void) | null {
   const gl = canvas.getContext("webgl2", {
     alpha: false,
@@ -158,7 +165,7 @@ export function openWorkshop(canvas: HTMLCanvasElement): ((view: View) => void) 
     powerPreference: "low-power",
     failIfMajorPerformanceCaveat: true,
   });
-  if (!gl) return null;
+  if (!gl || drawsOnTheProcessor(gl)) return null;
   for (const name of ["EXT_color_buffer_float", "EXT_color_buffer_half_float"]) gl.getExtension(name);
 
   const levels = window.matchMedia("(pointer: coarse)").matches ? 9 : 10;
