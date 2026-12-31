@@ -91,15 +91,15 @@ export const projects: readonly ProjectMeta[] = [
     year: "2026",
   },
   {
-    slug: "banco-agil",
-    msgKey: "bancoAgil",
-    name: "Banco Ágil · AI Agents",
+    slug: "cimbre",
+    msgKey: "cimbre",
+    name: "Cimbre · AI Agent",
     statusKey: "showcase",
     stack: ["Python", "FastAPI", "OpenAI", "PostgreSQL", "Next.js"],
-    image: "/projects/banco-agil.webp",
+    image: "/projects/cimbre.webp",
     liveHref: "https://ia-agent-tech-for-humans-frontend.vercel.app",
     repoHref: "https://github.com/PatrickEN-dev/IA-Agent-Tech-For-Humans-Back-end",
-    year: "2025",
+    year: "2026",
   },
 ];
 

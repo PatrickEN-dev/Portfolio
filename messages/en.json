@@ -90,9 +90,9 @@
         "tagline": "Dashboard for road freight carriers: dispatchers type a plate, invoice or city and see where the truck is and when it arrives. Includes a fleet map, part wear shown on a 3D truck, profit by route and Excel import with a review before saving. Front end with fictional data, in English and Portuguese.",
         "metric": "3D engine and map written from scratch"
       },
-      "bancoAgil": {
-        "tagline": "Conversational banking assistant with four specialized agents for triage, credit analysis, currency exchange and financial profiling. A deterministic state machine runs the conversation: the LLM interprets language, but never decides a credit limit. The interface is in Portuguese, with one-click demo customers; the first load can take about a minute.",
-        "metric": "312 back-end tests · 84% coverage"
+      "cimbre": {
+        "tagline": "Conversational credit assistant for a fictional bank, with accounts in Brazil and the United States. The language model helps read the message, but code makes the credit decision and the customer confirms it. Every answer shows how it was made, and a person can review it. In English and Portuguese, with one-click demo customers; the first answer can take about 35 seconds.",
+        "metric": "6600+ back-end tests · 98% coverage"
       }
     }
   },
