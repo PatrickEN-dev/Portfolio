@@ -57,20 +57,34 @@ test("without a graphics card the plain wall stays, with no button for a scene",
 });
 
 test.describe("with a scene", () => {
-  test.skip(({ isMobile }) => isMobile, "test browsers draw on the processor, too slow for the pixels of a phone");
+  test.skip(({ isMobile }) => isMobile, "the same code, with more pixels to copy");
   test.use({ viewport: { width: 800, height: 500 } });
 
   test("it follows the size of the window and stops with the motion", async ({ page }) => {
-    // Hides that this browser draws on the processor.
+    // Test browsers draw on the processor, which the site refuses. This hides it, and counts the drawing instead of doing it.
     await page.addInitScript(() => {
-      const getExtension = WebGL2RenderingContext.prototype.getExtension;
-      WebGL2RenderingContext.prototype.getExtension = function (name: string) {
+      const gl = WebGL2RenderingContext.prototype;
+      const getExtension = gl.getExtension;
+      gl.getExtension = function (name: string) {
         return name === "WEBGL_debug_renderer_info" ? null : getExtension.call(this, name);
       };
+      gl.generateMipmap = () => {};
+      gl.drawArraysInstanced = () => {
+        const { dataset } = document.documentElement;
+        dataset.draws = String(Number(dataset.draws ?? 0) + 1);
+      };
     });
+    const draws = async () => Number(await root(page).getAttribute("data-draws"));
+    const isDrawing = async () => {
+      const before = await draws();
+      await page.waitForTimeout(300);
+      return (await draws()) > before;
+    };
+
     await page.goto("/");
     await putOnScreen(page, '[data-project="adv-ia"]');
     await expect(page.locator("#projetos")).toHaveAttribute("data-stage", "");
+    await expect.poll(isDrawing).toBe(true);
 
     await page.setViewportSize({ width: 800, height: 400 });
     await expect
@@ -84,6 +98,8 @@ test.describe("with a scene", () => {
 
     const card = page.locator('[data-project="adv-ia"]');
     await card.getByRole("button", { name: pt.ui.pauseScene }).click();
-    await expect(card.getByRole("button", { name: pt.ui.playScene })).toBeVisible();
+    await expect.poll(isDrawing).toBe(false);
+    await card.getByRole("button", { name: pt.ui.playScene }).click();
+    await expect.poll(isDrawing).toBe(true);
   });
 });
