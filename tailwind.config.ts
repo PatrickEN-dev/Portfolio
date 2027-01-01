@@ -45,7 +45,7 @@ const config: Config = {
         "display-md": ["clamp(1.75rem, 4vw, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.025em", fontWeight: "600" }],
         "display-sm": ["clamp(1.25rem, 2.5vw, 2rem)", { lineHeight: "1.15", letterSpacing: "-0.02em", fontWeight: "600" }],
         "body-lg": ["clamp(1rem, 1.15vw, 1.15rem)", { lineHeight: "1.55" }],
-        "label-xs": ["0.7rem", { lineHeight: "1.2", letterSpacing: "0.14em" }],
+        "label-xs": ["0.75rem", { lineHeight: "1.2", letterSpacing: "0.14em" }],
       },
     },
   },

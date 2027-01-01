@@ -80,7 +80,7 @@
     "status": {
       "production": "In production",
       "showcase": "Showcase",
-      "client": "Client project",
+      "development": "In development",
       "demo": "Live demo"
     },
     "items": {
@@ -242,13 +242,6 @@
     }
   },
   "figures": {
-    "resilience": {
-      "label": "A system in production standing on columns. A traffic spike, an external outage and a new rule fall on it, one after another. It absorbs the impact, keeps serving and settles each one.",
-      "system": "System in production",
-      "spike": "Traffic spike",
-      "outage": "External outage",
-      "rule": "New rule"
-    },
     "paytheory": {
       "label": "A package of code goes through build, tests and deploy, and the pipeline time falls from 1 hour to 28 minutes.",
       "build": "Build",
@@ -286,59 +279,12 @@
       "companies": "1000+ companies",
       "isolation": "Isolated data"
     },
-    "architecture": {
-      "label": "Requests leave the API and wait in the queue. When it fills up, two more services start and the queue empties.",
-      "api": "API",
-      "queue": "Queue",
-      "services": "Services"
-    },
-    "product": {
-      "label": "The business problem comes first. Out of three solutions, the one that fits goes in.",
-      "problem": "Problem",
-      "solution": "Solution"
-    },
-    "production": {
-      "label": "A monitor watches the system in production: a failure shows on the line, gets noticed, and the system recovers.",
-      "screen": "Production",
-      "live": "Live",
-      "failure": "Failure",
-      "recovered": "Recovered"
-    },
-    "leadership": {
-      "label": "A lead and three developers around the sprint board: tasks move from To do to Done.",
-      "toDo": "To do",
-      "doing": "Doing",
-      "done": "Done"
-    },
-    "ai": {
-      "label": "An AI chip starts three steps in order: it looks up the knowledge base, validates the context and only then answers.",
-      "chip": "AI"
-    },
     "layers": {
       "label": "A system in layers: front-end, back-end, data and cloud. The back-end is the biggest layer, and a request goes down to the data and comes back.",
       "frontend": "Front-end",
       "backend": "Back-end",
       "data": "Data",
       "cloud": "Cloud"
-    },
-    "onboarding": {
-      "label": "An unknown system: the way through lights up fast, and the question at the end becomes a finished delivery."
-    },
-    "runtime": {
-      "label": "After the release, the system is checked day after day, and the problem that comes up on the way gets solved."
-    },
-    "business": {
-      "label": "A scale between the technical side and the business cost that finds its balance."
-    },
-    "ownership": {
-      "label": "Whoever builds the product carries it from start to finish and hands it to the user."
-    },
-    "reply": {
-      "label": "A conversation: the company says it has an opening, and Patrick replies within 24 hours, on business days.",
-      "company": "Your company",
-      "opening": "We have an opening",
-      "answer": "I reply within 24h",
-      "when": "on business days"
     }
   },
   "contact": {

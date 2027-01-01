@@ -45,7 +45,7 @@ export default async function Hero() {
               variant="primary"
               external
               trailing={
-                <span className="font-mono text-[0.65rem] uppercase tracking-widest text-linen/60 group-hover:text-linen">
+                <span className="font-mono text-[0.75rem] uppercase tracking-wider text-linen/60 group-hover:text-linen">
                   PDF
                 </span>
               }
@@ -81,7 +81,7 @@ export default async function Hero() {
           </div>
         </div>
 
-        <div className="relative z-10 font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft">
+        <div className="relative z-10 font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft">
           © 2026 {profile.shortName}
         </div>
       </div>

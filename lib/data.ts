@@ -64,13 +64,6 @@ export const experience: readonly ExperienceMeta[] = [...experienceEntries].sort
 
 export const projects: readonly ProjectMeta[] = [
   {
-    slug: "adv-ia",
-    msgKey: "advIa",
-    name: "ADV-IA",
-    statusKey: "client",
-    stack: ["LangGraph", "Anthropic", "RAG", "N8N"],
-  },
-  {
     slug: "coldmail",
     msgKey: "coldmail",
     name: "Coldmail",
@@ -103,6 +96,13 @@ export const projects: readonly ProjectMeta[] = [
     liveHref: "https://ia-agent-tech-for-humans-frontend.vercel.app",
     repoHref: "https://github.com/PatrickEN-dev/IA-Agent-Tech-For-Humans-Back-end",
     year: "2026",
+  },
+  {
+    slug: "adv-ia",
+    msgKey: "advIa",
+    name: "ADV-IA",
+    statusKey: "development",
+    stack: ["LangGraph", "Anthropic", "RAG", "N8N"],
   },
 ];
 

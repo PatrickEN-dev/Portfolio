@@ -27,7 +27,7 @@ export default function AboutSummary({ t }: { t: Translations }) {
       </p>
 
       <div className="mt-7 pt-6 border-t border-espresso/10">
-        <div className={monoLabelClasses({ className: "mb-3 text-[0.6rem]" })}>
+        <div className={monoLabelClasses({ className: "mb-3" })}>
           {t.stackLabel}
         </div>
         <div className="flex flex-wrap items-center gap-3 text-caramel">
@@ -36,7 +36,7 @@ export default function AboutSummary({ t }: { t: Translations }) {
             return <Icon key={name} className="h-6 w-6" aria-label={name} />;
           })}
         </div>
-        <div className={monoLabelClasses({ className: "mt-4 text-[0.6rem]" })}>
+        <div className={monoLabelClasses({ className: "mt-4" })}>
           {t.workModel}
         </div>
       </div>

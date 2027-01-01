@@ -70,20 +70,13 @@ export function check(pen: Pen, x: number, y: number, size: number, color: strin
   trace(pen, color, size * 0.26, [[x - size * 0.44, y + size * 0.04], [x - size * 0.12, y + size * 0.38], [x + size * 0.48, y - size * 0.34]]);
 }
 
-/** A green tick for what is done, a warning for what is not. */
-export function mark(pen: Pen, x: number, y: number, radius: number, isDone: boolean) {
-  dot(pen, x, y, radius, css(isDone ? palette.green : palette.alert));
-  if (isDone) {
-    check(pen, x, y, radius, "#fff");
-    return;
-  }
-  trace(pen, ink.black, radius * 0.26, [[x, y - radius * 0.5], [x, y + radius * 0.1]]);
-  dot(pen, x, y + radius * 0.5, radius * 0.15, ink.black);
+/** A green tick for what is done. */
+export function mark(pen: Pen, x: number, y: number, radius: number) {
+  dot(pen, x, y, radius, css(palette.green));
+  check(pen, x, y, radius, "#fff");
 }
 
 export const seal: Print = { width: 24, height: 24, paper: palette.green, draw: (pen) => check(pen, 12, 12, 12, "#fff") };
-
-export const warning: Print = { width: 24, height: 24, paper: palette.alert, draw: (pen) => mark(pen, 12, 12, 12, false) };
 
 /** One word in the middle. */
 export const word = (
@@ -110,7 +103,7 @@ export function tag(width: number, height: number, text: string, { size = 0.45, 
         align: isDone ? "left" : "center",
         max: isDone ? width * 0.91 - height * 0.85 : width * 0.88,
       });
-      if (isDone) mark(pen, width - height * 0.5, height * 0.5, height * 0.24, true);
+      if (isDone) mark(pen, width - height * 0.5, height * 0.5, height * 0.24);
     },
   };
 }
@@ -139,7 +132,7 @@ export function plate(
         tracking: -0.045,
         max: width - pad * 2 - (isDone ? height * 0.3 : 0),
       });
-      if (isDone) mark(pen, width - pad - height * 0.1, height * 0.67, height * 0.105, true);
+      if (isDone) mark(pen, width - pad - height * 0.1, height * 0.67, height * 0.105);
     },
   };
 }

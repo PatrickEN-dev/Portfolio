@@ -11,10 +11,9 @@ type Props = {
   summary: string;
   body: string;
   icon: ReactNode;
-  figure: ReactNode;
 };
 
-export default function DifferentialCard({ index, title, summary, body, icon, figure }: Props) {
+export default function DifferentialCard({ index, title, summary, body, icon }: Props) {
   return (
     <m.article
       initial={{ opacity: 0, y: 24 }}
@@ -26,16 +25,14 @@ export default function DifferentialCard({ index, title, summary, body, icon, fi
         "group relative flex flex-col min-h-[260px] md:min-h-[320px]",
       )}
     >
-      <div className="mb-3 flex items-center justify-between no-3d:mb-0">
+      <div className="flex items-center justify-between">
         {icon}
-        <span className="font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft">
+        <span className="font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
-      <div className="-mx-2.5 my-auto max-w-[400px] no-3d:hidden">{figure}</div>
-
-      <div className="pt-1.5 no-3d:mt-auto no-3d:pt-8">
+      <div className="mt-auto pt-8">
         <h3 className="font-display text-display-sm tracking-tighter2 text-ink leading-tight">
           {title}
         </h3>

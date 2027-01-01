@@ -15,7 +15,7 @@ export default function DifferentialPhotoCard() {
       />
 
       <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/85 via-espresso/30 to-transparent pointer-events-none">
-        <div className="font-mono text-[0.65rem] uppercase tracking-widest text-linen/70 mb-1">
+        <div className="font-mono text-[0.75rem] uppercase tracking-wider text-linen/70 mb-1">
           {"<patrick />"}
         </div>
         <div className="font-display text-sm text-linen font-semibold">

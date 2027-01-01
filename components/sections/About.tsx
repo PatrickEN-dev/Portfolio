@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import SectionFigure from "@/components/ui/SectionFigure";
 import SlideIn from "@/components/ui/SlideIn";
 import AboutFichaTecnica from "@/components/sections/about/AboutFichaTecnica";
 import AboutStats from "@/components/sections/about/AboutStats";
@@ -37,8 +36,6 @@ export default async function About() {
             />
           </SlideIn>
         </div>
-
-        <SectionFigure name="resilience" className="-mb-11 -mt-4 aspect-[524/376] md:aspect-[var(--frame)]" />
 
         <div className="mt-14 md:mt-24">
           <AboutFichaTecnica

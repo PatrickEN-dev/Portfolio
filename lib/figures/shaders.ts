@@ -162,7 +162,7 @@ void main(){
   o=vec4(s/n);
 }`;
 
-/** A positive size comes a little forward, so that the pieces around do not cut the glow. */
+/** It comes a little forward, so that the pieces around do not cut the glow. */
 export const GLOW_VERTEX = `#version 300 es
 precision highp float;
 layout(location=2) in vec4 i0;
@@ -175,8 +175,8 @@ flat out vec4 c;
 void main(){
   q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;
   c=i1;
-  vec4 p=M*vec4(i0.xyz,1),f=M*vec4(i0.xyz+normalize(E-i0.xyz)*max(i0.w,0.)*.7,1);
-  p.xy+=q*abs(i0.w)*K;
+  vec4 p=M*vec4(i0.xyz,1),f=M*vec4(i0.xyz+normalize(E-i0.xyz)*i0.w*.7,1);
+  p.xy+=q*i0.w*K;
   gl_Position=vec4(p.xy,f.z/f.w*p.w,p.w);
 }`;
 

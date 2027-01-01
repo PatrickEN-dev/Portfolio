@@ -34,7 +34,7 @@ async function isMoving(page: Page, name: keyof typeof frames) {
 
 test("without a graphics card the page closes the places of the figures", async ({ page }) => {
   await page.goto("/");
-  await figure(page, "resilience").scrollIntoViewIfNeeded();
+  await figure(page, "paytheory").scrollIntoViewIfNeeded();
   await expect(page.locator("html")).toHaveAttribute("data-figures", "off");
   for (const canvas of await page.locator("canvas[role=img]").all()) await expect(canvas).toBeHidden();
   await expect(pause(page)).toBeHidden();
@@ -50,27 +50,51 @@ test("a figure moves while it is on the screen, and its button stops it", async 
   await page.goto("/");
   await expect(pause(page)).toBeHidden();
 
-  await figure(page, "resilience").scrollIntoViewIfNeeded();
-  await expect.poll(() => isMoving(page, "resilience")).toBe(true);
-  expect(await drawings(page, "reply")).toBe(0);
+  await figure(page, "paytheory").scrollIntoViewIfNeeded();
+  await expect.poll(() => isMoving(page, "paytheory")).toBe(true);
+  expect(await drawings(page, "layers")).toBe(0);
 
   await pause(page).click();
-  await expect.poll(() => isMoving(page, "resilience")).toBe(false);
+  await expect.poll(() => isMoving(page, "paytheory")).toBe(false);
   await page.getByRole("button", { name: pt.ui.playFigures }).click();
-  await expect.poll(() => isMoving(page, "resilience")).toBe(true);
+  await expect.poll(() => isMoving(page, "paytheory")).toBe(true);
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(pause(page)).toBeHidden();
-  await expect.poll(() => isMoving(page, "resilience")).toBe(false);
+  await expect.poll(() => isMoving(page, "paytheory")).toBe(false);
+});
+
+test("a figure waits until a good part of it can be seen", async ({ page }) => {
+  await pretendGraphicsCard(page);
+  await page.goto("/");
+  const show = (part: number) =>
+    figure(page, "sttart").evaluate((canvas, shown) => {
+      const { top, height } = canvas.getBoundingClientRect();
+      window.scrollBy({ top: top - window.innerHeight + height * shown, behavior: "instant" });
+    }, part);
+  await show(0.25);
+  await expect.poll(() => drawings(page, "sttart")).toBeGreaterThan(0);
+  expect(await isMoving(page, "sttart")).toBe(false);
+  await show(0.8);
+  await expect.poll(() => isMoving(page, "sttart")).toBe(true);
+});
+
+test("a figure tells its story once, rests, and its button leaves", async ({ page }) => {
+  await pretendGraphicsCard(page);
+  await page.goto("/");
+  await figure(page, "sttart").scrollIntoViewIfNeeded();
+  await expect.poll(() => isMoving(page, "sttart")).toBe(true);
+  await expect.poll(() => isMoving(page, "sttart"), { timeout: 20_000 }).toBe(false);
+  await expect(pause(page)).toBeHidden();
 });
 
 test("with reduced motion each figure is one still picture", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await pretendGraphicsCard(page);
   await page.goto("/");
-  await figure(page, "resilience").scrollIntoViewIfNeeded();
-  await expect.poll(() => drawings(page, "resilience")).toBeGreaterThan(0);
-  await expect.poll(() => isMoving(page, "resilience")).toBe(false);
+  await figure(page, "paytheory").scrollIntoViewIfNeeded();
+  await expect.poll(() => drawings(page, "paytheory")).toBeGreaterThan(0);
+  await expect.poll(() => isMoving(page, "paytheory")).toBe(false);
   await expect(pause(page)).toBeHidden();
 });
 

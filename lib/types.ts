@@ -1,4 +1,4 @@
-export type ProjectStatusKey = "production" | "demo" | "showcase" | "client";
+export type ProjectStatusKey = "production" | "demo" | "showcase" | "development";
 
 export type ProjectMeta = {
   slug: string;

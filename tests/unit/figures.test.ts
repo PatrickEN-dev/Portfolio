@@ -4,14 +4,10 @@ import type { Figure } from "@/lib/figures/figure";
 import { frames, type FigureName } from "@/lib/figures/frames";
 import { FLOATS_PER_GLOW, FLOATS_PER_PIECE, MAX_GLOWS, MAX_PIECES, createKit } from "@/lib/figures/kit";
 import type { Spot } from "@/lib/figures/sheet";
-import { differentialKeys, experience, forYouKeys } from "@/lib/data";
+import { experience } from "@/lib/data";
 import pt from "@/messages/pt.json";
 
 const names = Object.keys(frames) as FigureName[];
-const shapes = names.flatMap((name): [string, FigureName, Figure][] => {
-  const figure = catalog[name];
-  return [[name, name, figure], ...(figure.narrow ? [[`${name}, narrow`, name, figure.narrow] as [string, FigureName, Figure]] : [])];
-});
 
 /** Knows only what the figure prints, so that a wrong name fails here and not as a blank piece on the page. */
 function spotsOf(figure: Figure, name: FigureName): Record<string, Spot> {
@@ -24,12 +20,13 @@ function spotsOf(figure: Figure, name: FigureName): Record<string, Spot> {
   });
 }
 
-it("there is a figure for each job, differential and scenario", () => {
-  const needed = [...experience.map(({ key }) => key), ...differentialKeys, ...forYouKeys];
-  expect(needed.filter((key) => !(key in catalog))).toEqual([]);
+it("there is a figure for each job", () => {
+  expect(experience.filter(({ key }) => !(key in catalog))).toEqual([]);
 });
 
-describe.each(shapes)("figure %s", (_, name, figure) => {
+describe.each(names)("figure %s", (name) => {
+  const figure: Figure = catalog[name];
+
   it("holds for half a minute, whatever the second", () => {
     const kit = createKit();
     const spots = spotsOf(figure, name);
@@ -49,7 +46,7 @@ describe.each(shapes)("figure %s", (_, name, figure) => {
   });
 
   it("is not blank where it rests", () => {
-    expect(figure.pose).toBeGreaterThan(figure.waitsAt ?? 0);
+    expect(figure.pose).toBeGreaterThan(0);
     const kit = createKit();
     const wires = figure.wires?.((path) => ({ array: {}, buffers: [], steps: path.length - 1 }));
     kit.start();

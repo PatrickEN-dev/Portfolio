@@ -27,7 +27,7 @@ export function cardClasses({ padding = "md", hover = true, className }: CardOpt
 
 /**
  * Standard mono uppercase label classes (eyebrows, tags, captions).
- * Variant `size`: xs ≈ 10px, sm ≈ 12px. Color uses semantic ink tokens.
+ * Color uses semantic ink tokens.
  */
 type MonoLabelOptions = {
   size?: "xs" | "sm";
@@ -36,7 +36,7 @@ type MonoLabelOptions = {
 };
 
 const MONO_SIZE = {
-  xs: "text-[0.65rem]",
+  xs: "text-[0.75rem]",
   sm: "text-xs",
 } as const;
 
@@ -49,7 +49,7 @@ const MONO_COLOR = {
 
 export function monoLabelClasses({ size = "xs", color = "soft", className }: MonoLabelOptions = {}): string {
   return cn(
-    "font-mono uppercase tracking-widest",
+    "font-mono uppercase tracking-wider",
     MONO_SIZE[size],
     MONO_COLOR[color],
     className,

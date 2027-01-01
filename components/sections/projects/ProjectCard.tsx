@@ -75,7 +75,7 @@ export default function ProjectCard({
             return (
               <span
                 key={t}
-                className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] md:text-[0.7rem] uppercase tracking-widest text-espresso/80 bg-[color-mix(in_srgb,rgb(var(--c-linen)),rgb(var(--c-espresso))_7%)] px-2 md:px-2.5 py-1 rounded-full"
+                className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-wider text-espresso/80 bg-[color-mix(in_srgb,rgb(var(--c-linen)),rgb(var(--c-espresso))_7%)] px-2 md:px-2.5 py-1 rounded-full"
               >
                 <Icon className="h-3.5 w-3.5 text-caramel" strokeWidth={1.7} />
                 {t}
