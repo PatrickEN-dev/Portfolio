@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { skillsCategories } from "@/lib/data";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import SectionFigure from "@/components/ui/SectionFigure";
 import SkillCategoryCard from "@/components/sections/skills/SkillCategoryCard";
 
 export default async function Skills() {
@@ -20,9 +21,13 @@ export default async function Skills() {
       <div className="mx-auto w-full max-w-7xl">
         <SectionEyebrow className="mb-4">{t("eyebrow")}</SectionEyebrow>
 
-        <h2 className="font-display text-display-lg tracking-tightest max-w-3xl mb-12 md:mb-16">
-          {t("title")}
-        </h2>
+        <div className="relative mb-12 md:mb-16">
+          <h2 className="font-display text-display-lg tracking-tightest max-w-3xl">{t("title")}</h2>
+          <SectionFigure
+            name="layers"
+            className="mx-auto mt-6 max-w-[420px] [--size:min(600px,43vw)] xl:absolute xl:-right-[34px] xl:bottom-[calc(-42px-0.123*var(--size))] xl:m-0 xl:w-[var(--size)] xl:max-w-none"
+          />
+        </div>
 
         <div className="grid gap-5 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {categories.map((cat, i) => (

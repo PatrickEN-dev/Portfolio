@@ -6,7 +6,7 @@ type MaybeSavingData = { connection?: { saveData?: boolean } };
 
 let paused = (globalThis.navigator as MaybeSavingData | undefined)?.connection?.saveData === true;
 
-/** One choice for everything that moves in the projects: the films and the scenes behind them. */
+/** One choice for everything that moves in the page: the films, the scenes behind them and the 3D figures. */
 export const isMotionPaused = () => paused;
 
 export function setMotionPaused(value: boolean) {

@@ -1,6 +1,7 @@
 import { isMotionPaused, onMotionChange } from "@/lib/motion";
 import { scenes } from "./catalog";
 import { clamp, ease, mix } from "./math";
+import { watchPace } from "./pace";
 import { origin } from "./placing";
 import type { Box, Place, Scene } from "./scene";
 import { openWorkshop, type Rgb, type View } from "./workshop";
@@ -9,10 +10,6 @@ const FOLD_MS = 300;
 const STAND_MS = 700;
 /** The table is further away than the card, so it scrolls a little slower. */
 const DRIFT = 0.94;
-const CHECK_MS = 1500;
-const SLOW_FRAME_MS = 21;
-const HOPELESS_FRAME_MS = 60;
-const LOWEST_PIXEL_RATIO = 0.75;
 /** The wall glides so softly at first that some frames in a row look the same. */
 const STILL_FRAMES_BEFORE_SLEEP = 60;
 
@@ -45,41 +42,6 @@ function boxIn(section: HTMLElement, element: HTMLElement): Box {
 function toRgb(color: string): Rgb {
   const [red = 0, green = 0, blue = 0] = (color.match(/[\d.]+/g) ?? []).map((value) => Number(value) / 255);
   return [red, green, blue];
-}
-
-/**
- * Half the pixels when frames are slow. If that changes nothing the limit is elsewhere, such as a battery saver, and they
- * come back for good. Returns false when this machine cannot draw the scene at all.
- */
-function watchPace(view: View) {
-  let times: number[] = [];
-  let total = 0;
-  let slow = 0;
-  let sharp = 0;
-  let isSettled = false;
-  return (passed: number): boolean => {
-    if (isSettled) return true;
-    times.push(passed);
-    total += passed;
-    if (total < CHECK_MS) return true;
-    const median = times.sort((a, b) => a - b)[times.length >> 1] ?? 0;
-    times = [];
-    total = 0;
-    if (median > HOPELESS_FRAME_MS) {
-      if (view.pixelRatio <= LOWEST_PIXEL_RATIO) return false;
-      view.pixelRatio = LOWEST_PIXEL_RATIO;
-    } else if (slow && median > slow * 0.85) {
-      view.pixelRatio = sharp;
-      isSettled = true;
-    } else if (median > SLOW_FRAME_MS && view.pixelRatio > LOWEST_PIXEL_RATIO) {
-      slow = median;
-      sharp = view.pixelRatio;
-      view.pixelRatio = Math.max(LOWEST_PIXEL_RATIO, sharp * 0.7);
-    } else {
-      slow = 0;
-    }
-    return true;
-  };
 }
 
 /** Draws the scene of the current area behind its card. Without WebGL2 the wall under the canvas keeps its flat colour. */
@@ -246,8 +208,8 @@ export function openStage({ section, wall, door, canvas }: Stage): () => void {
     isStale = true;
     wake();
   });
-  const near = new IntersectionObserver(([entry]) => {
-    isNear = entry?.isIntersecting ?? false;
+  const near = new IntersectionObserver((entries) => {
+    isNear = entries.at(-1)?.isIntersecting ?? isNear;
     wake();
   });
   const wallChanged = new MutationObserver(wake);

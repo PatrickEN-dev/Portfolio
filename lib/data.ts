@@ -10,7 +10,7 @@ import type { AppLocale } from "@/i18n/routing";
 export const profile = {
   name: "Patrick de Almeida Engela",
   shortName: "Patrick Almeida",
-  yearsExperience: 4,
+  yearsExperience: 5,
   portrait: "/me/portrait.jpg",
   headshot: "/me/headshot.jpg",
   englishCertHref: "https://cert.efset.org/pt/VJSXFm",
@@ -28,7 +28,7 @@ export function getContacts(locale: AppLocale): readonly ContactMeta[] {
 }
 
 export const stats: readonly StatMeta[] = [
-  { key: "Years", value: 4, suffix: "+" },
+  { key: "Years", value: 5, suffix: "" },
   { key: "Clients", value: 4, suffix: "+" },
   { key: "Fintechs", value: 3, suffix: "" },
   { key: "Saas", value: 3, suffix: "+" },

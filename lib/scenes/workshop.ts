@@ -1,5 +1,6 @@
-import { FLOATS_PER_SOLID, finish, solids } from "./placing";
+import { buildProgram, drawsOnTheProcessor } from "./gl";
 import { clamp } from "./math";
+import { FLOATS_PER_SOLID, finish, solids } from "./placing";
 
 export type Rgb = readonly [red: number, green: number, blue: number];
 
@@ -107,24 +108,6 @@ void main(){
   o=vec4(c+(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/170.,1);
 }`;
 
-function buildProgram(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  const uniforms = Object.fromEntries(UNIFORMS.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<
-    (typeof UNIFORMS)[number],
-    WebGLUniformLocation | null
-  >;
-  return { program, uniforms };
-}
-
 /** The rounded outline, its walls and its two lids. The vertex shader gives them the size of each solid. */
 function prismMesh(): Float32Array {
   const ring: number[][] = [];
@@ -150,13 +133,6 @@ function prismMesh(): Float32Array {
   return new Float32Array(mesh);
 }
 
-/** Remote desktops, virtual machines and test browsers may draw on the processor, and a scene would freeze the page. */
-function drawsOnTheProcessor(gl: WebGL2RenderingContext): boolean {
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const renderer: unknown = info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
-  return typeof renderer === "string" && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
-}
-
 /** One mesh, one lamp and two draw calls for everything. Null without WebGL2 or a graphics card. */
 export function openWorkshop(canvas: HTMLCanvasElement): ((view: View) => void) | null {
   const gl = canvas.getContext("webgl2", {
@@ -170,8 +146,8 @@ export function openWorkshop(canvas: HTMLCanvasElement): ((view: View) => void) 
 
   const levels = window.matchMedia("(pointer: coarse)").matches ? 9 : 10;
   const mapSize = 2 ** levels;
-  const shadow = buildProgram(gl, VERTEX, SHADOW_HEIGHT);
-  const paint = buildProgram(gl, VERTEX, paintShader(levels));
+  const shadow = buildProgram(gl, VERTEX, SHADOW_HEIGHT, UNIFORMS);
+  const paint = buildProgram(gl, VERTEX, paintShader(levels), UNIFORMS);
   if (!shadow || !paint) return null;
 
   const mesh = prismMesh();

@@ -27,8 +27,8 @@ export default function ProjectFilm({ film, description, labels, onFail }: Props
   useEffect(() => {
     const element = video.current;
     if (!element) return;
-    const player = new IntersectionObserver(([entry]) => entry && setVisible(entry.isIntersecting), { threshold: 0.45 });
-    const loader = new IntersectionObserver(([entry]) => entry && setNear(entry.isIntersecting), { rootMargin: "60% 0px" });
+    const player = new IntersectionObserver((entries) => setVisible(entries.at(-1)?.isIntersecting === true), { threshold: 0.45 });
+    const loader = new IntersectionObserver((entries) => setNear(entries.at(-1)?.isIntersecting === true), { rootMargin: "60% 0px" });
     player.observe(element);
     loader.observe(element);
     return () => {

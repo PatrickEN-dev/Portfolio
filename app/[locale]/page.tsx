@@ -10,12 +10,14 @@ import ScrollProgress from "@/components/ui/ScrollProgress";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import LocaleSwitcher from "@/components/ui/LocaleSwitcher";
 import BackToTop from "@/components/ui/BackToTop";
+import FiguresPause from "@/components/ui/FiguresPause";
 
 export default function Page() {
   return (
     <main className="relative">
       <LocaleSwitcher />
       <ThemeToggle />
+      <FiguresPause />
       <ScrollProgress />
       <Hero />
       <About />

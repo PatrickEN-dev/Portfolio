@@ -1,9 +1,9 @@
 {
   "metadata": {
     "title": "Patrick Almeida · Full Stack Engineer",
-    "description": "Full Stack Engineer with 4+ years in fintech, CRM and SaaS. TypeScript, React, Next.js, Node.js, Python and AI agents. Remote from Brazil on US hours, as a contractor, via EOR or full-time.",
+    "description": "Full Stack Engineer with 5 years in fintech, CRM and SaaS. TypeScript, React, Next.js, Node.js, Python and AI agents. Remote from Brazil on US hours, as a contractor, via EOR or full-time.",
     "ogTitle": "Patrick Almeida · Full Stack Engineer (TypeScript, React, Node.js, Python, AI)",
-    "ogDescription": "Cut infrastructure costs by 93%, took instant-payment confirmation from 5s to 0.9s, and built tenant isolation for a CRM used by 200+ companies."
+    "ogDescription": "Cut infrastructure costs by 93%, took instant-payment confirmation from 5s to 0.9s, and built tenant isolation for a CRM used by 1000+ companies."
   },
   "ui": {
     "downloadCV": "Download CV",
@@ -13,6 +13,8 @@
     "pauseFilm": "Pause video",
     "playScene": "Play background animation",
     "pauseScene": "Pause background animation",
+    "pauseFigures": "Pause 3D",
+    "playFigures": "Resume 3D",
     "viewProjects": "View projects",
     "findMeAt": "Find me on",
     "and": "and",
@@ -30,12 +32,12 @@
     "h1Line2": "as products,",
     "h1Line3": "built",
     "h1Line4": "to scale.",
-    "subtitle": "I cut infrastructure costs by 93% and payment confirmation from 5s to 0.9s, and I build AI agents. Remote, on US hours.",
+    "subtitle": "You bring the business challenge. I design, build and run the system that solves it. 5 years across fintech, CRM, SaaS and AI agents. Remote, on US hours.",
     "techList": "TypeScript · React · Next.js · Node.js · NestJS · Python · AWS · RAG"
   },
   "about": {
     "eyebrow": "About",
-    "bioBefore": "I'm a full stack developer with over four years of experience. I was promoted at a CRM used by 200+ companies and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
+    "bioBefore": "I'm a full stack developer with five years of experience. I was promoted at a CRM used by 1000+ companies and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
     "bioHighlight": "real production",
     "bioAfter": ", with the robustness that environment demands.",
     "summaryLabel": "Open to opportunities",
@@ -146,7 +148,7 @@
         "role": "Full Stack Developer (Contract)",
         "period": "Dec/2022 — Feb/2026",
         "bullets": [
-          "Built multi-tenant isolation (tenant_id + PostgreSQL Row-Level Security) for a CRM used by 200+ companies.",
+          "Built multi-tenant isolation (tenant_id + PostgreSQL Row-Level Security) for a CRM used by 1000+ companies.",
           "Co-built a RAG-based AI support agent that qualifies leads, opens tickets and hands off to a human.",
           "Shipped NestJS and C# .NET microservices (DDD, SOLID) and React/Next.js interfaces for the WhatsApp and Instagram inbox.",
           "Promoted to mid-level in 2025; onboarded and reviewed code for 3 junior developers."
@@ -237,6 +239,106 @@
         "summary": "Currently going deeper into SDD (Spec-Driven Development), RAG, architecture and agent engineering. Focused on AI as part of the product architecture, with well-designed context.",
         "body": "Multi-step agents with OpenAI, RAG architecture with knowledge bases, context validation, conversational routing between specialized agents, N8N automations integrating external APIs."
       }
+    }
+  },
+  "figures": {
+    "resilience": {
+      "label": "A system in production standing on columns. A traffic spike, an external outage and a new rule fall on it, one after another. It absorbs the impact, keeps serving and settles each one.",
+      "system": "System in production",
+      "spike": "Traffic spike",
+      "outage": "External outage",
+      "rule": "New rule"
+    },
+    "paytheory": {
+      "label": "A package of code goes through build, tests and deploy, and the pipeline time falls from 1 hour to 28 minutes.",
+      "build": "Build",
+      "tests": "Tests",
+      "deploy": "Deploy",
+      "time": "Pipeline time",
+      "before": "1h",
+      "after": "28 min"
+    },
+    "sttart": {
+      "label": "Two coins race to confirm a Pix payment in real time: before, 5 seconds; after, 0.9 seconds. Next to them, the infrastructure cost falls from 14 coins to 1, down 93%.",
+      "pixBefore": "Pix before",
+      "pixAfter": "Pix after",
+      "pixTime": "0.9s",
+      "cost": "Infra cost",
+      "costBefore": "Before",
+      "costAfter": "−93%"
+    },
+    "freelancer": {
+      "label": "A SaaS product built piece by piece: requirements, architecture, database and, in the end, live with customers.",
+      "requirements": "Requirements",
+      "architecture": "Architecture",
+      "database": "Database",
+      "live": "Live"
+    },
+    "fcs": {
+      "label": "A cash-flow dashboard connected to a database. Before, each pair of bars waits for its own query. With the N+1 fixed, a single query fills them all at once.",
+      "slow": "N+1 queries",
+      "slowValue": "one by one",
+      "fast": "N+1 fixed",
+      "fastValue": "all at once"
+    },
+    "datacrazy": {
+      "label": "A CRM used by more than 1000 companies: each company that joins gets its own walls, and each message reaches only the right space.",
+      "companies": "1000+ companies",
+      "isolation": "Isolated data"
+    },
+    "architecture": {
+      "label": "Requests leave the API and wait in the queue. When it fills up, two more services start and the queue empties.",
+      "api": "API",
+      "queue": "Queue",
+      "services": "Services"
+    },
+    "product": {
+      "label": "The business problem comes first. Out of three solutions, the one that fits goes in.",
+      "problem": "Problem",
+      "solution": "Solution"
+    },
+    "production": {
+      "label": "A monitor watches the system in production: a failure shows on the line, gets noticed, and the system recovers.",
+      "screen": "Production",
+      "live": "Live",
+      "failure": "Failure",
+      "recovered": "Recovered"
+    },
+    "leadership": {
+      "label": "A lead and three developers around the sprint board: tasks move from To do to Done.",
+      "toDo": "To do",
+      "doing": "Doing",
+      "done": "Done"
+    },
+    "ai": {
+      "label": "An AI chip starts three steps in order: it looks up the knowledge base, validates the context and only then answers.",
+      "chip": "AI"
+    },
+    "layers": {
+      "label": "A system in layers: front-end, back-end, data and cloud. The back-end is the biggest layer, and a request goes down to the data and comes back.",
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "data": "Data",
+      "cloud": "Cloud"
+    },
+    "onboarding": {
+      "label": "An unknown system: the way through lights up fast, and the question at the end becomes a finished delivery."
+    },
+    "runtime": {
+      "label": "After the release, the system is checked day after day, and the problem that comes up on the way gets solved."
+    },
+    "business": {
+      "label": "A scale between the technical side and the business cost that finds its balance."
+    },
+    "ownership": {
+      "label": "Whoever builds the product carries it from start to finish and hands it to the user."
+    },
+    "reply": {
+      "label": "A conversation: the company says it has an opening, and Patrick replies within 24 hours, on business days.",
+      "company": "Your company",
+      "opening": "We have an opening",
+      "answer": "I reply within 24h",
+      "when": "on business days"
     }
   },
   "contact": {
