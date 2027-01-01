@@ -8,11 +8,8 @@ const DISTANCE = 2000;
 const NEAR = DISTANCE - 1000;
 const FAR = DISTANCE + 1400;
 
-/** sway follows the mouse, from -1 to 1. */
-export function aim({ yaw, pitch, at }: View, width: number, height: number, scale: number, sway: readonly [number, number]): Camera {
-  const around = yaw + sway[0] * 0.07;
-  const above = pitch - sway[1] * 0.04;
-  const [sinA, cosA, sinB, cosB] = [Math.sin(around), Math.cos(around), Math.sin(above), Math.cos(above)];
+export function aim({ yaw, pitch, at }: View, width: number, height: number, scale: number): Camera {
+  const [sinA, cosA, sinB, cosB] = [Math.sin(yaw), Math.cos(yaw), Math.sin(pitch), Math.cos(pitch)];
   const right: Vector = [cosA, 0, -sinA];
   const up: Vector = [-sinA * sinB, cosB, -cosA * sinB];
   const back: Vector = [sinA * cosB, sinB, cosA * cosB];

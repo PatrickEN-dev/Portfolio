@@ -80,7 +80,7 @@
     "status": {
       "production": "Em produção",
       "showcase": "Showcase",
-      "client": "Projeto de cliente",
+      "development": "Em desenvolvimento",
       "demo": "Demo online"
     },
     "items": {
@@ -242,13 +242,6 @@
     }
   },
   "figures": {
-    "resilience": {
-      "label": "Um sistema em produção apoiado em colunas. Pico de acesso, falha externa e regra nova caem sobre ele, um depois do outro. Ele absorve o impacto, continua atendendo e resolve cada um.",
-      "system": "Sistema em produção",
-      "spike": "Pico de acesso",
-      "outage": "Falha externa",
-      "rule": "Regra nova"
-    },
     "paytheory": {
       "label": "Um pacote de código passa por build, testes e deploy, e o tempo do pipeline cai de 1 hora para 28 minutos.",
       "build": "Build",
@@ -286,59 +279,12 @@
       "companies": "1000+ empresas",
       "isolation": "Dados isolados"
     },
-    "architecture": {
-      "label": "Pedidos saem da API e esperam na fila. Quando ela enche, sobem mais dois serviços e a fila esvazia.",
-      "api": "API",
-      "queue": "Fila",
-      "services": "Serviços"
-    },
-    "product": {
-      "label": "O problema do negócio aparece primeiro. Entre três soluções, entra a que encaixa nele.",
-      "problem": "Problema",
-      "solution": "Solução"
-    },
-    "production": {
-      "label": "Um monitor acompanha o sistema em produção: uma falha aparece na linha, é percebida, e o sistema se recupera.",
-      "screen": "Produção",
-      "live": "No ar",
-      "failure": "Falha",
-      "recovered": "Recuperado"
-    },
-    "leadership": {
-      "label": "A liderança e três devs em volta do quadro da sprint: as tarefas andam de A fazer para Feito.",
-      "toDo": "A fazer",
-      "doing": "Fazendo",
-      "done": "Feito"
-    },
-    "ai": {
-      "label": "Um chip de IA aciona três etapas em sequência: consulta a base de conhecimento, valida o contexto e só então responde.",
-      "chip": "IA"
-    },
     "layers": {
       "label": "Um sistema em camadas: front-end, back-end, dados e cloud. O back-end é a camada maior, e um pedido desce até os dados e volta.",
       "frontend": "Front-end",
       "backend": "Back-end",
       "data": "Dados",
       "cloud": "Cloud"
-    },
-    "onboarding": {
-      "label": "Um sistema desconhecido: o caminho se acende depressa, e a dúvida no fim vira entrega feita."
-    },
-    "runtime": {
-      "label": "Depois de publicado, o sistema é conferido dia após dia, e o problema que aparece no caminho é resolvido."
-    },
-    "business": {
-      "label": "Uma balança entre a técnica e o custo de negócio, que encontra o equilíbrio."
-    },
-    "ownership": {
-      "label": "Quem constrói leva o produto do começo ao fim e entrega na mão do usuário."
-    },
-    "reply": {
-      "label": "Uma conversa: a empresa diz que tem uma vaga, e Patrick responde em até 24 horas, em dias úteis.",
-      "company": "Sua empresa",
-      "opening": "Temos uma vaga",
-      "answer": "Respondo em até 24h",
-      "when": "em dias úteis"
     }
   },
   "contact": {

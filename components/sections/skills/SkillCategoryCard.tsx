@@ -26,7 +26,7 @@ export default function SkillCategoryCard({ label, index, items }: Props) {
     >
       <div className="flex items-baseline justify-between mb-6 pb-4 border-b border-espresso/10">
         <h3 className="font-mono text-sm uppercase tracking-widest text-caramel">{label}</h3>
-        <span className="font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft tabular-nums">
+        <span className="font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft tabular-nums">
           {String(items.length).padStart(2, "0")}
         </span>
       </div>

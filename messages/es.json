@@ -80,7 +80,7 @@
     "status": {
       "production": "En producción",
       "showcase": "Showcase",
-      "client": "Proyecto para cliente",
+      "development": "En desarrollo",
       "demo": "Demo en línea"
     },
     "items": {
@@ -242,13 +242,6 @@
     }
   },
   "figures": {
-    "resilience": {
-      "label": "Un sistema en producción apoyado en columnas. Un pico de accesos, una falla externa y una regla nueva caen sobre él, uno tras otro. Absorbe el impacto, sigue atendiendo y resuelve cada uno.",
-      "system": "Sistema en producción",
-      "spike": "Pico de accesos",
-      "outage": "Falla externa",
-      "rule": "Regla nueva"
-    },
     "paytheory": {
       "label": "Un paquete de código pasa por build, pruebas y deploy, y el tiempo del pipeline baja de 1 hora a 28 minutos.",
       "build": "Build",
@@ -286,59 +279,12 @@
       "companies": "1000+ empresas",
       "isolation": "Datos aislados"
     },
-    "architecture": {
-      "label": "Los pedidos salen de la API y esperan en la cola. Cuando se llena, arrancan dos servicios más y la cola se vacía.",
-      "api": "API",
-      "queue": "Cola",
-      "services": "Servicios"
-    },
-    "product": {
-      "label": "El problema del negocio aparece primero. Entre tres soluciones, entra la que encaja.",
-      "problem": "Problema",
-      "solution": "Solución"
-    },
-    "production": {
-      "label": "Un monitor sigue el sistema en producción: una falla aparece en la línea, se detecta, y el sistema se recupera.",
-      "screen": "Producción",
-      "live": "En línea",
-      "failure": "Falla",
-      "recovered": "Recuperado"
-    },
-    "leadership": {
-      "label": "Quien lidera y tres devs alrededor del tablero del sprint: las tareas pasan de Por hacer a Hecho.",
-      "toDo": "Por hacer",
-      "doing": "Haciendo",
-      "done": "Hecho"
-    },
-    "ai": {
-      "label": "Un chip de IA activa tres etapas en orden: consulta la base de conocimiento, valida el contexto y solo entonces responde.",
-      "chip": "IA"
-    },
     "layers": {
       "label": "Un sistema en capas: front-end, back-end, datos y cloud. El back-end es la capa más grande, y un pedido baja hasta los datos y vuelve.",
       "frontend": "Front-end",
       "backend": "Back-end",
       "data": "Datos",
       "cloud": "Cloud"
-    },
-    "onboarding": {
-      "label": "Un sistema desconocido: el camino se ilumina rápido, y la duda del final se convierte en entrega hecha."
-    },
-    "runtime": {
-      "label": "Después de publicado, el sistema se revisa día tras día, y el problema que aparece en el camino se resuelve."
-    },
-    "business": {
-      "label": "Una balanza entre la técnica y el costo de negocio, que encuentra el equilibrio."
-    },
-    "ownership": {
-      "label": "Quien construye lleva el producto de principio a fin y lo entrega en manos del usuario."
-    },
-    "reply": {
-      "label": "Una conversación: la empresa dice que tiene una vacante, y Patrick responde en hasta 24 horas, en días laborables.",
-      "company": "Tu empresa",
-      "opening": "Tenemos una vacante",
-      "answer": "Respondo en hasta 24h",
-      "when": "en días laborables"
     }
   },
   "contact": {

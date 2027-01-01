@@ -62,7 +62,7 @@ export default function AboutFichaTecnica({ t }: { t: Translations }) {
             {[t.specialty1, t.specialty2, t.specialty3].map((s) => (
               <span
                 key={s}
-                className="font-mono text-[0.7rem] uppercase tracking-widest text-caramel border border-caramel/30 rounded-full px-2.5 py-0.5"
+                className="font-mono text-[0.75rem] uppercase tracking-wider text-caramel border border-caramel/30 rounded-full px-2.5 py-0.5"
               >
                 {s}
               </span>

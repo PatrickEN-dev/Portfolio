@@ -28,7 +28,7 @@ export default function ProjectMedia({ project, media, statusLabel, labels }: Pr
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-400/80" />
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-yellow-400/80" />
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500/80" />
-        <span className="ml-3 truncate font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft">
+        <span className="ml-3 truncate font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft">
           {displayUrl}
         </span>
         <ProjectStatusBadge

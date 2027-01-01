@@ -27,18 +27,10 @@ export type Props<Wires = unknown> = {
 export type Figure<Name extends FigureName = FigureName, Wires = unknown> = {
   frame: readonly [width: number, height: number];
   view: View;
-  /** The second that shows the story told: where the figure stays when nothing may move. */
+  /** The second that shows the story told: the figure plays up to it once and rests there. */
   pose: number;
   /** How far from the middle the lamp casts shadows. */
   reach: number;
-  /** A small figure plays once, rests at its pose and plays again when the visitor points at its card. */
-  playsOnce?: boolean;
-  /** Where a small figure waits while the one before it tells its story. */
-  waitsAt?: number;
-  /** Stands on a surface that is dark in both themes. */
-  isAlwaysDark?: boolean;
-  /** The same story in another shape, for when the page gives it one. */
-  narrow?: Figure<Name, Wires>;
   prints?(copy: FigureCopy<Name>): Record<string, Print>;
   wires?(make: MakeWire): Wires;
   /** A pure function of time: it puts pieces and keeps nothing. */

@@ -4,7 +4,6 @@ import { TbBrandLinkedin, TbBrandGithub } from "react-icons/tb";
 import { getLocale, getTranslations } from "next-intl/server";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import CTAButton from "@/components/ui/CTAButton";
-import SectionFigure from "@/components/ui/SectionFigure";
 import { getContacts, getCvHref } from "@/lib/data";
 import type { AppLocale } from "@/i18n/routing";
 import type { ContactKey } from "@/lib/types";
@@ -34,10 +33,6 @@ export default async function Contact() {
               {t("closer")}
             </h2>
             <p className="mt-5 md:mt-6 text-[0.95rem] sm:text-body-lg text-inverse-fg/60 max-w-xl">{t("subtitle")}</p>
-            <SectionFigure
-              name="reply"
-              className="mx-auto mt-7 max-w-[440px] xl:absolute xl:-right-5 xl:-top-[98px] xl:m-0 xl:w-[460px] xl:max-w-none"
-            />
           </div>
 
           <div className="flex flex-wrap gap-2.5 md:gap-3">
@@ -56,7 +51,7 @@ export default async function Contact() {
               external
               className="border-inverse-fg/25 text-inverse-fg hover:border-caramel hover:text-caramel"
               trailing={
-                <span className="font-mono text-[0.65rem] text-inverse-fg/50 uppercase tracking-widest group-hover:text-caramel">
+                <span className="font-mono text-[0.75rem] text-inverse-fg/50 uppercase tracking-widest group-hover:text-caramel">
                   PDF
                 </span>
               }
@@ -71,19 +66,19 @@ export default async function Contact() {
             const Icon = ICONS[c.key];
             const external = c.href.startsWith("http");
             return (
-              <li key={c.key} className="bg-inverse-bg">
+              <li key={c.key} className="min-w-0 bg-inverse-bg">
                 <a
                   href={c.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center justify-between gap-3 md:gap-6 py-4 md:py-5 transition-colors duration-300 hover:text-caramel"
+                  className="group flex items-center justify-between gap-2 sm:gap-3 md:gap-6 py-4 md:py-5 transition-colors duration-300 hover:text-caramel"
                 >
-                  <span className="flex items-center gap-3 md:gap-4 min-w-0 flex-1">
+                  <span className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0 flex-1">
                     <Icon className="h-5 w-5 shrink-0 text-inverse-fg/50 group-hover:text-caramel transition-colors duration-300" />
-                    <span className="font-mono text-[0.6rem] md:text-label-xs uppercase tracking-widest text-inverse-fg/50 w-14 md:w-20 shrink-0">
+                    <span className="font-mono text-label-xs uppercase tracking-wider text-inverse-fg/50 w-16 md:w-20 shrink-0">
                       {t(`labels.${c.key}`)}
                     </span>
-                    <span className="text-sm sm:text-base md:text-body-lg truncate">{c.value}</span>
+                    <span className="min-w-0 text-[0.78rem] min-[390px]:text-sm sm:text-base md:text-body-lg truncate">{c.value}</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-inverse-fg/40 transition-[transform,color] duration-300 ease-apple group-hover:text-caramel group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>

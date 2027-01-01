@@ -10,7 +10,6 @@ export const palette = {
   copper: [0.584, 0.254, 0.091],
   wood: [0.66, 0.44, 0.27],
   green: [0.247, 0.49, 0.306],
-  alert: [0.851, 0.471, 0.227],
 } as const satisfies Record<string, Rgb>;
 
 /** What is printed on them. */

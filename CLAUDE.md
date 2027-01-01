@@ -130,14 +130,14 @@ This order was finalized after user feedback — do not reorder without asking.
 - **Films are silent, start alone on the screen and load only when near.** Under `prefers-reduced-motion`, data saver or a browser that refuses to play alone, they wait for the button. The button follows what the visitor wants, not whether the film is moving, and the button of any window pauses all films and scenes (WCAG 2.2.2, `lib/motion.ts`). `film: "localized"` in `lib/data.ts` means `/en` and `/es` get the `-en` files. Only fictional data may appear. The size limits are in `tests/unit/content.test.ts`.
 
 ### Section figures
-- **Each figure tells what the text beside it says.** [SectionFigure](components/ui/SectionFigure.tsx) places it. Jobs, differentials and scenarios use their own key as the name; About has `resilience`, Skills `layers` and Contact `reply`. Nothing goes on the two photos (Hero and headshot).
+- **Each figure tells what the text beside it says.** [SectionFigure](components/ui/SectionFigure.tsx) places it. Each job uses its own key as the name, and Skills has `layers`. The other sections have none on purpose: Patrick found that small figures beside every text cluttered the page. Don't bring them back.
 - **Its words live in the `figures` namespace** and repeat numbers of the text (28 min, 93%, 5s → 0.9s, 1000 companies): change both together, in the three locales. They are printed on the pieces, so look at the longest language, usually Spanish.
-- A new job, differential or scenario needs a file in `lib/figures/drawings/`, a size in `frames.ts`, a line in `catalog.ts` and its words. `tests/unit/figures.test.ts` checks that, and that no figure asks for a print it does not have.
+- A new job needs a file in `lib/figures/drawings/`, a size in `frames.ts`, a line in `catalog.ts` and its words. `tests/unit/figures.test.ts` checks that, and that no figure asks for a print it does not have.
 - **One hidden WebGL2 canvas draws them all** and copies each picture to the canvas of the page, because browsers limit the open contexts. A figure is a pure function of its seconds: it keeps no state. Nothing is drawn off the screen, and the loop sleeps when no picture changes.
-- **Large figures go on while they are seen; small ones (`playsOnce`) play once, one after another,** rest at `pose` and play again under the mouse. `pose` is also the still picture of `prefers-reduced-motion` and of slow machines, so the story must be complete there.
+- **A figure plays once and rests at `pose`,** so nothing moves beside a text that is being read. `pose` is also the still picture of `prefers-reduced-motion` and of slow machines, so the story must be complete there.
 - **Without WebGL2 or a graphics card (CI included) `<html data-figures="off">` closes their places** and the page looks as it did without them. Whatever makes room for a figure needs its `no-3d:` counterpart (variant in [tailwind.config.ts](tailwind.config.ts)).
 - **Big shaders compile aside** (`buildProgramAside`): waiting for them froze the page for 0.7 s when it opened.
-- [FiguresPause](components/ui/FiguresPause.tsx) shows while a figure is on the screen, and stops the films and the scenes too.
+- [FiguresPause](components/ui/FiguresPause.tsx) shows while a figure moves, and stops the films and the scenes too. It is a circle so that it stays in the margin and off the text.
 
 ### Animation & scroll (performance-tuned, don't regress)
 - **An `IntersectionObserver` gets several notices at once on a busy page.** Read the last one (`entries.at(-1)`) or any of them (`entries.some`), never only the first: a figure that came near would never appear.

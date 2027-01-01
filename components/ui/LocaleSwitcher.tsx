@@ -41,7 +41,7 @@ export default function LocaleSwitcher() {
             onClick={() => change(l)}
             disabled={pending || active}
             className={cn(
-              "h-7 px-2.5 rounded-full font-mono text-[0.7rem] uppercase tracking-widest transition-colors",
+              "h-7 px-2.5 rounded-full font-mono text-[0.75rem] uppercase tracking-wider transition-colors",
               active
                 ? "bg-espresso text-linen"
                 : "text-espresso/75 hover:text-espresso"

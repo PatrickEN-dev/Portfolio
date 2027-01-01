@@ -34,7 +34,6 @@ export type Look = {
   /** From solid at 0 to gone at 1. */
   fade?: number;
   yaw?: number;
-  tip?: number;
   /** Around its own middle. */
   scale?: number;
   /** A plate high up casts no shadow on the floor, where it would look like a stain. */
@@ -109,7 +108,7 @@ export function createKit() {
 
   /** A plate on its edge. y is where it stands. */
   function stand(x: number, y: number, z: number, width: number, height: number, depth: number, look: Look = {}, group = WORLD) {
-    piece(group, [x, y + height / 2, z], yawed(look.yaw, look.tip ? turned("x", look.tip) : null), width, height, depth, look);
+    piece(group, [x, y + height / 2, z], yawed(look.yaw, null), width, height, depth, look);
   }
 
   /** A plate on its back. y is where it lies. */
@@ -125,11 +124,6 @@ export function createKit() {
     piece(group, [x, y, z], null, radius * 2, radius * 2, radius * 2, { ...look, radius, bevel: radius });
   }
 
-  /** A round plate on its edge. Its place is its middle. */
-  function badge(at: Vector, diameter: number, look: Look) {
-    piece(WORLD, at, yawed(look.yaw, null), diameter, diameter, 7, { radius: diameter / 2, bevel: 1.6, ...look });
-  }
-
   /** Head and shoulders, like the user icon of any system. */
   function person(x: number, y: number, z: number, scale: number, look: Look = {}) {
     const shoulders = { yaw: 0.34, ...look };
@@ -138,9 +132,9 @@ export function createKit() {
     ball(x, y + 28.6 * scale, z, 8 * scale, look);
   }
 
-  /** It is drawn a little in front of its place, or the pieces around would cut it. isBehind keeps it where it is. */
-  function glow([x, y, z]: Vector, size: number, power: number, { isBehind = false } = {}) {
-    if (power > 0.01) glows.data.set([x, y, z, isBehind ? -size : size, ...GLOW_COLOR, power], glows.count++ * FLOATS_PER_GLOW);
+  /** It is drawn a little in front of its place, or the pieces around would cut it. */
+  function glow([x, y, z]: Vector, size: number, power: number) {
+    if (power > 0.01) glows.data.set([x, y, z, size, ...GLOW_COLOR, power], glows.count++ * FLOATS_PER_GLOW);
   }
 
   function hang(wire: Wire, { color = palette.copper, roughness = 0.26, energy = 0, to = 1, fade = 0, hasShadow = true }: WireLook = {}) {
@@ -161,5 +155,5 @@ export function createKit() {
     put(pieces, 0, WORLD, [0, -0.5, 0], LYING, [FLOOR_SIZE, FLOOR_SIZE, 1], shade, FLOOR);
   }
 
-  return { pieces, glows, wires, casters, start, finish, piece, stand, lay, disc, ball, badge, person, glow, hang };
+  return { pieces, glows, wires, casters, start, finish, piece, stand, lay, disc, ball, person, glow, hang };
 }

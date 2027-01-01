@@ -5,7 +5,7 @@ const DOT_CLASS: Record<ProjectStatusKey, string> = {
   production: "bg-emerald-600",
   demo: "bg-caramel",
   showcase: "bg-warmgray",
-  client: "bg-emerald-600",
+  development: "bg-caramel",
 };
 
 type Props = {
@@ -18,7 +18,7 @@ export default function ProjectStatusBadge({ statusKey, label, className }: Prop
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full bg-linen/95 backdrop-blur px-3 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-espresso shadow-sm",
+        "inline-flex items-center gap-2 rounded-full bg-linen/95 backdrop-blur px-3 py-1 font-mono text-[0.75rem] uppercase tracking-wider text-espresso shadow-sm",
         className
       )}
     >

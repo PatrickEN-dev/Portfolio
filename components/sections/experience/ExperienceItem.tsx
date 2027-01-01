@@ -79,7 +79,7 @@ export default function ExperienceItem({
         <m.span
           variants={badge}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[0.7rem] uppercase tracking-widest whitespace-nowrap shadow-sm",
+            "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[0.75rem] uppercase tracking-wider whitespace-nowrap shadow-sm",
             entry.current
               ? "bg-caramel text-linen"
               : "bg-linen border border-espresso/25 text-espresso"
@@ -102,7 +102,7 @@ export default function ExperienceItem({
           {entry.location === "usa" && (
             <span className="ml-3 inline-flex items-center gap-1.5 align-middle whitespace-nowrap">
               <UsFlag className="h-3.5 w-[1.25rem] rounded-[2px] shadow-sm" />
-              <span className="font-mono text-[0.65rem] uppercase tracking-widest text-blue-900 dark:text-blue-400">
+              <span className="font-mono text-[0.75rem] uppercase tracking-wider text-blue-900 dark:text-blue-400">
                 USA
               </span>
             </span>
@@ -114,16 +114,16 @@ export default function ExperienceItem({
             !reversed && "md:justify-end"
           )}
         >
-          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-caramel">
+          <span className="font-mono text-[0.75rem] uppercase tracking-wider text-caramel">
             {role}
           </span>
           {entry.current && (
-            <span className="font-mono text-[0.6rem] uppercase tracking-widest text-linen bg-caramel rounded-full px-2 py-0.5">
+            <span className="font-mono text-[0.75rem] uppercase tracking-wider text-linen bg-caramel rounded-full px-2 py-0.5">
               {currentBadge}
             </span>
           )}
         </div>
-        <div className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-ink-soft">
+        <div className="mt-1 font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft">
           {period}
         </div>
 
@@ -144,7 +144,7 @@ export default function ExperienceItem({
             return (
               <span
                 key={s}
-                className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-ink-muted border border-espresso/15 rounded-full px-2.5 py-0.5"
+                className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-wider text-ink-muted border border-espresso/15 rounded-full px-2.5 py-0.5"
               >
                 <Icon className="h-3 w-3 text-caramel" strokeWidth={1.7} />
                 {s}
