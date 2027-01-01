@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { Sofia_Sans, Sofia_Sans_Condensed } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import LenisProvider from "@/components/providers/LenisProvider";
-import MotionProvider from "@/components/providers/MotionProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import "../globals.css";
-import "../areas.css";
+
+const text = Sofia_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const display = Sofia_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 const SITE_URL = "https://patrickendev.com";
 
@@ -21,8 +21,8 @@ const OG_LOCALE: Record<string, string> = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E6E0D5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F0D0A" },
+    { media: "(prefers-color-scheme: light)", color: "#E4E7E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#14233B" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -109,16 +109,15 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
-      <body className="font-sans bg-linen text-espresso antialiased" suppressHydrationWarning>
+    <html lang={locale} className={`${text.variable} ${display.variable}`} suppressHydrationWarning>
+      <body className="font-sans bg-ground text-ink antialiased" suppressHydrationWarning>
         <NextIntlClientProvider messages={{ ui: messages.ui ?? {} }} locale={locale}>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-            <LenisProvider>
-              <MotionProvider>{children}</MotionProvider>
-            </LenisProvider>
+            <LenisProvider>{children}</LenisProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

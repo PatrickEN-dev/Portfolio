@@ -1,61 +1,70 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import {
-  TbHierarchy3,
-  TbBulb,
-  TbShieldCheck,
-  TbUsersGroup,
-  TbBrain,
-} from "react-icons/tb";
-import type { ComponentType, SVGProps } from "react";
-import { differentialKeys } from "@/lib/data";
+import Plate from "@/components/ui/Plate";
+import { profile } from "@/lib/data";
 import type { DifferentialKey } from "@/lib/types";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import SectionFigure from "@/components/ui/SectionFigure";
-import DifferentialCard from "@/components/sections/differentials/DifferentialCard";
-import DifferentialPhotoCard from "@/components/sections/differentials/DifferentialPhotoCard";
+import { cn } from "@/lib/utils";
 
-type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
-
-const ICONS: Record<DifferentialKey, IconComponent> = {
-  architecture: TbHierarchy3,
-  product: TbBulb,
-  production: TbShieldCheck,
-  leadership: TbUsersGroup,
-  ai: TbBrain,
-};
-
-const ICON_CLASS =
-  "h-9 w-9 text-caramel transition-transform duration-500 ease-apple group-hover:-translate-y-0.5 group-hover:scale-105";
+/** The two scenes stand side by side, whole: cut at the side, the wagon that comes back would leave the picture. */
+const PAIR = [
+  { key: "product", plate: "turntable" },
+  { key: "production", plate: "buffers" },
+] as const;
 
 export default async function Differentials() {
   const t = await getTranslations("differentials");
 
+  const title = (key: DifferentialKey, large = false) => (
+    <h3 className={cn("font-display", large ? "text-display-md" : "text-display-sm")}>{t(`items.${key}.title`)}</h3>
+  );
+  const words = (key: DifferentialKey) => (
+    <>
+      <p className="text-body-lg leading-snug">{t(`items.${key}.summary`)}</p>
+      <p className="mt-3 text-[1.0625rem] leading-normal text-ink-muted">{t(`items.${key}.body`)}</p>
+    </>
+  );
+
   return (
-    <section className="cv-auto relative px-6 md:px-12 py-20 md:py-32 bg-linen">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-10 md:mb-16">
-          <SectionEyebrow className="mb-4">{t("eyebrow")}</SectionEyebrow>
-          <h2 className="font-display text-display-lg tracking-tightest max-w-3xl">
-            {t("title")}
-          </h2>
+    <section className="cv-auto relative [--tall:2490px] md:[--tall:1510px] lg:[--tall:1400px] xl:[--tall:1480px] pb-20 md:pb-44">
+      <div className="column">
+        <h2 className="font-display text-display-lg">{t("title")}</h2>
+
+        <div className="mt-10 grid gap-x-8 gap-y-16 md:mt-14 md:grid-cols-2 md:grid-rows-[auto_auto_auto] md:gap-y-0">
+          {PAIR.map(({ key, plate }) => (
+            <article key={key} className="grid gap-y-5 md:row-span-3 md:grid-rows-subgrid">
+              {title(key)}
+              <Plate name={plate} sizes="(max-width: 767px) 100vw, (max-width: 1280px) 50vw, 590px" />
+              <div className="max-w-[56ch] md:mt-3">{words(key)}</div>
+            </article>
+          ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 auto-rows-fr">
-          <DifferentialPhotoCard />
-          {differentialKeys.map((key, i) => {
-            const Icon = ICONS[key];
-            return (
-              <DifferentialCard
-                key={key}
-                index={i}
-                title={t(`items.${key}.title`)}
-                summary={t(`items.${key}.summary`)}
-                body={t(`items.${key}.body`)}
-                icon={<Icon className={ICON_CLASS} strokeWidth={1.4} aria-hidden />}
-                figure={<SectionFigure name={key} />}
-              />
-            );
-          })}
+        <div className="mt-16 grid gap-x-14 gap-y-10 md:mt-28 md:grid-cols-[1fr_2fr]">
+          <div className="relative aspect-[5/4] overflow-hidden bg-band md:aspect-[3/4] md:self-start lg:aspect-[4/5]">
+            <Image
+              src={profile.headshot}
+              alt={profile.shortName}
+              fill
+              sizes="(max-width: 767px) 100vw, 380px"
+              quality={80}
+              loading="lazy"
+              className="object-cover object-[50%_22%] saturate-[.9] md:object-center"
+            />
+          </div>
+          <div className="space-y-12">
+            <div className="max-w-[56ch] space-y-3">
+              {title("leadership", true)}
+              <div>{words("leadership")}</div>
+            </div>
+            <div className="grid gap-x-14 gap-y-12 lg:grid-cols-2">
+              {(["architecture", "ai"] as const).map((key) => (
+                <div key={key} className="space-y-3">
+                  {title(key)}
+                  <div>{words(key)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

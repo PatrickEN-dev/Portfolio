@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -16,29 +18,20 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   const hero = await getTranslations({ locale, namespace: "hero" });
   const meta = await getTranslations({ locale, namespace: "metadata" });
+  const scene = await readFile(path.join(process.cwd(), "public/plates/share.jpg"), "base64");
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 72,
-          backgroundColor: "#E6E0D5",
-          color: "#1A1611",
-        }}
-      >
-        <div style={{ display: "flex", fontSize: 34, color: "#7D542E" }}>{hero("eyebrow")}</div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 104, letterSpacing: -3 }}>{profile.shortName}</div>
-          <div style={{ display: "flex", marginTop: 24, fontSize: 36, lineHeight: 1.35, color: "#4E443A" }}>
-            {meta("ogDescription")}
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", backgroundColor: "#101B30", color: "#EDF3FA" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`data:image/jpeg;base64,${scene}`} alt="" width={1200} height={330} />
+        <div style={{ display: "flex", flexGrow: 1, justifyContent: "space-between", alignItems: "center", padding: "0 64px", gap: 56 }}>
+          <div style={{ display: "flex", flexDirection: "column", flexShrink: 0 }}>
+            <div style={{ display: "flex", fontSize: 66, letterSpacing: -2 }}>{profile.shortName}</div>
+            <div style={{ display: "flex", marginTop: 8, fontSize: 30, color: "#F2B632" }}>{hero("eyebrow")}</div>
           </div>
+          <div style={{ display: "flex", maxWidth: 560, fontSize: 27, lineHeight: 1.4, color: "#B0BED2" }}>{meta("ogDescription")}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#4E443A" }}>{hero("techList")}</div>
       </div>
     ),
     size,

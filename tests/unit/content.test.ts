@@ -12,6 +12,7 @@ import {
   skillsCategories,
   stats,
 } from "@/lib/data";
+import { plates, trackLayers, type PlateName } from "@/lib/plates";
 import { routing, type AppLocale } from "@/i18n/routing";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
@@ -63,10 +64,12 @@ describe("content referenced by lib/data.ts", () => {
     ...projects.flatMap((p) => [`projects.items.${p.msgKey}.tagline`, `projects.items.${p.msgKey}.metric`, `projects.status.${p.statusKey}`]),
     ...projects.flatMap((p) => (p.film ? [`projects.items.${p.msgKey}.film`] : [])),
     ...experience.flatMap((e) => ["company", "role", "period", "bullets"].map((field) => `experience.items.${e.key}.${field}`)),
+    ...experience.map((e) => `experience.items.${e.key}.bullets.${e.shows}`),
     ...stats.map((s) => `about.stat${s.key}`),
     ...differentialKeys.map((key) => `differentials.items.${key}.title`),
     ...forYouKeys.map((key) => `forYou.items.${key}.scenario`),
     ...skillsCategories.map((c) => `skills.categories.${c.key}`),
+    ...[...Object.keys(plates), "track"].flatMap((name) => [`plates.${name}.alt`, `plates.${name}.caption`]),
   ];
 
   it.each(locales)("is translated in %s", (locale) => {
@@ -114,6 +117,21 @@ describe("files and links", () => {
     expect(megabytes(`${film}.webm`)).toBeLessThan(3.5);
     expect(megabytes(`${film}-small.webm`)).toBeLessThan(1.5);
     expect(megabytes(`${film}.mp4`)).toBeLessThan(3);
+  });
+
+  it.each(Object.keys(plates) as PlateName[])("the %s scene has its picture and three light films", (name) => {
+    const megabytes = (file: string) => statSync(publicFile(`plates/${file}`)).size / 1024 ** 2;
+    expect(megabytes(`${name}.webp`)).toBeLessThan(0.5);
+    expect(megabytes(`${name}.webm`)).toBeLessThan(3.5);
+    expect(megabytes(`${name}-small.webm`)).toBeLessThan(1.2);
+    expect(megabytes(`${name}.mp4`)).toBeLessThan(2.5);
+  });
+
+  it("the wagon and every layer of the track have a picture, and each layer sinks less than the one over it", () => {
+    for (const name of [...trackLayers.map((layer) => layer.name), "shadow"]) expect(existsSync(publicFile(`plates/track-${name}.webp`)), name).toBe(true);
+    expect(existsSync(publicFile("plates/wagon.webp"))).toBe(true);
+    const falls = trackLayers.map(({ closed }) => closed);
+    expect(falls).toEqual(falls.toSorted((a, b) => b - a));
   });
 
   it("only links to repositories known to be public", () => {

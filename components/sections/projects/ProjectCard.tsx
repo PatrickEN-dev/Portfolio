@@ -1,113 +1,104 @@
-"use client";
-
 import type { ComponentProps } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { TbBrandGithub } from "react-icons/tb";
-import { m } from "framer-motion";
-import { getTechIcon } from "@/lib/tech-icons";
 import { cn } from "@/lib/utils";
 import type { ProjectMeta } from "@/lib/types";
 import CTAButton from "@/components/ui/CTAButton";
+import Plate from "@/components/ui/Plate";
+import PlateBeside from "@/components/ui/PlateBeside";
 import ProjectMedia from "./ProjectMedia";
 
 type Props = {
   project: ProjectMeta;
   media: ComponentProps<typeof ProjectMedia>["media"];
-  index: number;
-  total: number;
   tagline: string;
   metric: string;
   statusLabel: string;
   labels: { viewProject: string; repository: string } & ComponentProps<typeof ProjectMedia>["labels"];
 };
 
-const ARROW_HOVER = "transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5";
+const WINDOWS = {
+  full: { columns: "", media: "", sizes: "(max-width: 1280px) 100vw, 1184px" },
+  left: { columns: "md:grid-cols-[2fr_1fr]", media: "md:-order-1", sizes: "(max-width: 767px) 100vw, (max-width: 1280px) 64vw, 760px" },
+  right: { columns: "md:grid-cols-[1fr_1.4fr]", media: "", sizes: "(max-width: 767px) 100vw, (max-width: 1280px) 56vw, 660px" },
+} as const;
 
-export default function ProjectCard({
-  project,
-  media,
-  index,
-  total,
-  tagline,
-  metric,
-  statusLabel,
-  labels,
-}: Props) {
-  const reversed = index % 2 === 1;
+/** The name and its result, the scene, and the product in use. Without a public picture, the scene stands beside the text. */
+export default function ProjectCard({ project, media, tagline, metric, statusLabel, labels }: Props) {
+  const { plate, layout } = project;
+  const status = [statusLabel, project.year].filter(Boolean).join(", ");
 
-  return (
-    <m.article
-      data-project={project.slug}
-      initial={{ opacity: 0, x: reversed ? 80 : -80 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className={cn(
-        "grid grid-cols-1 gap-6 md:gap-12 md:grid-cols-[1.4fr_1fr] items-center",
-        reversed && "md:grid-cols-[1fr_1.4fr]"
-      )}
-    >
-      <div className={cn("min-w-0", reversed && "md:order-2")}>
-        <ProjectMedia project={project} media={media} statusLabel={statusLabel} labels={labels} />
-      </div>
-
-      <div className={cn("min-w-0", reversed && "md:order-1")}>
-        <div className="font-mono text-label-xs uppercase text-ink-soft mb-3 flex items-center gap-3">
-          {project.year && (
-            <>
-              <span>{project.year}</span>
-              <span className="h-px w-6 bg-ink-soft/40" />
-            </>
-          )}
-          <span>
-            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-          </span>
-        </div>
-
-        <h3 className="font-display text-display-md tracking-tighter2">{project.name}</h3>
-        <p className="mt-3 md:mt-4 text-[0.95rem] sm:text-body-lg text-ink-muted max-w-xl">{tagline}</p>
-
-        <div className="mt-4 md:mt-5 font-display text-display-sm text-caramel">{metric}</div>
-
-        <div className="mt-5 md:mt-6 flex flex-wrap gap-1.5 md:gap-2">
-          {project.stack.map((t) => {
-            const Icon = getTechIcon(t);
-            return (
-              <span
-                key={t}
-                className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] md:text-[0.7rem] uppercase tracking-widest text-espresso/80 bg-[color-mix(in_srgb,rgb(var(--c-linen)),rgb(var(--c-espresso))_7%)] px-2 md:px-2.5 py-1 rounded-full"
-              >
-                <Icon className="h-3.5 w-3.5 text-caramel" strokeWidth={1.7} />
-                {t}
-              </span>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 md:mt-8 flex flex-wrap gap-2.5 md:gap-3">
+  const details = (
+    <div>
+      <p className="text-ink-muted">{project.stack.join(", ")}</p>
+      {(project.liveHref || project.repoHref) && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-8">
           {project.liveHref && (
-            <CTAButton
-              href={project.liveHref}
-              variant="primary"
-              external
-              trailing={<ArrowUpRight className={cn("h-4 w-4", ARROW_HOVER)} />}
-            >
+            <CTAButton href={project.liveHref} variant="link" external>
               {labels.viewProject}
             </CTAButton>
           )}
           {project.repoHref && (
-            <CTAButton
-              href={project.repoHref}
-              variant="outline"
-              className="bg-linen"
-              external
-              trailing={<TbBrandGithub className="h-4 w-4" />}
-            >
+            <CTAButton href={project.repoHref} variant="link" external>
               {labels.repository}
             </CTAButton>
           )}
         </div>
+      )}
+    </div>
+  );
+
+  if (layout === "beside") {
+    return (
+      <article className="column">
+        <PlateBeside
+          name={plate}
+          side="right"
+          sizes="(max-width: 767px) 100vw, (max-width: 1280px) 60vw, 720px"
+          className="md:grid-cols-[1fr_1.55fr]"
+          heading={
+            <>
+              <h3 className="font-display text-display-md">{project.name}</h3>
+              <p className="mt-2 text-ink-muted">{status}</p>
+              <p className="mt-4 font-display text-display-sm text-accent">{metric}</p>
+            </>
+          }
+        >
+          <div className="space-y-5">
+            <p className="text-body-lg">{tagline}</p>
+            {details}
+          </div>
+        </PlateBeside>
+      </article>
+    );
+  }
+
+  const isEdge = layout === "edge";
+  const view = WINDOWS[project.window ?? "right"];
+
+  return (
+    <article>
+      <div className="column flex flex-col gap-x-10 gap-y-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h3 className="font-display text-display-md">{project.name}</h3>
+          <p className="mt-2 text-ink-muted">{status}</p>
+        </div>
+        <p className="font-display text-display-sm text-accent md:text-right">{metric}</p>
       </div>
-    </m.article>
+
+      <Plate
+        name={plate}
+        sizes={isEdge ? "(max-width: 767px) 100vw, 92vw" : "100vw"}
+        reach={isEdge ? "right" : "screen"}
+        frame="aspect-[4/3] sm:aspect-[var(--shape)]"
+        className={cn("mt-6 md:mt-8", plate === "mail" && "max-sm:[&_img]:object-[12%_50%] max-sm:[&_video]:object-[12%_50%]", isEdge && "md:ml-[max(3rem,calc(50%-37rem))]")}
+      />
+
+      <div className={cn("column mt-8 grid items-start gap-x-14 gap-y-8 md:mt-11", view.columns)}>
+        <div className={cn("min-w-0", project.window === "full" ? "grid gap-x-14 gap-y-5 md:grid-cols-[1.55fr_1fr]" : "space-y-5")}>
+          <p className="text-body-lg">{tagline}</p>
+          {details}
+        </div>
+        <ProjectMedia project={project} media={media} labels={labels} sizes={view.sizes} className={view.media} />
+      </div>
+    </article>
   );
 }

@@ -35,16 +35,18 @@ export const stats: readonly StatMeta[] = [
 ];
 
 const experienceEntries: readonly ExperienceMeta[] = [
-  { key: "datacrazy", year: "2022", current: false, stack: ["React", "Next.js", "NestJS", "C# .NET", "Kubernetes"] },
-  { key: "fcs", year: "2024", current: false, stack: [".NET Core", "React", "AWS Lambda", "SQL"] },
-  { key: "freelancer", year: "2024", current: true, stack: ["Next.js", "NestJS", "N8N", "OpenAI"] },
-  { key: "sttart", year: "2026", current: false, stack: ["Python", "AWS Lambda", "Azure DevOps"] },
+  { key: "datacrazy", year: "2022", current: false, stack: ["React", "Next.js", "NestJS", "C# .NET", "Kubernetes"], plate: "yard", layout: "bleed", shows: 0 },
+  { key: "fcs", year: "2024", current: false, stack: [".NET Core", "React", "AWS Lambda", "SQL"], plate: "warmup", layout: "wide", shows: 1 },
+  { key: "freelancer", year: "2024", current: true, stack: ["Next.js", "NestJS", "N8N", "OpenAI"], plate: "tracklaying", layout: "left", shows: 0 },
+  { key: "sttart", year: "2026", current: false, stack: ["Python", "AWS Lambda", "Azure DevOps"], plate: "points", layout: "right", shows: 2 },
   {
     key: "paytheory",
     year: "2026",
     current: true,
-    location: "usa",
     stack: ["TypeScript", "Playwright", "AI Agents", "GitHub Actions", "AWS"],
+    plate: "signals",
+    layout: "bleed",
+    shows: 1,
   },
 ];
 
@@ -64,14 +66,10 @@ export const experience: readonly ExperienceMeta[] = [...experienceEntries].sort
 
 export const projects: readonly ProjectMeta[] = [
   {
-    slug: "adv-ia",
-    msgKey: "advIa",
-    name: "ADV-IA",
-    statusKey: "client",
-    stack: ["LangGraph", "Anthropic", "RAG", "N8N"],
-  },
-  {
     slug: "coldmail",
+    plate: "mail",
+    layout: "bleed",
+    window: "full",
     msgKey: "coldmail",
     name: "Coldmail",
     statusKey: "production",
@@ -83,6 +81,9 @@ export const projects: readonly ProjectMeta[] = [
   },
   {
     slug: "fleet-ops",
+    plate: "gate",
+    layout: "edge",
+    window: "left",
     msgKey: "fleetOps",
     name: "Fleet Ops",
     statusKey: "demo",
@@ -94,6 +95,9 @@ export const projects: readonly ProjectMeta[] = [
   },
   {
     slug: "cimbre",
+    plate: "arch",
+    layout: "bleed",
+    window: "right",
     msgKey: "cimbre",
     name: "Cimbre · AI Agent",
     statusKey: "showcase",
@@ -103,6 +107,15 @@ export const projects: readonly ProjectMeta[] = [
     liveHref: "https://ia-agent-tech-for-humans-frontend.vercel.app",
     repoHref: "https://github.com/PatrickEN-dev/IA-Agent-Tech-For-Humans-Back-end",
     year: "2026",
+  },
+  {
+    slug: "adv-ia",
+    plate: "levers",
+    layout: "beside",
+    msgKey: "advIa",
+    name: "ADV-IA",
+    statusKey: "client",
+    stack: ["LangGraph", "Anthropic", "RAG", "N8N"],
   },
 ];
 

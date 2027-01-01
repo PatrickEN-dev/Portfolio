@@ -11,20 +11,10 @@
     "repository": "Repositório",
     "playFilm": "Reproduzir vídeo",
     "pauseFilm": "Pausar vídeo",
-    "playScene": "Reproduzir animação de fundo",
-    "pauseScene": "Pausar animação de fundo",
-    "pauseFigures": "Pausar 3D",
-    "playFigures": "Continuar 3D",
-    "viewProjects": "Ver projetos",
-    "findMeAt": "Me encontre em",
-    "and": "e",
-    "downloadMy": "Baixe meu",
     "themeLight": "Mudar para tema claro",
     "themeDark": "Mudar para tema escuro",
     "language": "Idioma",
-    "backToTop": "Voltar ao topo",
-    "menu": "Menu",
-    "close": "Fechar"
+    "backToTop": "Voltar ao topo"
   },
   "hero": {
     "eyebrow": "Desenvolvedor Full Stack",
@@ -32,21 +22,15 @@
     "h1Line2": "como produto,",
     "h1Line3": "construídos",
     "h1Line4": "para escalar.",
-    "subtitle": "Você traz o desafio do negócio. Eu projeto, construo e mantenho no ar o sistema que o resolve. São 5 anos de experiência em fintechs, CRMs, SaaS e agentes de IA.",
-    "techList": "TypeScript · React · Next.js · Node.js · NestJS · Python · AWS · RAG"
+    "subtitle": "Você traz o desafio do negócio. Eu projeto, construo e mantenho no ar o sistema que o resolve. São 5 anos de experiência em fintechs, CRMs, SaaS e agentes de IA."
   },
   "about": {
-    "eyebrow": "Sobre",
+    "title": "Sobre",
     "bioBefore": "Sou desenvolvedor full stack há cinco anos. Fui promovido em um CRM usado por mais de 1000 empresas e construí três SaaS próprios, com clientes pagantes ativos. Meu foco é construir sistemas preparados para ",
     "bioHighlight": "produção real",
     "bioAfter": ", com a robustez que esse ambiente exige.",
     "summaryLabel": "Aberto a oportunidades",
     "summaryFocus": "Produto full stack, pagamentos e recursos de IA.",
-    "summaryDomain1": "FinTech",
-    "summaryDomain2": "SaaS",
-    "summaryDomain3": "CRM",
-    "summaryStackLabel": "Stack core",
-    "summaryWorkModel": "PJ ou CLT · Remoto ou Híbrido",
     "fichaCargo": "Cargo",
     "fichaDominios": "Domínios",
     "fichaModelo": "Modelo",
@@ -74,7 +58,6 @@
     "statSaas": "SaaS construídos"
   },
   "projects": {
-    "eyebrow": "Projetos selecionados",
     "title": "Projetos",
     "intro": "3 SaaS próprios · 4 clientes pagantes ativos",
     "status": {
@@ -106,10 +89,8 @@
     }
   },
   "experience": {
-    "eyebrow": "Experiência",
     "title": "Trajetória profissional",
     "subtitle": "Os marcos e conquistas que estruturam minha trajetória até aqui.",
-    "currentBadge": "Atual",
     "items": {
       "paytheory": {
         "company": "Pay Theory",
@@ -117,7 +98,7 @@
         "period": "Mai/2026 — atual",
         "bullets": [
           "FinTech americana de infraestrutura de pagamentos (payments-as-a-service) para plataformas de software.",
-          "Construí o pipeline em GitHub Actions/AWS que automatiza testes e deploys e reduzi o tempo de execução de 1h para 28 min.",
+          "Construí o pipeline em GitHub Actions/AWS que automatiza testes e deploys e reduzi o tempo de execução <b>de 1h para 28 min</b>.",
           "Responsável pela suíte Playwright de testes E2E e de integração do Checkout e do Partner Portal no CI/CD; criei 5 agentes de IA para testes.",
           "Trabalho 100% em inglês com time nos Estados Unidos."
         ]
@@ -128,8 +109,8 @@
         "period": "Fev/2026 — Jul/2026",
         "bullets": [
           "FinTech de Pix, TED, maquininhas e operações com USDT.",
-          "Migrei a plataforma do Lovable para servidores próprios e AWS Lambda com outros 2 engenheiros, reduzindo custos de infraestrutura em 93%.",
-          "Reduzi a confirmação de Pix de 5s para 0,9s ao adotar confirmação idempotente por webhook do provedor.",
+          "Migrei a plataforma do Lovable para servidores próprios e AWS Lambda com outros 2 engenheiros, <b>reduzindo custos de infraestrutura em 93%</b>.",
+          "Reduzi a confirmação de Pix <b>de 5s para 0,9s</b> ao adotar confirmação idempotente por webhook do provedor.",
           "Participei do plantão de produção, diagnosticando e corrigindo incidentes de pagamento."
         ]
       },
@@ -139,7 +120,7 @@
         "period": "Mai/2024 — atual",
         "bullets": [
           "Atuação fim-a-fim em SaaS próprios, do zero ao deploy: requisitos, arquitetura, banco de dados, publicação na Vercel/AWS e manutenção contínua.",
-          "Aquisição e onboarding de clientes pagantes em paralelo ao desenvolvimento técnico, atuando em produto, suporte e billing.",
+          "Aquisição e onboarding de <b>clientes pagantes</b> em paralelo ao desenvolvimento técnico, atuando em produto, suporte e billing.",
           "Automações com N8N integrando APIs externas (LinkedIn, e-mail, webhooks) e fluxos de IA com OpenAI."
         ]
       },
@@ -148,10 +129,10 @@
         "role": "Desenvolvedor Full Stack (PJ)",
         "period": "Dez/2022 — Fev/2026",
         "bullets": [
-          "Construí o isolamento multi-tenant (tenant_id + Row-Level Security no PostgreSQL) de um CRM usado por mais de 1000 empresas.",
+          "Construí o isolamento multi-tenant (tenant_id + Row-Level Security no PostgreSQL) de um CRM usado por <b>mais de 1000 empresas</b>.",
           "Cocriei um agente de atendimento com IA e RAG que qualifica leads, abre tickets e transfere para um humano.",
           "Entreguei microserviços em NestJS e C# .NET (DDD, SOLID) e interfaces em React/Next.js para a caixa de entrada de WhatsApp e Instagram.",
-          "Promovido a Pleno em 2025; fiz onboarding e code review de 3 desenvolvedores juniores."
+          "<b>Promovido a Pleno em 2025</b>; fiz onboarding e code review de 3 desenvolvedores juniores."
         ]
       },
       "fcs": {
@@ -160,15 +141,14 @@
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech de gestão financeira empresarial para PMEs, com fluxo de caixa, conciliação e relatórios.",
-          "Back-end serverless em .NET Core sobre AWS Lambda; cold starts mitigados via warm-up scheduler.",
+          "Back-end serverless em .NET Core sobre AWS Lambda; <b>cold starts mitigados via warm-up scheduler</b>.",
           "Refactor de queries SQL com index analysis e fix de N+1; ganho de performance em dashboards críticos."
         ]
       }
     }
   },
   "skills": {
-    "eyebrow": "Stack técnica",
-    "title": "Back-end como especialidade, full stack como prática.",
+    "title": "Back-end como especialidade, full stack como prática.",
     "categories": {
       "languages": "Linguagens",
       "frontend": "Frontend",
@@ -184,7 +164,6 @@
     }
   },
   "forYou": {
-    "eyebrow": "Por que me contratar",
     "title": "Quatro motivos para considerar essa contratação.",
     "subtitle": "O que esse perfil traz para o resultado do time, além do que o currículo já lista.",
     "items": {
@@ -211,7 +190,6 @@
     }
   },
   "differentials": {
-    "eyebrow": "Diferenciais",
     "title": "O que me diferencia.",
     "items": {
       "architecture": {
@@ -241,108 +219,65 @@
       }
     }
   },
-  "figures": {
-    "resilience": {
-      "label": "Um sistema em produção apoiado em colunas. Pico de acesso, falha externa e regra nova caem sobre ele, um depois do outro. Ele absorve o impacto, continua atendendo e resolve cada um.",
-      "system": "Sistema em produção",
-      "spike": "Pico de acesso",
-      "outage": "Falha externa",
-      "rule": "Regra nova"
+  "plates": {
+    "viaduct": {
+      "alt": "Trem de vagões amarelos atravessa um viaduto de aço alto sobre um vale com mata e rio.",
+      "caption": "Botucatu, onde moro, teve estação e oficinas da Estrada de Ferro Sorocabana. É daí que vem a ferrovia desta página, toda feita em Blender."
     },
-    "paytheory": {
-      "label": "Um pacote de código passa por build, testes e deploy, e o tempo do pipeline cai de 1 hora para 28 minutos.",
-      "build": "Build",
-      "tests": "Testes",
-      "deploy": "Deploy",
-      "time": "Tempo do pipeline",
-      "before": "1h",
-      "after": "28 min"
+    "signals": {
+      "alt": "Ao nascer do dia, os sinais sobre a via passam do vermelho ao amarelo e ao verde, um depois do outro. Um trem passa, cada sinal fecha atrás dele e volta a abrir quando o caminho fica livre.",
+      "caption": "Cada sinal é uma etapa de teste e só abre se a anterior passou."
     },
-    "sttart": {
-      "label": "Duas moedas disputam a confirmação do Pix em tempo real: antes, 5 segundos; depois, 0,9 segundo. Ao lado, o custo de infraestrutura cai de 14 moedas para 1, menos 93%.",
-      "pixBefore": "Pix antes",
-      "pixAfter": "Pix depois",
-      "pixTime": "0,9s",
-      "cost": "Custo de infra",
-      "costBefore": "Antes",
-      "costAfter": "−93%"
+    "points": {
+      "alt": "Aparelho de mudança de via: a lâmina encosta no trilho, a trava entra, o sinal baixo fica verde e a locomotiva 4012 passa puxando um vagão.",
+      "caption": "O sinal só abre depois que o trilho trava. O Pix só confirma depois do aviso do provedor."
     },
-    "freelancer": {
-      "label": "Um produto SaaS montado peça por peça: requisitos, arquitetura, banco de dados e, no fim, no ar com clientes.",
-      "requirements": "Requisitos",
-      "architecture": "Arquitetura",
-      "database": "Banco de dados",
-      "live": "No ar"
+    "tracklaying": {
+      "alt": "Um guindaste baixa um painel de via, com trilhos e dormentes, sobre o leito de pedra, guiado por uma pessoa com uma corda. As garras se soltam e a viga sobe.",
+      "caption": "Do leito de pedra à linha pronta, um painel de cada vez."
     },
-    "fcs": {
-      "label": "Um painel de fluxo de caixa ligado a um banco de dados. Antes, cada par de barras espera a própria consulta. Com o N+1 corrigido, uma única consulta preenche tudo de uma vez.",
-      "slow": "Consultas N+1",
-      "slowValue": "uma por uma",
-      "fast": "N+1 corrigido",
-      "fastValue": "todas juntas"
+    "warmup": {
+      "alt": "Ao amanhecer, uma locomotiva parada acende a cabine e os faróis e liga o motor, pronta para partir.",
+      "caption": "A 4012 com o motor ligado antes da hora de sair."
     },
-    "datacrazy": {
-      "label": "Um CRM usado por mais de 1000 empresas: cada empresa que entra ganha as próprias paredes, e cada mensagem chega só no espaço certo.",
-      "companies": "1000+ empresas",
-      "isolation": "Dados isolados"
+    "yard": {
+      "alt": "Pátio de manobra visto de cima, com vagões de muitas cores, cada cor com a sua sigla e a sua via. Um vagão azul, com um manobrista no estribo, desce e para na via dos azuis.",
+      "caption": "Cada cor é de uma empresa, e nenhuma entra na via da outra."
     },
-    "architecture": {
-      "label": "Pedidos saem da API e esperam na fila. Quando ela enche, sobem mais dois serviços e a fila esvazia.",
-      "api": "API",
-      "queue": "Fila",
-      "services": "Serviços"
+    "turntable": {
+      "alt": "Girador diante de uma rotunda de tijolos: a ponte gira com uma locomotiva em cima, para na via onde há vagões esperando, o sinal fica verde e a locomotiva engata neles.",
+      "caption": "Primeiro a ponte acha a via certa. Depois a locomotiva anda."
     },
-    "product": {
-      "label": "O problema do negócio aparece primeiro. Entre três soluções, entra a que encaixa nele.",
-      "problem": "Problema",
-      "solution": "Solução"
+    "buffers": {
+      "alt": "Um vagão bate no para-choque hidráulico do fim da via, recua, espera e toca de novo, bem mais devagar.",
+      "caption": "Para-choque hidráulico no fim da via. A segunda tentativa vem mais devagar."
     },
-    "production": {
-      "label": "Um monitor acompanha o sistema em produção: uma falha aparece na linha, é percebida, e o sistema se recupera.",
-      "screen": "Produção",
-      "live": "No ar",
-      "failure": "Falha",
-      "recovered": "Recuperado"
+    "clock": {
+      "alt": "Plataforma de estação à noite, com um trem de passageiros parado de janelas acesas. O minuto do relógio vira enquanto uma locomotiva chega com os faróis acesos.",
+      "caption": "A plataforma à noite, com o trem chegando."
     },
-    "leadership": {
-      "label": "A liderança e três devs em volta do quadro da sprint: as tarefas andam de A fazer para Feito.",
-      "toDo": "A fazer",
-      "doing": "Fazendo",
-      "done": "Feito"
+    "track": {
+      "alt": "Via férrea em corte, com as camadas separadas: trilho, fixação, dormentes de concreto, pedra, base e terra roxa.",
+      "caption": "Via em corte: trilho, fixação, dormente, brita, sublastro e terra. O back-end é a parte de baixo."
     },
-    "ai": {
-      "label": "Um chip de IA aciona três etapas em sequência: consulta a base de conhecimento, valida o contexto e só então responde.",
-      "chip": "IA"
+    "mail": {
+      "alt": "À noite, caixas de cartas correm por uma esteira ao lado de um vagão-correio, passam por um leitor e entram por uma de três portas: azul, âmbar ou vermelha.",
+      "caption": "Fria, morna ou quente: a temperatura do lead escolhe a porta."
     },
-    "layers": {
-      "label": "Um sistema em camadas: front-end, back-end, dados e cloud. O back-end é a camada maior, e um pedido desce até os dados e volta.",
-      "frontend": "Front-end",
-      "backend": "Back-end",
-      "data": "Dados",
-      "cloud": "Cloud"
+    "gate": {
+      "alt": "À noite, um caminhão graneleiro chega à portaria de um terminal. A placa aparece no painel, a cancela sobe e ele entra sem parar.",
+      "caption": "Cena feita em Blender. A placa no painel é a mesma da tela do sistema, logo abaixo."
     },
-    "onboarding": {
-      "label": "Um sistema desconhecido: o caminho se acende depressa, e a dúvida no fim vira entrega feita."
+    "arch": {
+      "alt": "Um arco de pedra em obra, apoiado em uma forma de madeira. A última pedra desce no topo presa a uma pinça, a forma baixa e o arco fica de pé sozinho.",
+      "caption": "Cimbre é a forma de madeira que segura o arco até ele ficar de pé sozinho."
     },
-    "runtime": {
-      "label": "Depois de publicado, o sistema é conferido dia após dia, e o problema que aparece no caminho é resolvido."
-    },
-    "business": {
-      "label": "Uma balança entre a técnica e o custo de negócio, que encontra o equilíbrio."
-    },
-    "ownership": {
-      "label": "Quem constrói leva o produto do começo ao fim e entrega na mão do usuário."
-    },
-    "reply": {
-      "label": "Uma conversa: a empresa diz que tem uma vaga, e Patrick responde em até 24 horas, em dias úteis.",
-      "company": "Sua empresa",
-      "opening": "Temos uma vaga",
-      "answer": "Respondo em até 24h",
-      "when": "em dias úteis"
+    "levers": {
+      "alt": "Cabine de sinalização à noite. Sete alavancas são puxadas em sequência, e acima delas se acendem sete aparelhos com as placas Contratos, Revisão, Leis, Prazos, Dúvidas, Pesquisa e Minutas, ao lado de um livro aberto.",
+      "caption": "Cabine de sinalização com sete alavancas, uma para cada agente."
     }
   },
   "contact": {
-    "eyebrow": "Contato",
     "closer": "Vamos conversar?",
     "subtitle": "Resposta em até 24h em dias úteis. Estou aberto a entrevistas técnicas ou conversas exploratórias.",
     "labels": {

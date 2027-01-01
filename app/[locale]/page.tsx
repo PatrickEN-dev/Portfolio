@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
@@ -6,19 +7,12 @@ import Skills from "@/components/sections/Skills";
 import Differentials from "@/components/sections/Differentials";
 import ForYou from "@/components/sections/ForYou";
 import Contact from "@/components/sections/Contact";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import LocaleSwitcher from "@/components/ui/LocaleSwitcher";
-import BackToTop from "@/components/ui/BackToTop";
-import FiguresPause from "@/components/ui/FiguresPause";
 
-export default function Page() {
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
+
   return (
-    <main className="relative">
-      <LocaleSwitcher />
-      <ThemeToggle />
-      <FiguresPause />
-      <ScrollProgress />
+    <main id="top" className="relative">
       <Hero />
       <About />
       <Projects />
@@ -27,7 +21,6 @@ export default function Page() {
       <Skills />
       <ForYou />
       <Contact />
-      <BackToTop />
     </main>
   );
 }

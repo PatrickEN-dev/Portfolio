@@ -15,30 +15,31 @@ Tone is **CV-style professional Brazilian Portuguese** — recruiter-friendly, a
 - **Tailwind CSS** with custom design tokens (CSS variables for light/dark)
 - **next-intl** for i18n (pt / en / es, default `pt`, `localePrefix: "as-needed"`)
 - **next-themes** for light/dark (class strategy)
-- **Framer Motion** for scroll/in-view animations — loaded via `LazyMotion` + `domAnimation` in strict mode ([MotionProvider](components/providers/MotionProvider.tsx)): always use `m.*` components (`import { m } from "framer-motion"`), never `motion.*` (throws under strict). Stick to opacity/transform features covered by `domAnimation`.
+- **No animation library and no WebGL**: what moves is a film or CSS.
 - **Lenis** for smooth scroll (lerp mode + autoRaf; disabled under `prefers-reduced-motion` and on coarse-pointer devices)
-- **Geist Sans + Geist Mono** via `geist` npm package (Fraunces was explicitly rejected)
-- **lucide-react** + **react-icons** (`Si*` / `Tb*`) for icons
+- **Sofia Sans + Sofia Sans Condensed** via `next/font/google` (text and display)
+- **lucide-react** for the few icons of the controls. The page itself uses no line icons
 
-## Design tokens
+## Identity
 
-Defined as RGB triplets in [app/globals.css](app/globals.css#L5-L26), exposed to Tailwind via [tailwind.config.ts](tailwind.config.ts#L11-L23):
+One railway world, filmed: the track, the yard and the locomotive 4012 say in each section what the text beside them says. It is rendered in Blender, and the page around it stays quiet.
 
-| Token       | Light       | Dark        | Usage                      |
-| ----------- | ----------- | ----------- | -------------------------- |
-| `linen`     | `#E6E0D5`   | `#0F0D0A`   | base background            |
-| `espresso`  | `#1A1611`   | `#F0EBE0`   | text                       |
-| `caramel`   | `#7D542E`   | `#D89860`   | accent                     |
-| `sand`      | `#D7C8B2`   | `#2A2218`   | secondary surface          |
-| `warmgray`  | `#968A78`   | `#8A7F6D`   | tertiary text              |
-| `ink/muted/soft` | `#1A1611` / `#4E443A` / `#968A78` | `#F0EBE0` / `#BCB1A0` / `#8A7F6D` | body / muted / decorative |
-| `inverse-bg` / `inverse-fg` | `#0F0D0A` / `#F0EBE0` | `#0F0D0A` / `#F0EBE0` | always-dark surface (Contact closer) — does NOT swap with theme |
+- **What is out, on purpose**: eyebrows in mono, pills, cards with borders, icon grids, diffuse shadows, rounded pictures, controls floating over the text. They are what makes a page look generated.
+- Pictures are cut hard at the edge of the screen or of the column. Only the windows of the projects and the buttons have a small radius.
+- Colours come from the photo of the Hero: sky, night, pasture green, and the yellow of the wagons.
 
-- Easing: `cubic-bezier(0.22, 1, 0.36, 1)` (exposed as `transition-timing: apple`)
-- Display sizes (`display-xl`/`lg`/`md`/`sm`) use `clamp()` for fluid type — see [tailwind.config.ts:40-46](tailwind.config.ts#L40-L46)
-- Body status-bar color (`viewport.themeColor`) tracks the light `linen`: `#E6E0D5` — update it together when palette changes
-- All cards use [`cardClasses()`](lib/ui-classes.ts#L19-L26) for a unified surface — `rounded-2xl border border-espresso/10 bg-linen`
-- All mono labels (eyebrows, tags) use [SectionEyebrow](components/ui/SectionEyebrow.tsx) or `monoLabelClasses()`
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `ground` | `#E4E7E8` | `#14233B` | background of the page |
+| `band` | `#CDD3D6` | `#1E3252` | place of a picture before it loads |
+| `ink` / `ink-muted` | `#12213A` / `#424D5E` | `#EDF3FA` / `#AEBED4` | text |
+| `accent` | `#1D5B3A` | `#8FD3A6` | the bold result of each job, and the result of each project (there it is `sun`) |
+| `sun` | `#F2B632` | `#F6C453` | the main button, the underline of the `CTAButton` links and of the contacts under the pointer, the active language, selection |
+| `.night` | `#101B30` / `#EDF3FA` | the same | class that turns Projects and Contact dark in both themes, by changing the tokens above |
+| `.wagon` | `#F2B632` / `#12213A` | the same | class that paints ForYou with the yellow of the wagons in both themes: the one moment of full color. The section is the side of a wagon, and `wagon.webp` under the text is its frame, hoppers and wheels |
+
+- They are RGB triplets in [app/globals.css](app/globals.css), exposed to Tailwind in [tailwind.config.ts](tailwind.config.ts). Keep `viewport.themeColor` in [layout.tsx](app/[locale]/layout.tsx) equal to `ground`.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)` (`ease-apple`). Display sizes (`display-xl`/`lg`/`md`/`sm`) use `clamp()`.
 
 ## File layout
 
@@ -47,30 +48,20 @@ app/
   [locale]/
     layout.tsx        # fonts, providers, metadata + alternates
     page.tsx          # composes all sections
-  globals.css         # tokens, grain, reduced-motion, .cv-auto helper, lenis hooks
-  areas.css           # wall colour and tokens of each project area
+  globals.css         # tokens, reduced-motion, opening of the track, .cv-auto helper, lenis hooks
   icon.svg
 components/
   sections/           # Hero, About, Projects, Experience, Differentials, Skills, ForYou, Contact
-    about/            # AboutFichaTecnica, AboutSummary, AboutStats
-    projects/         # ProjectCard, ProjectMedia, ProjectFilm, MotionButton, SceneButton, ProjectStatusBadge, ProjectAreas
-    experience/       # ExperienceItem (alternating timeline)
-    differentials/    # DifferentialCard, DifferentialPhotoCard
-    skills/           # SkillCategoryCard
-    for-you/          # ScenarioPanel
-  ui/                 # CTAButton, IconCircleButton, SectionEyebrow, RevealText,
-                      # SlideIn, ScrollProgress, ThemeToggle, LocaleSwitcher,
-                      # BackToTop, SectionFigure, FigureCanvas, FiguresPause
+    projects/         # ProjectCard, ProjectMedia
+    experience/       # ExperienceItem (four layouts)
+  ui/                 # Plate (a filmed scene and its caption), PlateBeside (a scene beside its text), Film (any silent film), MotionButton,
+                      # CTAButton, ThemeToggle, LocaleSwitcher
   providers/          # LenisProvider, ThemeProvider
 lib/
   data.ts             # profile, contacts, stats, experience, projects, forYouKeys (no copy)
   types.ts            # discriminated types for above
-  tech-icons.tsx      # name → icon + brand color mapping
-  ui-classes.ts       # cardClasses(), monoLabelClasses()
-  scenes/             # the 3D behind the projects: workshop (WebGL2), placing (solids), stage (loop), one file per project, catalog
-                      # gl (programs) and pace (slow machines) also serve the figures
-  figures/            # the 3D beside the texts: kit (pieces), sheet (printed words), studio (WebGL2), stage (loop), catalog, frames (sizes), one file per figure in drawings/
-  motion.ts           # the visitor's one pause for films, scenes and figures
+  plates.ts           # the filmed scenes: size, loop or not, and the layers of the track
+  motion.ts           # the visitor's one pause for everything that moves
   utils.ts            # cn() = clsx + tailwind-merge
 hooks/
   useMounted.ts
@@ -80,8 +71,8 @@ i18n/
   navigation.ts       # Link/redirect/usePathname/useRouter
   request.ts          # async messages loader
 tests/
-  unit/               # content, area, scene and figure checks (vitest)
-  e2e/                # smoke, films, project areas and figures (playwright)
+  unit/               # content and plates (vitest)
+  e2e/                # smoke and films (playwright)
 messages/             # pt.json (source of truth) + en.json + es.json
 middleware.ts         # next-intl middleware
 public/
@@ -89,6 +80,7 @@ public/
   me/headshot.jpg     # differentials photo card
   projects/<slug>[-en].webp # stills, 1440 × 900 (pre-compressed WebP q80 — don't commit raw PNGs)
   films/<slug>[-en]    # .webm (1440 × 900), -small.webm (960 × 600) and .mp4 (960 × 600, Safari without VP9)
+  plates/<name>        # .webp still, .webm, -small.webm and .mp4 of each filmed scene; track-<layer>.webp and track-shadow.webp; wagon.webp; share.jpg (link preview)
   cv/patrick-engela-<locale>.pdf
 ```
 
@@ -114,41 +106,30 @@ This order was finalized after user feedback — do not reorder without asking.
 ### Components
 - **Server-component by default.** Drop to `"use client"` only when there's motion, state, or browser API.
 - **Buttons / links to external sites**: use [CTAButton](components/ui/CTAButton.tsx) with `external` (adds `target="_blank" rel="noopener noreferrer"`).
-- **Icons**: prefer mapping names through [tech-icons.tsx](lib/tech-icons.tsx). Add new techs to the `TECH` object with a brand color.
-- **Cards**: use `cardClasses({ padding })` instead of re-inventing the surface.
 - **Images**: use `next/image` everywhere. Calibrate `quality` per use (Hero 85 + `fetchPriority="high"`, projetos 80 lazy, headshot 80 lazy). Project screenshots have a state-driven error fallback in [ProjectMedia](components/sections/projects/ProjectMedia.tsx).
-- **No new providers without checking [layout.tsx](app/[locale]/layout.tsx)** — order matters (NextIntl → Theme → Lenis → Motion).
+- **No new providers without checking [layout.tsx](app/[locale]/layout.tsx)** — order matters (NextIntl → Theme → Lenis).
 - **Client i18n payload is trimmed**: `NextIntlClientProvider` only receives the `ui` namespace. If a new client component needs another namespace, add it explicitly in [layout.tsx](app/[locale]/layout.tsx) — don't pass all messages back.
 
-### Project areas and films
-- **Each project has its own area**: [ProjectAreas](components/sections/projects/ProjectAreas.tsx) puts `data-wall` and `data-area` on `<html>` with the last project whose top has passed the middle of the screen. Colours live in [areas.css](app/areas.css), keyed by slug, for both themes. A new project needs its four rules there and a scene in `lib/scenes/catalog.ts` (`tests/unit/scenes.test.ts` checks both).
-- **Tokens never glide.** The wall glides for 600 ms and the tokens of `.area` swap in one frame half way. Interpolating them makes text vanish into the wall and restyles some 200 elements per frame.
-- **`.area` = `#projetos` + the fixed controls.** They follow the colours of the area, so don't give them `dark:` classes.
-- **Contrast is WCAG AA on every wall**, also over the scene. Check it again when a colour changes.
-- **The 3D is our own WebGL2** (no library), loaded only when the section is near. One canvas for the section, no frames off screen or in a hidden tab, one still picture under `prefers-reduced-motion`, and the plain wall without WebGL2, without a graphics card (CI included) or when frames stay slow at the lowest resolution. The loop sleeps when the picture stops changing. A scene is a pure function of time and place: it keeps no state.
-- **The section uses `overflow-clip`**, because `overflow-hidden` would break the sticky canvas.
-- **Films are silent, start alone on the screen and load only when near.** Under `prefers-reduced-motion`, data saver or a browser that refuses to play alone, they wait for the button. The button follows what the visitor wants, not whether the film is moving, and the button of any window pauses all films and scenes (WCAG 2.2.2, `lib/motion.ts`). `film: "localized"` in `lib/data.ts` means `/en` and `/es` get the `-en` files. Only fictional data may appear. The size limits are in `tests/unit/content.test.ts`.
+### Filmed scenes (plates)
+- **Each one tells what the text beside it says**, and its caption (`plates.<name>` in the messages) names the object in one short sentence. Half of the captions only describe the object, like the caption of a photograph; the other half explains the link in common words. Twelve times "this object does X, and the software does the same" reads as generated. Nothing moves on the two photos (Hero and headshot).
+- **One rule for the caption**: right under its picture, on the left, with the icon that pauses it on the right of the same line. The product windows have the same icon in the same place. Only Contact, where the picture is a background, keeps it over the picture.
+- [Plate](components/ui/Plate.tsx) shows the still at once and the film over it when it comes near. The name of the job or of the project always comes before its scene, on a phone too. A film that does not `loop` rests on its last frame. Under `prefers-reduced-motion` the still stays, so it must tell the whole story.
+- **They are opaque pictures, not live 3D**: no WebGL and no graphics card needed. The Blender scripts live outside the repository, in `portfolio-animacoes-3d-v3/blender` beside it.
+- The track of Skills is six transparent layers of one drawing, opened by the scroll in CSS. `closed` in [plates.ts](lib/plates.ts) comes from the render: recompute it if the camera changes.
+- `layout` in `lib/data.ts` gives each job and each project its own format (`bleed`, `wide`, `left`, `right`). Don't put two equal ones in a row. Differentials shows its two scenes whole, side by side.
+- **In a job, the result that the scene shows is read beside the name, before the scene** (`shows` in `lib/data.ts` is its bullet). Who scrolls fast reads the number first, and the scene explains itself.
 
-### Section figures
-- **Each figure tells what the text beside it says.** [SectionFigure](components/ui/SectionFigure.tsx) places it. Jobs, differentials and scenarios use their own key as the name; About has `resilience`, Skills `layers` and Contact `reply`. Nothing goes on the two photos (Hero and headshot).
-- **Its words live in the `figures` namespace** and repeat numbers of the text (28 min, 93%, 5s → 0.9s, 1000 companies): change both together, in the three locales. They are printed on the pieces, so look at the longest language, usually Spanish.
-- A new job, differential or scenario needs a file in `lib/figures/drawings/`, a size in `frames.ts`, a line in `catalog.ts` and its words. `tests/unit/figures.test.ts` checks that, and that no figure asks for a print it does not have.
-- **One hidden WebGL2 canvas draws them all** and copies each picture to the canvas of the page, because browsers limit the open contexts. A figure is a pure function of its seconds: it keeps no state. Nothing is drawn off the screen, and the loop sleeps when no picture changes.
-- **Large figures go on while they are seen; small ones (`playsOnce`) play once, one after another,** rest at `pose` and play again under the mouse. `pose` is also the still picture of `prefers-reduced-motion` and of slow machines, so the story must be complete there.
-- **Without WebGL2 or a graphics card (CI included) `<html data-figures="off">` closes their places** and the page looks as it did without them. Whatever makes room for a figure needs its `no-3d:` counterpart (variant in [tailwind.config.ts](tailwind.config.ts)).
-- **Big shaders compile aside** (`buildProgramAside`): waiting for them froze the page for 0.7 s when it opened.
-- [FiguresPause](components/ui/FiguresPause.tsx) shows while a figure is on the screen, and stops the films and the scenes too.
+### Projects
+- **Each project opens with its name, then its own night scene**, and the film of the product in use stands under it. `window` in `lib/data.ts` gives each product its own size (`full`, `left`, `right`). `plate` and `layout` in `lib/data.ts` choose the scene and its place: `bleed` (side to side), `edge` (from the text to the right edge of the screen) or `beside` (in the place of the window). The name always starts on the left line of the page. Only the CV button is solid `sun`: everything else is a link.
+- **A project without a public picture (ADV-IA)** has no window: use `beside`.
+- **Films are silent, start alone on the screen and load only when near.** Under `prefers-reduced-motion`, data saver or a browser that refuses to play alone, each film waits for its own button. The button follows what the visitor wants, not whether the film is moving, except after a film that plays once has ended: then it plays that one again. The button of any film pauses everything that moves (WCAG 2.2.2, `lib/motion.ts`). The picture under the film carries the description (`alt`), and the film is hidden from screen readers. A box of up to 960 real pixels gets the `-small` file. `film: "localized"` in `lib/data.ts` means `/en` and `/es` get the `-en` files. Only fictional data may appear. The size limits are in `tests/unit/content.test.ts`.
 
 ### Animation & scroll (performance-tuned, don't regress)
-- **An `IntersectionObserver` gets several notices at once on a busy page.** Read the last one (`entries.at(-1)`) or any of them (`entries.some`), never only the first: a figure that came near would never appear.
-- **Animations must respect `prefers-reduced-motion`** — use Framer's `useReducedMotion()` or check inside effects (see [LenisProvider](components/providers/LenisProvider.tsx#L8-L9)).
+- **An `IntersectionObserver` gets several notices at once on a busy page.** Read the last one (`entries.at(-1)`) or any of them (`entries.some`), never only the first: a film that came near would never start.
+- **Animations must respect `prefers-reduced-motion`** — use `motion-safe:`, `useMediaQuery` or check inside effects (see [LenisProvider](components/providers/LenisProvider.tsx#L8-L9)).
 - **Lenis config is fixed**: `lerp: 0.12` + `autoRaf: true` + `syncTouch: false`. Disabled when `prefers-reduced-motion: reduce` OR `pointer: coarse`. Don't switch to `duration` mode — heavier on Chrome.
-- **`ScrollProgress` uses `scrollYProgress` directly**. Do NOT add `useSpring` — Lenis already smooths the values and the spring duplicates work each frame. It renders only the active variant (mobile bar or desktop line) after mount via `matchMedia` — keep it that way.
-- **Hero headline reveal is CSS-only** (`.reveal-word` keyframes in globals.css, rendered by the server-component [RevealText](components/ui/RevealText.tsx)). Don't reintroduce JS-driven mount animations on the hero H1 — the text must paint before hydration (LCP).
-- **`whileInView` consolidation**: when child motion elements all enter the viewport together (a grid of cards visible at once, or stacked items in the same row), drive them from a single parent with `staggerChildren` instead of giving each one its own observer. See [AboutFichaTecnica](components/sections/about/AboutFichaTecnica.tsx), [ScenarioPanel](components/sections/for-you/ScenarioPanel.tsx), [ExperienceItem](components/sections/experience/ExperienceItem.tsx). When cards are tall and enter at different scroll positions (Projects, Differentials, Skills cards), keep one observer per card.
-- **`BackToTop` uses IntersectionObserver**, not a scroll listener. Don't reintroduce `addEventListener("scroll")` for visibility toggles.
 - **`transition-all` is banned.** Use specific properties: `transition-[transform,color,border-color,background-color]`. Paint cost matters.
-- **`content-visibility: auto`** via the `.cv-auto` class is applied on every section below the fold (Projects, Experience, Differentials, Skills, ForYou, Contact). The class also sets `contain-intrinsic-size` to stabilize scrollbars. When adding a new section below the fold, add `cv-auto` to its outer `<section>`.
+- **`content-visibility: auto`** via the `.cv-auto` class is applied on every section below the fold (Projects, Experience, Differentials, Skills, ForYou, Contact). The class also sets `contain-intrinsic-size` from `--tall`, the measured height of the section without its padding at each breakpoint. Measure it again when a section changes height, or the page jumps for who reloads in the middle of it. When adding a new section below the fold, add `cv-auto` and its `--tall` to the outer `<section>`.
 
 ## Scripts
 
@@ -158,8 +139,8 @@ npm run dev        # http://localhost:3000  (default locale at /, en at /en, es 
 npm run build
 npm run lint
 npm run typecheck  # tsc --noEmit
-npm test           # vitest: content parity across locales, data references, files, links, project areas, scenes and figures
-npm run test:e2e   # playwright: smoke on 3 locales, films, areas and figures (needs `npm run build` first)
+npm test           # vitest: content parity across locales, data references, files, links and plates
+npm run test:e2e   # playwright: smoke on 3 locales and films (needs `npm run build` first)
 ```
 
 `tests/unit/content.test.ts` fails when a locale misses a key, or quotes different numbers or dates. A new `repoHref` must be public and added to `PUBLIC_REPOS` there. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs everything on pull requests.
@@ -169,9 +150,9 @@ npm run test:e2e   # playwright: smoke on 3 locales, films, areas and figures (n
 Mobile-first, single breakpoint cascade: base → `sm:` (640) → `md:` (768) → `lg:` (1024) → `xl:` (1280).
 
 - Fluid display type via `clamp()` (already baked into the `display-*` font-size tokens)
-- Section padding pattern: `px-6 md:px-12 py-20 md:py-32` (Experience gets `md:py-40`; Projects gets `pt-20 md:pt-40 pb-44 md:pb-72`, room for the last scene and the closing gradient)
+- One column: the `.column` class, on the element inside the `<section>` (never padding on the section itself), and the text of the Hero starts on the same line. Sections breathe with `pb-20 md:pb-44`
 - Hero swaps to a single-column stack on `<md`, portrait first (`order-1`), content second (`order-2`)
-- The fixed UI chrome (ThemeToggle right-5, LocaleSwitcher right-20, ScrollProgress right edge, FiguresPause bottom left, BackToTop bottom right) stays on both sizes — keep their z-index and don't overlap them
+- Theme and language stand on the line of the name in the Hero, never over the photo. Nothing floats over the text: the way back to the top is a link in the footer
 - Touch targets: keep interactive elements ≥ 44 × 44 px on mobile
 - Respect iOS safe areas with `env(safe-area-inset-*)` when adding bottom-anchored UI
 

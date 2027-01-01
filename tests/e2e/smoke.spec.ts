@@ -48,7 +48,8 @@ for (const { locale, browserLocale, url, copy } of pages) {
       await page.goto(url);
       for (const project of projects) {
         const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: project.name, exact: true }) });
-        await expect(card.getByText(copy.projects.status[project.statusKey], { exact: true })).toHaveCount(1);
+        const status = [copy.projects.status[project.statusKey], project.year].filter(Boolean).join(", ");
+        await expect(card.getByText(status, { exact: true })).toHaveCount(1);
         await expect(card.getByRole("link", { name: copy.ui.viewProject })).toHaveCount(project.liveHref ? 1 : 0);
         await expect(card.getByRole("link", { name: copy.ui.repository })).toHaveCount(project.repoHref ? 1 : 0);
       }

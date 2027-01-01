@@ -1,12 +1,19 @@
+import type { PlateName } from "@/lib/plates";
+
 export type ProjectStatusKey = "production" | "demo" | "showcase" | "client";
 
 export type ProjectMeta = {
   slug: string;
+  plate: PlateName;
+  /** `bleed` goes from side to side of the screen, `edge` from the text to the right side, `beside` takes the place of the window. */
+  layout: "bleed" | "edge" | "beside";
+  /** The product in use: across the column, or on one side of the text. */
+  window?: "full" | "left" | "right";
   msgKey: string;
   name: string;
   statusKey: ProjectStatusKey;
   stack: readonly string[];
-  /** Omit when there is no public screenshot: the card shows the name and stack instead. */
+  /** Omit when there is no public screenshot: the scene of the project takes its place. */
   image?: string;
   /** Silent film of the project in use, in public/films. "localized" also has an English one, with its own image. */
   film?: "single" | "localized";
@@ -48,7 +55,11 @@ export type ExperienceMeta = {
   year: string;
   current: boolean;
   stack: readonly string[];
-  location?: "usa";
+  /** The filmed scene of the job, and where it stands: from edge to edge, across the column or on one side of the text. */
+  plate: PlateName;
+  layout: "bleed" | "wide" | "left" | "right";
+  /** Which of the bullets the scene shows. It is read beside the name, before the scene. */
+  shows: number;
 };
 
 export type SkillCategoryKey =

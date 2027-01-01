@@ -1,102 +1,63 @@
-import type { ComponentType, SVGProps } from "react";
-import { Mail, MessageCircle, ArrowUpRight } from "lucide-react";
-import { TbBrandLinkedin, TbBrandGithub } from "react-icons/tb";
 import { getLocale, getTranslations } from "next-intl/server";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import CTAButton from "@/components/ui/CTAButton";
-import SectionFigure from "@/components/ui/SectionFigure";
+import Plate from "@/components/ui/Plate";
 import { getContacts, getCvHref } from "@/lib/data";
 import type { AppLocale } from "@/i18n/routing";
-import type { ContactKey } from "@/lib/types";
-
-const ICONS: Record<ContactKey, ComponentType<SVGProps<SVGSVGElement>>> = {
-  Email: Mail,
-  WhatsApp: MessageCircle,
-  LinkedIn: TbBrandLinkedin,
-  GitHub: TbBrandGithub,
-};
 
 export default async function Contact() {
   const t = await getTranslations("contact");
   const tUi = await getTranslations("ui");
   const locale = (await getLocale()) as AppLocale;
+  const contacts = getContacts(locale);
 
   return (
-    <section className="cv-auto relative px-6 md:px-12 py-20 md:py-32 bg-inverse-bg text-inverse-fg overflow-hidden">
-      <div className="grain grain-strong" />
+    <section className="cv-auto night relative [--tall:900px] md:[--tall:800px]">
+      <div className="relative overflow-hidden">
+        {/* Taller than the section, so that the lights of the village stay below the contacts. */}
+        <Plate
+          name="clock"
+          sizes="(max-width: 767px) 147vw, max(100vw, 1625px)"
+          reach="screen"
+          captioned={false}
+          frame="aspect-[4/3] md:aspect-auto md:h-[118%]"
+          className="max-md:[&_img]:object-[92%_50%] max-md:[&_video]:object-[92%_50%] md:absolute md:inset-0 md:[&_button]:bottom-[15.3%] xl:[&_img]:object-[75%_50%] xl:[&_video]:object-[75%_50%]"
+        />
 
-      <div className="relative mx-auto w-full max-w-7xl">
-        <SectionEyebrow className="mb-8 md:mb-10">{t("eyebrow")}</SectionEyebrow>
+        <div className="column relative flex flex-col pb-4 pt-10 md:pointer-events-none md:min-h-[max(44rem,46vw)] md:pb-16 md:pt-16 md:[&_a]:pointer-events-auto">
+          <h2 className="max-w-[9ch] font-display text-display-xl">{t("closer")}</h2>
+          <p className="mt-4 max-w-[46ch] text-body-lg text-ink/85">{t("subtitle")}</p>
 
-        <div className="grid gap-10 md:gap-20 md:grid-cols-[1fr_auto] items-end">
-          <div>
-            <h2 className="font-display text-display-lg tracking-tightest max-w-3xl">
-              {t("closer")}
-            </h2>
-            <p className="mt-5 md:mt-6 text-[0.95rem] sm:text-body-lg text-inverse-fg/60 max-w-xl">{t("subtitle")}</p>
-            <SectionFigure
-              name="reply"
-              className="mx-auto mt-7 max-w-[440px] xl:absolute xl:-right-5 xl:-top-[98px] xl:m-0 xl:w-[460px] xl:max-w-none"
-            />
-          </div>
+          <dl className="mt-8 max-w-[36rem] md:mt-5">
+            {contacts.map(({ key, href, value }) => (
+              <div key={key} className="grid grid-cols-[5.25rem_1fr] items-baseline gap-x-3 sm:grid-cols-[6.5rem_1fr] sm:gap-x-5">
+                <dt className="text-ink/90">{t(`labels.${key}`)}</dt>
+                <dd className="min-w-0">
+                  <a
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="touch-target inline-flex items-center text-[1.02rem] [overflow-wrap:anywhere] font-semibold sm:text-body-lg underline decoration-ink/35 decoration-2 underline-offset-[0.35em] transition-[color,text-decoration-color] duration-200 hover:text-sun hover:decoration-sun"
+                  >
+                    {value}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-          <div className="flex flex-wrap gap-2.5 md:gap-3">
-            <CTAButton
-              href="mailto:patrickandreia2505@gmail.com"
-              variant="accent"
-              trailing={
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              }
-            >
-              patrickandreia2505@gmail.com
-            </CTAButton>
-            <CTAButton
-              href={getCvHref(locale)}
-              variant="outline"
-              external
-              className="border-inverse-fg/25 text-inverse-fg hover:border-caramel hover:text-caramel"
-              trailing={
-                <span className="font-mono text-[0.65rem] text-inverse-fg/50 uppercase tracking-widest group-hover:text-caramel">
-                  PDF
-                </span>
-              }
-            >
-              {tUi("downloadCV")}
-            </CTAButton>
-          </div>
+          <CTAButton href={getCvHref(locale)} external className="mt-9 self-start md:mt-6">
+            {tUi("downloadCV")} (PDF)
+          </CTAButton>
         </div>
-
-        <ul className="mt-12 md:mt-16 grid gap-px bg-inverse-fg/10 border-y border-inverse-fg/10">
-          {getContacts(locale).map((c) => {
-            const Icon = ICONS[c.key];
-            const external = c.href.startsWith("http");
-            return (
-              <li key={c.key} className="bg-inverse-bg">
-                <a
-                  href={c.href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center justify-between gap-3 md:gap-6 py-4 md:py-5 transition-colors duration-300 hover:text-caramel"
-                >
-                  <span className="flex items-center gap-3 md:gap-4 min-w-0 flex-1">
-                    <Icon className="h-5 w-5 shrink-0 text-inverse-fg/50 group-hover:text-caramel transition-colors duration-300" />
-                    <span className="font-mono text-[0.6rem] md:text-label-xs uppercase tracking-widest text-inverse-fg/50 w-14 md:w-20 shrink-0">
-                      {t(`labels.${c.key}`)}
-                    </span>
-                    <span className="text-sm sm:text-base md:text-body-lg truncate">{c.value}</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-inverse-fg/40 transition-[transform,color] duration-300 ease-apple group-hover:text-caramel group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-
-        <footer className="mt-16 md:mt-20 pt-8 pb-[max(0px,env(safe-area-inset-bottom))] border-t border-inverse-fg/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 font-mono text-label-xs uppercase text-inverse-fg/40">
-          <span>{t("footer")}</span>
-          <span>{t("footerRight")}</span>
-        </footer>
       </div>
+
+      <footer className="column flex flex-wrap items-center gap-x-8 gap-y-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-ink/90">
+        <span>{t("footer")}</span>
+        <span>{t("footerRight")}</span>
+        <a href="#top" className="touch-target inline-flex items-center underline decoration-ink/35 underline-offset-[0.35em] hover:text-sun sm:ml-auto">
+          {tUi("backToTop")}
+        </a>
+      </footer>
     </section>
   );
 }

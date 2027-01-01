@@ -2,34 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The one column of the page: every text starts on its left edge. */
+@layer components {
+  .column {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-12;
+  }
+}
+
 :root {
-  --c-linen: 230 224 213;
-  --c-espresso: 26 22 17;
-  --c-warmgray: 150 138 120;
-  --c-caramel: 125 84 46;
-  --c-sand: 215 200 178;
-  --c-ink: 26 22 17;
-  --c-ink-muted: 78 68 58;
-  --c-ink-soft: 150 138 120;
-  --c-inverse-bg: 15 13 10;
-  --c-inverse-fg: 240 235 224;
+  --c-ground: 228 231 232;
+  --c-band: 205 211 214;
+  --c-ink: 18 33 58;
+  --c-ink-muted: 66 77 94;
+  --c-accent: 29 91 58;
+  --c-sun: 242 182 50;
+  --c-night: 16 27 48;
+  --c-night-ink: 237 243 250;
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --c-linen: 15 13 10;
-  --c-espresso: 240 235 224;
-  --c-warmgray: 138 127 109;
-  --c-caramel: 216 152 96;
-  --c-sand: 42 34 24;
-  --c-ink: 240 235 224;
-  --c-ink-muted: 188 177 160;
-  --c-ink-soft: 138 127 109;
+  --c-ground: 20 35 59;
+  --c-band: 30 50 82;
+  --c-ink: 237 243 250;
+  --c-ink-muted: 174 190 212;
+  --c-accent: 143 211 166;
+  --c-sun: 246 196 83;
 }
 
 html {
-  background-color: rgb(var(--c-linen));
-  color: rgb(var(--c-espresso));
+  background-color: rgb(var(--c-ground));
+  color: rgb(var(--c-ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -38,6 +41,31 @@ html {
 
 html.dark {
   color-scheme: dark;
+}
+
+/* Projects and Contact are night in both themes. */
+.night {
+  --c-ground: var(--c-night);
+  --c-band: 28 44 73;
+  --c-ink: var(--c-night-ink);
+  --c-ink-muted: 176 190 210;
+  --c-accent: var(--c-sun);
+  background-color: rgb(var(--c-ground));
+  color: rgb(var(--c-ink));
+}
+
+/* The yellow of the wagons, in both themes, right before the night of Contact. */
+.wagon {
+  --c-ground: 242 182 50;
+  --c-ink: 18 33 58;
+  --c-ink-muted: 47 58 76;
+  background-color: rgb(var(--c-ground));
+  color: rgb(var(--c-ink));
+}
+
+.wagon ::selection {
+  background-color: rgb(var(--c-ink));
+  color: rgb(var(--c-ground));
 }
 
 html.lenis,
@@ -58,14 +86,27 @@ html.lenis body {
 }
 
 body {
-  background-color: rgb(var(--c-linen));
-  color: rgb(var(--c-espresso));
+  background-color: rgb(var(--c-ground));
+  color: rgb(var(--c-ink));
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
 ::selection {
-  background-color: rgb(var(--c-caramel));
-  color: rgb(var(--c-linen));
+  background-color: rgb(var(--c-sun));
+  color: rgb(18 33 58);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,36 +120,25 @@ body {
   }
 }
 
-@keyframes reveal-up {
-  from {
-    transform: translateY(100%);
-    opacity: 0;
+/*
+ * The track of the skills section: six pictures of one drawing, each layer alone, seen from so far away that moving a layer
+ * up is the same as rendering it higher. It opens while it crosses the screen and, where CSS cannot follow the scroll, it
+ * stays open.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track-layer {
+      animation: track-open linear both;
+      animation-timeline: --track;
+      animation-range: entry 55% cover 46%;
+    }
+    .track { view-timeline: --track block; }
   }
 }
 
-.reveal-word {
-  display: inline-block;
-  white-space: pre;
-  animation: reveal-up 0.7s var(--ease-apple) backwards;
-  animation-delay: var(--reveal-delay, 0s);
-}
-
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/></svg>");
-}
-
-.dark .grain {
-  mix-blend-mode: screen;
-  opacity: 0.08;
-}
-
-.grain-strong {
-  opacity: 0.08;
+@keyframes track-open {
+  from { transform: translateY(calc(var(--closed) * 1%)); }
+  to { transform: none; }
 }
 
 @supports (padding: max(0px)) {
@@ -134,18 +164,8 @@ body {
   }
 }
 
+/* --tall is the measured height of the section: with a wrong one the page jumps for who comes back to the middle of it. */
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 1400px;
-}
-
-@media (min-width: 768px) {
-  .cv-auto {
-    contain-intrinsic-size: 1px 1800px;
-  }
-}
-
-/* About twice the guess above. With a wrong one, a jump into the section lands thousands of pixels away. */
-#projetos.cv-auto {
-  contain-intrinsic-size: 1px auto 3350px;
+  contain-intrinsic-size: 1px auto var(--tall, 1400px);
 }

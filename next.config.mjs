@@ -12,12 +12,12 @@ const nextConfig = {
   },
   headers: async () => [
     {
-      source: "/films/:path*",
+      source: "/:folder(films|plates)/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     },
   ],
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion", "react-icons"],
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

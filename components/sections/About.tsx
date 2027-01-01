@@ -1,74 +1,79 @@
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import SectionFigure from "@/components/ui/SectionFigure";
-import SlideIn from "@/components/ui/SlideIn";
-import AboutFichaTecnica from "@/components/sections/about/AboutFichaTecnica";
-import AboutStats from "@/components/sections/about/AboutStats";
-import AboutSummary from "@/components/sections/about/AboutSummary";
+import Plate from "@/components/ui/Plate";
+import CTAButton from "@/components/ui/CTAButton";
+import { profile, stats } from "@/lib/data";
+
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-x-8 gap-y-1 sm:grid-cols-[10rem_1fr]">
+      <dt className="text-ink-muted">{label}</dt>
+      <dd className="text-body-lg font-semibold leading-snug">{children}</dd>
+    </div>
+  );
+}
+
+const Detail = ({ children }: { children: ReactNode }) => <span className="block text-base font-normal text-ink-muted">{children}</span>;
 
 export default async function About() {
   const t = await getTranslations("about");
 
   return (
-    <section className="relative px-6 md:px-12 py-20 md:py-32 overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl">
-        <SectionEyebrow className="mb-10 md:mb-12">{t("eyebrow")}</SectionEyebrow>
+    <section className="relative overflow-hidden pt-20 md:pt-40">
+      <div className="column">
+        <h2 className="sr-only">{t("title")}</h2>
+        <p className="max-w-[24ch] font-display text-display-md font-bold leading-[1.06] sm:max-w-[30ch] md:max-w-[36ch]">
+          {t("bioBefore")}
+          {t("bioHighlight")}
+          {t("bioAfter")}
+        </p>
+      </div>
 
-        <div className="grid gap-8 md:gap-16 md:grid-cols-[1.35fr_1fr] items-start">
-          <SlideIn from="left">
-            <p className="font-display text-xl sm:text-2xl md:text-3xl leading-snug text-ink max-w-xl pt-2">
-              {t("bioBefore")}
-              <span className="italic text-caramel">{t("bioHighlight")}</span>
-              {t("bioAfter")}
-            </p>
-          </SlideIn>
+      <Plate
+        name="viaduct"
+        sizes="100vw"
+        frame="aspect-[4/3] sm:aspect-[var(--shape)]"
+        reach="screen"
+        note="large"
+        className="mt-12 md:mt-20"
+      />
 
-          <SlideIn from="right" delay={0.1}>
-            <AboutSummary
-              t={{
-                label: t("summaryLabel"),
-                focus: t("summaryFocus"),
-                domain1: t("summaryDomain1"),
-                domain2: t("summaryDomain2"),
-                domain3: t("summaryDomain3"),
-                stackLabel: t("summaryStackLabel"),
-                workModel: t("summaryWorkModel"),
-              }}
-            />
-          </SlideIn>
-        </div>
-
-        <SectionFigure name="resilience" className="-mb-11 -mt-4 aspect-[524/376] md:aspect-[var(--frame)]" />
-
-        <div className="mt-14 md:mt-24">
-          <AboutFichaTecnica
-            t={{
-              cargo: t("fichaCargo"),
-              dominios: t("fichaDominios"),
-              modelo: t("fichaModelo"),
-              localizacao: t("fichaLocalizacao"),
-              idiomas: t("fichaIdiomas"),
-              formacao: t("fichaFormacao"),
-              valueCargo: t("valueCargo"),
-              specialty1: t("valueSpecialty1"),
-              specialty2: t("valueSpecialty2"),
-              specialty3: t("valueSpecialty3"),
-              valueDominios: t("valueDominios"),
-              valueModelo: t("valueModelo"),
-              valueLocalizacao: t("valueLocalizacao"),
-              valueIdiomas: t("valueIdiomas"),
-              valueIdiomasCert: t("valueIdiomasCert"),
-              valueFormacao: t("valueFormacao"),
-              valueFormacaoInst: t("valueFormacaoInst"),
-              valueFormacao2: t("valueFormacao2"),
-              valueFormacao2Inst: t("valueFormacao2Inst"),
-              valueFormacao2Detail: t("valueFormacao2Detail"),
-            }}
-          />
-        </div>
-
-        <div className="mt-12 md:mt-20">
-          <AboutStats />
+      <div className="column pb-20 pt-12 md:pb-44 md:pt-20">
+        <div className="grid gap-x-16 gap-y-7 lg:grid-cols-2">
+          <dl className="space-y-7">
+            <Fact label={t("summaryLabel")}>{t("summaryFocus")}</Fact>
+            <Fact label={t("fichaCargo")}>
+              {t("valueCargo")}
+              <Detail>{[t("valueSpecialty1"), t("valueSpecialty2"), t("valueSpecialty3")].join(", ")}</Detail>
+            </Fact>
+            <Fact label={t("fichaDominios")}>{t("valueDominios")}</Fact>
+            <Fact label={t("fichaModelo")}>{t("valueModelo")}</Fact>
+            <Fact label={t("fichaLocalizacao")}>{t("valueLocalizacao")}</Fact>
+          </dl>
+          <dl className="space-y-7 max-lg:order-first">
+            <Fact label={t("statsTitle")}>
+              {stats.map((s) => (
+                <span key={s.key} className="block font-display text-[clamp(1.6rem,2.3vw,2.1rem)] font-bold leading-[1.16]">
+                  {s.value}
+                  {s.suffix} {t(`stat${s.key}`)}
+                </span>
+              ))}
+            </Fact>
+            <Fact label={t("fichaIdiomas")}>
+              {t("valueIdiomas")}
+              <CTAButton href={profile.englishCertHref} variant="link" external className="!flex -mb-2.5 -mt-1.5 w-fit">
+                {t("valueIdiomasCert")}
+              </CTAButton>
+            </Fact>
+            <Fact label={t("fichaFormacao")}>
+              {t("valueFormacao")}
+              <Detail>{t("valueFormacaoInst")}</Detail>
+              <span className="mt-3 block">{t("valueFormacao2")}</span>
+              <Detail>
+                {t("valueFormacao2Inst")}. {t("valueFormacao2Detail")}
+              </Detail>
+            </Fact>
+          </dl>
         </div>
       </div>
     </section>
