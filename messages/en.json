@@ -37,7 +37,7 @@
   },
   "about": {
     "eyebrow": "About",
-    "bioBefore": "I'm a full stack developer with five years of experience. I was promoted at a CRM used by 1000+ companies and shipped three of my own SaaS products, with active paying clients. My focus is building systems prepared for ",
+    "bioBefore": "I'm a full stack developer with five years of experience. I was promoted at a CRM used by 1000+ companies and built three SaaS products of my own, two of them with paying clients. My focus is building systems prepared for ",
     "bioHighlight": "real production",
     "bioAfter": ", with the robustness that environment demands.",
     "summaryLabel": "Open to opportunities",
@@ -62,7 +62,7 @@
     "valueLocalizacao": "Botucatu, Brazil (UTC-3) · US Eastern overlap",
     "valueIdiomas": "Portuguese (Native) · English (Advanced, daily use with a US team)",
     "valueIdiomasCert": "EF SET English certificate",
-    "valueFormacao": "Technologist Degree in Systems Analysis and Development",
+    "valueFormacao": "Degree in Systems Analysis and Development",
     "valueFormacaoInst": "Estácio · Completed Jul/2024",
     "valueFormacao2": "Full Stack Web Development",
     "valueFormacao2Inst": "Kenzie Academy",
@@ -222,7 +222,7 @@
       "product": {
         "title": "Product Sense",
         "summary": "I understand the business problem before choosing the technical solution. Code serves the product, not the other way around.",
-        "body": "Stakeholder conversations, reading metrics and competition, impact-prioritized proposals. I have built 3 of my own SaaS products from idea to paying customer."
+        "body": "Stakeholder conversations, reading metrics and competition, impact-prioritized proposals. I have built 3 SaaS products of my own, 2 of them with paying customers."
       },
       "production": {
         "title": "Production & Reliability",
@@ -285,6 +285,13 @@
       "backend": "Back-end",
       "data": "Data",
       "cloud": "Cloud"
+    },
+    "reply": {
+      "label": "A conversation: the company says it has an opening, and Patrick replies within 24 hours, on business days.",
+      "company": "Your company",
+      "opening": "We have an opening",
+      "answer": "I reply within 24h",
+      "when": "on business days"
     }
   },
   "contact": {

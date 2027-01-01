@@ -37,7 +37,7 @@
   },
   "about": {
     "eyebrow": "Sobre mí",
-    "bioBefore": "Soy desarrollador full stack con cinco años de experiencia. Fui promovido en un CRM usado por más de 1000 empresas y construí tres SaaS propios, con clientes pagantes activos. Mi foco es construir sistemas preparados para ",
+    "bioBefore": "Soy desarrollador full stack con cinco años de experiencia. Fui promovido en un CRM usado por más de 1000 empresas y construí tres SaaS propios, dos de ellos con clientes pagantes. Mi foco es construir sistemas preparados para ",
     "bioHighlight": "producción real",
     "bioAfter": ", con la robustez que ese entorno exige.",
     "summaryLabel": "Abierto a oportunidades",
@@ -62,7 +62,7 @@
     "valueLocalizacao": "Botucatu — SP · Brasil",
     "valueIdiomas": "Portugués (Nativo) · Inglés (Avanzado, uso diario con equipo de EE. UU.)",
     "valueIdiomasCert": "Certificado de inglés EF SET",
-    "valueFormacao": "Tecnólogo en Análisis y Desarrollo de Sistemas",
+    "valueFormacao": "Análisis y Desarrollo de Sistemas",
     "valueFormacaoInst": "Estácio · Concluido Jul/2024",
     "valueFormacao2": "Desarrollo Web Full Stack",
     "valueFormacao2Inst": "Kenzie Academy",
@@ -222,7 +222,7 @@
       "product": {
         "title": "Visión de Producto",
         "summary": "Entiendo el problema del negocio antes de elegir la solución técnica. El código sirve al producto, no al revés.",
-        "body": "Conversación con stakeholders, lectura de métricas y competencia, propuestas priorizadas por impacto. He construido 3 SaaS propios desde la idea hasta el cliente pagante."
+        "body": "Conversación con stakeholders, lectura de métricas y competencia, propuestas priorizadas por impacto. He construido 3 SaaS propios, 2 de ellos con clientes pagantes."
       },
       "production": {
         "title": "Producción & Confiabilidad",
@@ -285,6 +285,13 @@
       "backend": "Back-end",
       "data": "Datos",
       "cloud": "Cloud"
+    },
+    "reply": {
+      "label": "Una conversación: la empresa dice que tiene una vacante, y Patrick responde en hasta 24 horas, en días laborables.",
+      "company": "Tu empresa",
+      "opening": "Tenemos una vacante",
+      "answer": "Respondo en hasta 24h",
+      "when": "en días laborables"
     }
   },
   "contact": {

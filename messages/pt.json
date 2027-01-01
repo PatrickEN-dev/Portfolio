@@ -37,7 +37,7 @@
   },
   "about": {
     "eyebrow": "Sobre",
-    "bioBefore": "Sou desenvolvedor full stack há cinco anos. Fui promovido em um CRM usado por mais de 1000 empresas e construí três SaaS próprios, com clientes pagantes ativos. Meu foco é construir sistemas preparados para ",
+    "bioBefore": "Sou desenvolvedor full stack há cinco anos. Fui promovido em um CRM usado por mais de 1000 empresas e construí três SaaS próprios, dois deles com clientes pagantes. Meu foco é construir sistemas preparados para ",
     "bioHighlight": "produção real",
     "bioAfter": ", com a robustez que esse ambiente exige.",
     "summaryLabel": "Aberto a oportunidades",
@@ -222,7 +222,7 @@
       "product": {
         "title": "Noção de Produto",
         "summary": "Entendo o problema do negócio antes de escolher a solução técnica. Código serve o produto, não o contrário.",
-        "body": "Conversa com stakeholders, leitura de métricas e concorrência, proposta de soluções priorizadas por impacto. Construí 3 SaaS próprios da ideia ao cliente pagante."
+        "body": "Conversa com stakeholders, leitura de métricas e concorrência, proposta de soluções priorizadas por impacto. Construí 3 SaaS próprios, 2 deles com clientes pagantes."
       },
       "production": {
         "title": "Produção & Confiabilidade",
@@ -285,6 +285,13 @@
       "backend": "Back-end",
       "data": "Dados",
       "cloud": "Cloud"
+    },
+    "reply": {
+      "label": "Uma conversa: a empresa diz que tem uma vaga, e Patrick responde em até 24 horas, em dias úteis.",
+      "company": "Sua empresa",
+      "opening": "Temos uma vaga",
+      "answer": "Respondo em até 24h",
+      "when": "em dias úteis"
     }
   },
   "contact": {

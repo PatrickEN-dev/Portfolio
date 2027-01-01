@@ -74,7 +74,8 @@ test("a figure waits until a good part of it can be seen", async ({ page }) => {
     }, part);
   await show(0.25);
   await expect.poll(() => drawings(page, "sttart")).toBeGreaterThan(0);
-  expect(await isMoving(page, "sttart")).toBe(false);
+  // It may be drawn again while the page settles. A story that had started would go on for longer than this.
+  await expect.poll(() => isMoving(page, "sttart"), { timeout: 4000 }).toBe(false);
   await show(0.8);
   await expect.poll(() => isMoving(page, "sttart")).toBe(true);
 });

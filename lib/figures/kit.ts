@@ -132,9 +132,9 @@ export function createKit() {
     ball(x, y + 28.6 * scale, z, 8 * scale, look);
   }
 
-  /** It is drawn a little in front of its place, or the pieces around would cut it. */
-  function glow([x, y, z]: Vector, size: number, power: number) {
-    if (power > 0.01) glows.data.set([x, y, z, size, ...GLOW_COLOR, power], glows.count++ * FLOATS_PER_GLOW);
+  /** It is drawn a little in front of its place, or the pieces around would cut it. isBehind keeps it where it is. */
+  function glow([x, y, z]: Vector, size: number, power: number, { isBehind = false } = {}) {
+    if (power > 0.01) glows.data.set([x, y, z, isBehind ? -size : size, ...GLOW_COLOR, power], glows.count++ * FLOATS_PER_GLOW);
   }
 
   function hang(wire: Wire, { color = palette.copper, roughness = 0.26, energy = 0, to = 1, fade = 0, hasShadow = true }: WireLook = {}) {

@@ -4,6 +4,7 @@ import { TbBrandLinkedin, TbBrandGithub } from "react-icons/tb";
 import { getLocale, getTranslations } from "next-intl/server";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import CTAButton from "@/components/ui/CTAButton";
+import SectionFigure from "@/components/ui/SectionFigure";
 import { getContacts, getCvHref } from "@/lib/data";
 import type { AppLocale } from "@/i18n/routing";
 import type { ContactKey } from "@/lib/types";
@@ -33,6 +34,10 @@ export default async function Contact() {
               {t("closer")}
             </h2>
             <p className="mt-5 md:mt-6 text-[0.95rem] sm:text-body-lg text-inverse-fg/60 max-w-xl">{t("subtitle")}</p>
+            <SectionFigure
+              name="reply"
+              className="mx-auto mt-7 max-w-[440px] xl:absolute xl:-right-5 xl:-top-[98px] xl:m-0 xl:w-[460px] xl:max-w-none"
+            />
           </div>
 
           <div className="flex flex-wrap gap-2.5 md:gap-3">

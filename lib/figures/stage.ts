@@ -65,7 +65,7 @@ function openStage(opened: Studio) {
   /** The same picture is never drawn twice. Returns whether this one is new. */
   const draw = (place: Place, seconds: number): boolean => {
     const { pen, figure, copy, width, height } = place;
-    const isDark = root.classList.contains("dark");
+    const isDark = figure.isAlwaysDark === true || root.classList.contains("dark");
     const picture = [isDark, width, height, view.pixelRatio, seconds].join();
     if (!width || !height || picture === place.lastPicture) return false;
     place.lastPicture = picture;
