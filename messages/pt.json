@@ -83,7 +83,7 @@
       },
       "cimbre": {
         "tagline": "Assistente de crédito conversacional de um banco fictício, com contas no Brasil e nos Estados Unidos. O modelo de linguagem ajuda a ler a mensagem, mas quem decide o crédito é o código, com a confirmação do cliente. Cada resposta mostra como foi decidida, e uma pessoa pode revisar.",
-        "metric": "6600+ testes no back-end · 98% de cobertura",
+        "metric": "6600+ testes no back-end · 98% de cobertura",
         "film": "Vídeo sem som do Cimbre em uso, com dados fictícios: o cliente pede para a IA ignorar as regras, recebe uma recusa com o motivo, confirma um aumento dentro do limite permitido e pergunta a cotação do dólar."
       }
     }
@@ -98,7 +98,7 @@
         "period": "Mai/2026 — atual",
         "bullets": [
           "FinTech americana de infraestrutura de pagamentos (payments-as-a-service) para plataformas de software.",
-          "Construí o pipeline em GitHub Actions/AWS que automatiza testes e deploys e reduzi o tempo de execução <b>de 1h para 28 min</b>.",
+          "Construí o pipeline em GitHub Actions/AWS que automatiza testes e deploys e reduzi o tempo de execução <b>de 1h para 28 min</b>.",
           "Responsável pela suíte Playwright de testes E2E e de integração do Checkout e do Partner Portal no CI/CD; criei 5 agentes de IA para testes.",
           "Trabalho 100% em inglês com time nos Estados Unidos."
         ]
@@ -110,7 +110,7 @@
         "bullets": [
           "FinTech de Pix, TED, maquininhas e operações com USDT.",
           "Migrei a plataforma do Lovable para servidores próprios e AWS Lambda com outros 2 engenheiros, <b>reduzindo custos de infraestrutura em 93%</b>.",
-          "Reduzi a confirmação de Pix <b>de 5s para 0,9s</b> ao adotar confirmação idempotente por webhook do provedor.",
+          "Reduzi a confirmação de Pix <b>de 5s para 0,9s</b> ao adotar confirmação idempotente por webhook do provedor.",
           "Participei do plantão de produção, diagnosticando e corrigindo incidentes de pagamento."
         ]
       },
@@ -141,7 +141,7 @@
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech de gestão financeira empresarial para PMEs, com fluxo de caixa, conciliação e relatórios.",
-          "Back-end serverless em .NET Core sobre AWS Lambda; <b>cold starts mitigados via warm-up scheduler</b>.",
+          "Back-end serverless em .NET Core sobre AWS Lambda; <b>cold starts mitigados via warm-⁠up scheduler</b>.",
           "Refactor de queries SQL com index analysis e fix de N+1; ganho de performance em dashboards críticos."
         ]
       }
@@ -241,7 +241,7 @@
       "caption": "A 4012 com o motor ligado antes da hora de sair."
     },
     "yard": {
-      "alt": "Pátio de manobra visto de cima, com vagões de muitas cores, cada cor com a sua sigla e a sua via. Um vagão azul, com um manobrista no estribo, desce e para na via dos azuis.",
+      "alt": "Pátio de manobra visto de cima, com vagões de muitas cores, cada cor com a sua sigla e a sua via. Um vagão azul, com um manobrista no estribo, chega rolando e para na via dos azuis.",
       "caption": "Cada cor é de uma empresa, e nenhuma entra na via da outra."
     },
     "turntable": {
@@ -266,7 +266,7 @@
     },
     "gate": {
       "alt": "À noite, um caminhão graneleiro chega à portaria de um terminal. A placa aparece no painel, a cancela sobe e ele entra sem parar.",
-      "caption": "Cena feita em Blender. A placa no painel é a mesma da tela do sistema, logo abaixo."
+      "caption": "Cena feita em Blender. A placa no painel é a do caminhão que o sistema abre em 3D, logo abaixo."
     },
     "arch": {
       "alt": "Um arco de pedra em obra, apoiado em uma forma de madeira. A última pedra desce no topo presa a uma pinça, a forma baixa e o arco fica de pé sozinho.",

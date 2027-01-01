@@ -83,7 +83,7 @@
       },
       "cimbre": {
         "tagline": "Conversational credit assistant for a fictional bank, with accounts in Brazil and the United States. The language model helps read the message, but code makes the credit decision and the customer confirms it. Every answer shows how it was made, and a person can review it. In English and Portuguese, with one-click demo customers; the first answer can take about 35 seconds.",
-        "metric": "6600+ back-end tests · 98% coverage",
+        "metric": "6600+ back-end tests · 98% coverage",
         "film": "Silent video of Cimbre in use, with fictional data: the customer asks the AI to ignore the rules, gets a refusal with the reason, confirms an increase within the allowed limit and asks for the euro rate."
       }
     }
@@ -98,7 +98,7 @@
         "period": "May/2026 — present",
         "bullets": [
           "US payments-infrastructure fintech (payments-as-a-service) for software platforms.",
-          "Built the GitHub Actions/AWS pipeline that automates testing and deploys, and cut its run time <b>from 1h to 28 min</b>.",
+          "Built the GitHub Actions/AWS pipeline that automates testing and deploys, and cut its run time <b>from 1h to 28 min</b>.",
           "Own the Playwright E2E and integration suite for Checkout and Partner Portal in CI/CD; built 5 AI agents for testing.",
           "Working 100% in English with a US-based team."
         ]
@@ -110,7 +110,7 @@
         "bullets": [
           "Fintech for Pix (Brazil's instant payments), wire transfers, POS terminals and USDT.",
           "Moved the platform from Lovable to own servers and AWS Lambda with 2 other engineers, <b>cutting infrastructure costs by 93%</b>.",
-          "Cut Pix confirmation <b>from 5s to 0.9s</b> by moving to idempotent provider-webhook confirmation.",
+          "Cut Pix confirmation <b>from 5s to 0.9s</b> by moving to idempotent provider-webhook confirmation.",
           "Took part in the on-call rotation, diagnosing and fixing production payment incidents."
         ]
       },
@@ -141,7 +141,7 @@
         "period": "Jun/2024 — Jan/2025",
         "bullets": [
           "FinTech for SMB financial management, with cash flow, reconciliation and reporting.",
-          "Serverless back-end in .NET Core on AWS Lambda; <b>cold starts mitigated via warm-up scheduler</b>.",
+          "Serverless back-end in .NET Core on AWS Lambda; <b>cold starts mitigated via warm-⁠up scheduler</b>.",
           "SQL query refactoring with index analysis and N+1 fixes; performance gains on critical dashboards."
         ]
       }
@@ -178,7 +178,7 @@
         "evidence": "For the team, that reduces rework, regressions and hidden issues that blow up weeks later."
       },
       "business": {
-        "scenario": "Weighs the technical trade-off against the business cost.",
+        "scenario": "Weighs the technical trade-⁠off against the business cost.",
         "quote": "I've made technical decisions where the more elegant choice lost to the one that actually served the customer at that moment. Dealing directly with end customers, roadmap and commercial impact built the habit of measuring each decision by what it delivers to the business.",
         "evidence": "For the team, that means features more aligned with real impact and less effort spent on solutions that don't convert into outcome."
       },
@@ -241,7 +241,7 @@
       "caption": "The 4012 with its engine running before it is time to leave."
     },
     "yard": {
-      "alt": "A rail yard seen from above, with wagons of many colors, each color with its own initials and its own track. A blue wagon, with a shunter on its step, rolls down and stops on the track of the blue ones.",
+      "alt": "A rail yard seen from above, with wagons of many colors, each color with its own initials and its own track. A blue wagon, with a shunter on its step, rolls in and stops on the track of the blue ones.",
       "caption": "Each color belongs to one company, and none of them enters another's track."
     },
     "turntable": {
@@ -253,7 +253,7 @@
       "caption": "A hydraulic buffer at the end of the track. The second try comes more slowly."
     },
     "clock": {
-      "alt": "A station platform at night, with a passenger train standing with its windows lit. The minute of the clock turns while a locomotive arrives with its headlights on.",
+      "alt": "A station platform at night, with a passenger train standing with its windows lit. The clock's minute hand moves as a locomotive arrives with its headlights on.",
       "caption": "The platform at night, with the train arriving."
     },
     "track": {
@@ -266,7 +266,7 @@
     },
     "gate": {
       "alt": "At night, a grain truck arrives at the gate of a terminal. Its plate appears on the panel, the barrier rises and it drives in without stopping.",
-      "caption": "Scene made in Blender. The plate on the panel is the one on the screen of the system, right below."
+      "caption": "Scene made in Blender. The license plate on the sign belongs to the truck that the system opens in 3D, right below."
     },
     "arch": {
       "alt": "A stone arch under construction, resting on a timber frame. The last stone comes down at the top held by tongs, the frame lowers and the arch stands on its own.",

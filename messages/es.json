@@ -83,7 +83,7 @@
       },
       "cimbre": {
         "tagline": "Asistente de crédito conversacional de un banco ficticio, con cuentas en Brasil y Estados Unidos. El modelo de lenguaje ayuda a leer el mensaje, pero quien decide el crédito es el código, con la confirmación del cliente. Cada respuesta muestra cómo se decidió, y una persona puede revisarla. La interfaz está en portugués e inglés.",
-        "metric": "6600+ pruebas en el back-end · 98% de cobertura",
+        "metric": "6600+ pruebas en el back-end · 98% de cobertura",
         "film": "Video sin sonido de Cimbre en uso, con datos ficticios: el cliente le pide a la IA que ignore las reglas, recibe un rechazo con el motivo, confirma un aumento dentro del límite permitido y pregunta la cotización del euro."
       }
     }
@@ -98,7 +98,7 @@
         "period": "May/2026 — actualidad",
         "bullets": [
           "FinTech estadounidense de infraestructura de pagos (payments-as-a-service) para plataformas de software.",
-          "Construí el pipeline en GitHub Actions/AWS que automatiza pruebas y deploys, y reduje su tiempo de ejecución <b>de 1h a 28 min</b>.",
+          "Construí el pipeline en GitHub Actions/AWS que automatiza pruebas y deploys, y reduje su tiempo de ejecución <b>de 1h a 28 min</b>.",
           "Responsable de la suite Playwright de pruebas E2E y de integración de Checkout y Partner Portal en CI/CD; creé 5 agentes de IA para pruebas.",
           "Trabajo 100% en inglés con equipo en Estados Unidos."
         ]
@@ -110,7 +110,7 @@
         "bullets": [
           "FinTech de Pix (pagos instantáneos de Brasil), transferencias bancarias, terminales de pago y USDT.",
           "Migré la plataforma de Lovable a servidores propios y AWS Lambda con otros 2 ingenieros, <b>reduciendo costos de infraestructura un 93%</b>.",
-          "Reduje la confirmación de Pix <b>de 5s a 0,9s</b> al adoptar confirmación idempotente por webhook del proveedor.",
+          "Reduje la confirmación de Pix <b>de 5s a 0,9s</b> al adoptar confirmación idempotente por webhook del proveedor.",
           "Participé en las guardias de producción, diagnosticando y corrigiendo incidentes de pagos."
         ]
       },
@@ -141,7 +141,7 @@
         "period": "Jun/2024 — Ene/2025",
         "bullets": [
           "FinTech de gestión financiera empresarial para PyMEs, con flujo de caja, conciliación e informes.",
-          "Back-end serverless en .NET Core sobre AWS Lambda; <b>cold starts mitigados con warm-up scheduler</b>.",
+          "Back-end serverless en .NET Core sobre AWS Lambda; <b>cold starts mitigados con warm-⁠up scheduler</b>.",
           "Refactor de consultas SQL con análisis de índices y corrección de N+1; ganancia de performance en dashboards críticos."
         ]
       }
@@ -241,7 +241,7 @@
       "caption": "La 4012 con el motor encendido antes de la hora de salir."
     },
     "yard": {
-      "alt": "Patio de maniobras visto desde arriba, con vagones de muchos colores, cada color con su sigla y su vía. Un vagón azul, con un maniobrista en el estribo, baja y se detiene en la vía de los azules.",
+      "alt": "Patio de maniobras visto desde arriba, con vagones de muchos colores, cada color con su sigla y su vía. Un vagón azul, con un maniobrista en el estribo, llega rodando y se detiene en la vía de los azules.",
       "caption": "Cada color es de una empresa, y ninguna entra en la vía de la otra."
     },
     "turntable": {
@@ -266,11 +266,11 @@
     },
     "gate": {
       "alt": "De noche, un camión granelero llega a la entrada de una terminal. La placa aparece en el panel, la barrera sube y el camión entra sin parar.",
-      "caption": "Escena hecha en Blender. La placa del panel es la misma de la pantalla del sistema, justo abajo."
+      "caption": "Escena hecha en Blender. La placa del panel es la del camión que el sistema abre en 3D, justo abajo."
     },
     "arch": {
-      "alt": "Un arco de piedra en obra, apoyado en un armazón de madera. La última piedra baja en lo alto sujeta por una tenaza, el armazón desciende y el arco queda en pie solo.",
-      "caption": "Cimbre es la cimbra: el armazón de madera que sostiene el arco hasta que queda en pie solo."
+      "alt": "Un arco de piedra en obra, apoyado en un armazón de madera. Una tenaza baja la última piedra hasta la cima del arco, el armazón desciende y el arco queda en pie solo.",
+      "caption": "En portugués, cimbre es la cimbra: el armazón de madera que sostiene el arco hasta que queda en pie solo."
     },
     "levers": {
       "alt": "Cabina de señales de noche. Se accionan siete palancas en secuencia, y encima se encienden siete aparatos con placas en portugués de contratos, revisión, leyes, plazos, dudas, investigación y borradores, junto a un libro abierto.",

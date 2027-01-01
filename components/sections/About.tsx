@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Plate from "@/components/ui/Plate";
 import CTAButton from "@/components/ui/CTAButton";
-import { profile, stats } from "@/lib/data";
+import type { AppLocale } from "@/i18n/routing";
+import { getEnglishCertHref, stats } from "@/lib/data";
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -17,6 +18,7 @@ const Detail = ({ children }: { children: ReactNode }) => <span className="block
 
 export default async function About() {
   const t = await getTranslations("about");
+  const locale = (await getLocale()) as AppLocale;
 
   return (
     <section className="relative overflow-hidden pt-20 md:pt-40">
@@ -61,7 +63,7 @@ export default async function About() {
             </Fact>
             <Fact label={t("fichaIdiomas")}>
               {t("valueIdiomas")}
-              <CTAButton href={profile.englishCertHref} variant="link" external className="!flex -mb-2.5 -mt-1.5 w-fit">
+              <CTAButton href={getEnglishCertHref(locale)} variant="link" external className="!flex -mb-2.5 -mt-1.5 w-fit">
                 {t("valueIdiomasCert")}
               </CTAButton>
             </Fact>

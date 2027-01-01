@@ -78,6 +78,7 @@ export default function ExperienceItem({ entry, company, role, period, bullets }
           sizes={layout === "wide" ? "(max-width: 1280px) 100vw, 1180px" : "100vw"}
           reach={layout === "bleed" ? "screen" : undefined}
           frame="aspect-[4/3] sm:aspect-[var(--shape)]"
+          className={cn(plate === "warmup" && "max-sm:[&_img]:object-[38%_50%] max-sm:[&_video]:object-[38%_50%]")}
         />
       </div>
       <div className="column mt-7 md:mt-10">{rest}</div>

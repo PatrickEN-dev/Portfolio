@@ -16,7 +16,7 @@ export default async function Hero() {
 
   return (
     <section className="relative grid min-h-[100svh] [container-type:inline-size] md:min-h-screen md:grid-cols-[1.06fr_1fr]">
-      <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-9 md:order-1 md:py-24 md:pl-[max(3rem,calc(50cqw-37rem))] md:pr-10">
+      <div className="order-2 flex flex-col justify-center px-6 pb-14 pt-9 md:order-1 md:py-14 md:pl-[max(3rem,calc(50cqw-37rem))] md:pr-10">
         <div className="flex flex-wrap items-center justify-between text-body-lg leading-snug">
           <p className="font-semibold">{profile.shortName}</p>
           <div className="-my-3 -mr-3 flex items-center">
@@ -26,7 +26,7 @@ export default async function Hero() {
           <p className="basis-full text-ink-muted">{t("eyebrow")}</p>
         </div>
 
-        <h1 className="mt-7 font-display text-[clamp(3.1rem,7.1vw,7.25rem)] font-extrabold leading-[0.9] tracking-[-0.012em] md:mt-9">
+        <h1 className="mt-7 font-display text-[clamp(3.1rem,7.1vw,7.25rem)] md:text-[clamp(3.1rem,min(7.1vw,11vh),7.25rem)] font-extrabold leading-[0.9] tracking-[-0.012em] md:mt-9">
           {[t("h1Line1"), t("h1Line2"), t("h1Line3"), t("h1Line4")].join(" ")}
         </h1>
 

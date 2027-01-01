@@ -95,6 +95,7 @@ This order was finalized after user feedback — do not reorder without asking.
 - All visible strings live in `messages/{pt,en,es}.json`. **Never hard-code copy in components** — fetch via `getTranslations()` (RSC) or `useTranslations()` (client).
 - `lib/data.ts` only holds **non-translatable identifiers**: slugs, hrefs, image paths, stack lists, years, status keys. Display strings come from i18n via `msgKey` / `statusKey` lookups.
 - When adding a new translation key, update **all three** locale files at the same key path.
+- The numbers that have to be read at once (`<b>de 1h para 28 min</b>`) use no-break spaces, and a word with a hyphen in large type has a word joiner (U+2060) after it. Keep them when editing the copy.
 
 ## Conventions
 

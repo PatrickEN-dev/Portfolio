@@ -13,7 +13,6 @@ export const profile = {
   yearsExperience: 5,
   portrait: "/me/portrait.jpg",
   headshot: "/me/headshot.jpg",
-  englishCertHref: "https://cert.efset.org/pt/VJSXFm",
 } as const;
 
 export const contacts: readonly ContactMeta[] = [
@@ -147,3 +146,5 @@ const CV_PATH: Record<AppLocale, string> = {
 export function getCvHref(locale: AppLocale): string {
   return CV_PATH[locale];
 }
+
+export const getEnglishCertHref = (locale: AppLocale) => `https://cert.efset.org/${locale}/VJSXFm`;

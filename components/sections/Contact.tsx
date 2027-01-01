@@ -4,6 +4,19 @@ import Plate from "@/components/ui/Plate";
 import { getContacts, getCvHref } from "@/lib/data";
 import type { AppLocale } from "@/i18n/routing";
 
+/** On a narrow phone the address breaks after the @, never inside a word. */
+function Breakable({ children }: { children: string }) {
+  const [before, after] = children.split("@");
+  return after ? (
+    <span>
+      {before}@<wbr />
+      {after}
+    </span>
+  ) : (
+    children
+  );
+}
+
 export default async function Contact() {
   const t = await getTranslations("contact");
   const tUi = await getTranslations("ui");
@@ -11,7 +24,8 @@ export default async function Contact() {
   const contacts = getContacts(locale);
 
   return (
-    <section className="cv-auto night relative [--tall:900px] md:[--tall:800px]">
+    // One pixel over the wagon: the seam falls on a fraction of a pixel and the page would show through it.
+    <section className="cv-auto night relative -mt-px [--tall:900px] md:[--tall:calc(max(44rem,46vw)_+_92px)]">
       <div className="relative overflow-hidden">
         {/* Taller than the section, so that the lights of the village stay below the contacts. */}
         <Plate
@@ -29,7 +43,7 @@ export default async function Contact() {
 
           <dl className="mt-8 max-w-[36rem] md:mt-5">
             {contacts.map(({ key, href, value }) => (
-              <div key={key} className="grid grid-cols-[5.25rem_1fr] items-baseline gap-x-3 sm:grid-cols-[6.5rem_1fr] sm:gap-x-5">
+              <div key={key} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-x-2 sm:grid-cols-[6.5rem_1fr] sm:gap-x-5">
                 <dt className="text-ink/90">{t(`labels.${key}`)}</dt>
                 <dd className="min-w-0">
                   <a
@@ -38,7 +52,7 @@ export default async function Contact() {
                     rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="touch-target inline-flex items-center text-[1.02rem] [overflow-wrap:anywhere] font-semibold sm:text-body-lg underline decoration-ink/35 decoration-2 underline-offset-[0.35em] transition-[color,text-decoration-color] duration-200 hover:text-sun hover:decoration-sun"
                   >
-                    {value}
+                    <Breakable>{value}</Breakable>
                   </a>
                 </dd>
               </div>

@@ -67,7 +67,7 @@ export default function Film({ film, labels, loop = true, smallWidth = 960, clas
     // Ready before the visitor asks, because some browsers only play inside the tap. Nothing is downloaded until then.
     // The wait is for who jumps across the page, which brings every scene near for an instant.
     const stay = setTimeout(() => {
-      const isSmall = window.matchMedia("(max-width: 767px)").matches || element.clientWidth * window.devicePixelRatio <= smallWidth;
+      const isSmall = window.matchMedia("(max-width: 767px), (max-height: 500px) and (pointer: coarse)").matches || element.clientWidth * window.devicePixelRatio <= smallWidth;
       setSize((chosen) => chosen ?? (isSmall ? "small" : "full"));
     }, 300);
     return () => clearTimeout(stay);

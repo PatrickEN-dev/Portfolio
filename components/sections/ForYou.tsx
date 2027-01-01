@@ -6,7 +6,7 @@ export default async function ForYou() {
   const t = await getTranslations("forYou");
 
   return (
-    <section className="wagon cv-auto relative [--tall:1950px] md:[--tall:1550px] lg:[--tall:1660px] xl:[--tall:1830px] pt-20 md:pt-32">
+    <section className="wagon cv-auto relative [--tall:1950px] md:[--tall:1550px] lg:[--tall:1660px] xl:[--tall:calc(1572px_+_min(17.97vw,30rem))] pt-20 md:pt-32">
       <div className="column grid gap-x-8 gap-y-14 lg:grid-cols-12">
         <header className="lg:sticky lg:top-20 lg:col-span-5 lg:self-start">
           <h2 className="font-display text-display-lg lg:text-[clamp(3.2rem,5vw,4.7rem)] lg:leading-[0.95]">{t("title")}</h2>
