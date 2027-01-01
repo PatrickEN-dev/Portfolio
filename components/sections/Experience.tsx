@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import SectionFigure from "@/components/ui/SectionFigure";
 import ExperienceItem from "@/components/sections/experience/ExperienceItem";
 import { experience } from "@/lib/data";
 
@@ -28,6 +29,7 @@ export default async function Experience() {
               period={t(`items.${e.key}.period`)}
               bullets={t.raw(`items.${e.key}.bullets`) as string[]}
               currentBadge={t("currentBadge")}
+              figure={<SectionFigure name={e.key} />}
             />
           ))}
         </ol>

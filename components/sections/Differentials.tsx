@@ -10,6 +10,7 @@ import type { ComponentType, SVGProps } from "react";
 import { differentialKeys } from "@/lib/data";
 import type { DifferentialKey } from "@/lib/types";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import SectionFigure from "@/components/ui/SectionFigure";
 import DifferentialCard from "@/components/sections/differentials/DifferentialCard";
 import DifferentialPhotoCard from "@/components/sections/differentials/DifferentialPhotoCard";
 
@@ -51,6 +52,7 @@ export default async function Differentials() {
                 summary={t(`items.${key}.summary`)}
                 body={t(`items.${key}.body`)}
                 icon={<Icon className={ICON_CLASS} strokeWidth={1.4} aria-hidden />}
+                figure={<SectionFigure name={key} />}
               />
             );
           })}

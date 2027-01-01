@@ -78,8 +78,8 @@ function loadScenesNear(section: HTMLElement, stage: Omit<Parameters<OpenStage>[
   let close: (() => void) | undefined;
   let left = false;
   const near = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry?.isIntersecting) return;
+    (entries) => {
+      if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
       near.disconnect();
       import("@/lib/scenes/stage").then(({ openStage }) => {
         if (!left) close = openStage({ section, ...stage });

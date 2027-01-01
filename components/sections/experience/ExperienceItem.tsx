@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getTechIcon } from "@/lib/tech-icons";
@@ -13,6 +14,7 @@ type Props = {
   period: string;
   bullets: string[];
   currentBadge: string;
+  figure: ReactNode;
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -42,6 +44,7 @@ export default function ExperienceItem({
   period,
   bullets,
   currentBadge,
+  figure,
 }: Props) {
   const reversed = index % 2 === 1;
 
@@ -149,6 +152,15 @@ export default function ExperienceItem({
             );
           })}
         </div>
+      </div>
+
+      <div
+        className={cn(
+          "-mr-6 mt-5 md:absolute md:top-1/2 md:m-0 md:w-[min(600px,calc(50vw-44px))] md:-translate-y-[46%] no-3d:hidden",
+          reversed ? "md:right-[calc(50%+22px)]" : "md:left-[calc(50%+22px)]"
+        )}
+      >
+        {figure}
       </div>
     </m.li>
   );

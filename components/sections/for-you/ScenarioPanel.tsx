@@ -9,6 +9,7 @@ type Props = {
   quote: string;
   evidence: string;
   icon: ReactNode;
+  figure: ReactNode;
   isLast?: boolean;
 };
 
@@ -20,6 +21,7 @@ export default function ScenarioPanel({
   quote,
   evidence,
   icon,
+  figure,
   isLast = false,
 }: Props) {
   const reduced = useReducedMotion();
@@ -72,6 +74,7 @@ export default function ScenarioPanel({
         <h3 className="font-display italic text-display-sm md:text-display-md leading-[1.05] tracking-tighter2 text-ink max-w-md">
           {scenario}
         </h3>
+        <div className="absolute -right-1.5 -top-10 w-[min(230px,56%)] md:-top-[34px] md:w-[min(300px,66%)]">{figure}</div>
       </div>
 
       <div className="flex flex-col gap-6 md:gap-8 md:pt-[clamp(1rem,2vw,3rem)]">

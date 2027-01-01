@@ -1,6 +1,6 @@
 # Patrick Almeida — Portfolio
 
-Site pessoal de **Patrick de Almeida Engela** — Full Stack Developer, 4+ anos em FinTechs reguladas e SaaS próprios em produção. Baseado em Botucatu-SP, modelo PJ/CLT remoto.
+Site pessoal de **Patrick de Almeida Engela** — Full Stack Developer, 5 anos em FinTechs reguladas e SaaS próprios em produção. Baseado em Botucatu-SP, modelo PJ/CLT remoto.
 
 O repositório é tratado como demonstração técnica: arquitetura, tipagem, performance e i18n produção-ready.
 
@@ -38,10 +38,11 @@ O repositório é tratado como demonstração técnica: arquitetura, tipagem, pe
   - **`BackToTop` via IntersectionObserver** com sentinela em `top:90vh` em vez de listener de scroll — zero trabalho durante scroll.
   - **`transition-[transform,color,...]`** com propriedades específicas em vez de `transition-all` (paint cost menor).
   - **3D próprio em WebGL2 na seção de projetos**, sem biblioteca: um único canvas, carregado só quando a seção se aproxima e parado fora da tela ou em aba oculta.
+  - **Figuras 3D ao lado dos textos**, no mesmo espírito: um contexto WebGL2 oculto desenha as 17 e copia cada uma para o seu lugar na página. Só o que está na tela é desenhado, e o laço dorme quando nenhuma imagem muda. Sem placa de vídeo, o espaço delas se fecha.
   - **Vídeos dos projetos** carregam só perto da tela, com uma versão menor para celular.
   - **`next/image` em toda imagem**, com `quality` calibrada por uso (Hero 85 + `fetchPriority="high"`, projetos 80 lazy, headshot 80 lazy).
 - **Áreas temáticas.** Cada projeto tem cor e cena 3D próprias. Só o fundo desliza de uma cor para a outra; os tokens de texto trocam em um único quadro, para o texto nunca sumir no meio da passagem.
-- **Acessibilidade.** Contraste WCAG AA em todas as áreas, nos dois temas. `prefers-reduced-motion` respeitado em Lenis, RevealText, SlideIn, ScenarioPanel, BackToTop, vídeos e cenas 3D. Touch targets ≥ 44px em mobile. Safe-areas iOS via `env(safe-area-inset-*)`. `aria-label` em todo chrome flutuante.
+- **Acessibilidade.** Contraste WCAG AA em todas as áreas, nos dois temas. `prefers-reduced-motion` respeitado em Lenis, RevealText, SlideIn, ScenarioPanel, BackToTop, vídeos, cenas e figuras 3D, com um botão que pausa tudo o que se move. Touch targets ≥ 44px em mobile. Safe-areas iOS via `env(safe-area-inset-*)`. `aria-label` em todo chrome flutuante.
 - **Responsividade.** Mobile-first com display type fluido via `clamp()`. Hero stacka em `<md` (portrait acima, conteúdo abaixo). Chrome flutuante (ThemeToggle, LocaleSwitcher, ScrollProgress) com z-index estável em ambos os tamanhos.
 
 ## Estrutura
@@ -51,7 +52,7 @@ app/[locale]/         layout (fonts, providers, metadata) + page (composição)
 components/
   sections/           Hero · About · Projects · Experience · Differentials · Skills · ForYou · Contact
   ui/                 CTAButton, IconCircleButton, SectionEyebrow, RevealText, SlideIn,
-                      ScrollProgress, ThemeToggle, LocaleSwitcher, BackToTop
+                      ScrollProgress, ThemeToggle, LocaleSwitcher, BackToTop, SectionFigure
   providers/          LenisProvider, ThemeProvider
 lib/
   data.ts             perfil, contatos, stats, experiências, projetos (sem copy)
@@ -59,6 +60,7 @@ lib/
   tech-icons.tsx      tech → ícone + cor da marca
   ui-classes.ts       cardClasses(), monoLabelClasses()
   scenes/             3D dos projetos: motor WebGL2, loop e uma cena por projeto
+  figures/            3D ao lado dos textos: peças, palavras impressas, motor e uma figura por arquivo
   utils.ts            cn() = clsx + tailwind-merge
 i18n/                 routing, navigation, request (next-intl)
 messages/             pt.json (fonte) · en.json · es.json
@@ -77,7 +79,7 @@ npm run dev          # http://localhost:3000 (pt em /, en em /en, es em /es)
 npm run build
 npm run typecheck    # tsc --noEmit
 npm run lint
-npm test             # conteúdo: traduções, dados, arquivos e links
+npm test             # conteúdo: traduções, dados, arquivos, links, cenas e figuras 3D
 npm run build && npx playwright install chromium && npm run test:e2e   # navegador, nos 3 idiomas
 ```
 
@@ -85,8 +87,8 @@ npm run build && npx playwright install chromium && npm run test:e2e   # navegad
 
 O site é quase todo conteúdo, então os testes protegem o que um visitante perceberia:
 
-- **Conteúdo (Vitest):** os três idiomas têm as mesmas chaves, números e datas; tudo que `lib/data.ts` referencia existe; nenhum link aponta para repositório privado; cada projeto tem as cores da sua área nos dois temas e uma cena 3D que se mantém íntegra no celular e no computador.
-- **Navegador (Playwright, desktop e celular):** cada idioma abre sem erro no console, o CV baixa, os cards mostram só os links que têm, os vídeos tocam e param no botão, cada projeto traz a cor da sua área e a imagem de compartilhamento é gerada.
+- **Conteúdo (Vitest):** os três idiomas têm as mesmas chaves, números e datas; tudo que `lib/data.ts` referencia existe; nenhum link aponta para repositório privado; cada projeto tem as cores da sua área nos dois temas e uma cena 3D que se mantém íntegra no celular e no computador; cada experiência, diferencial e cenário tem a sua figura 3D.
+- **Navegador (Playwright, desktop e celular):** cada idioma abre sem erro no console, o CV baixa, os cards mostram só os links que têm, os vídeos tocam e param no botão, cada projeto traz a cor da sua área, as figuras 3D se movem, pausam e somem sem placa de vídeo, e a imagem de compartilhamento é gerada.
 
 O CI roda lint, tipos, testes e build em todo pull request.
 

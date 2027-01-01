@@ -4,6 +4,7 @@ import { Zap, ShieldCheck, Scale, Compass } from "lucide-react";
 import { forYouKeys } from "@/lib/data";
 import type { ForYouKey } from "@/lib/types";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import SectionFigure from "@/components/ui/SectionFigure";
 import ScenarioPanel from "@/components/sections/for-you/ScenarioPanel";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
@@ -50,6 +51,7 @@ export default async function ForYou() {
                     aria-hidden
                   />
                 }
+                figure={<SectionFigure name={key} />}
                 isLast={i === forYouKeys.length - 1}
               />
             );

@@ -4,7 +4,7 @@ Guidance for Claude Code working on Patrick Almeida's portfolio.
 
 ## What this is
 
-Single-page, scroll-driven personal portfolio for **Patrick de Almeida Engela** (Full Stack Dev, 4+ yrs, FinTechs + SaaS + AI, Botucatu-SP). The site exists to attract PJ/CLT recruiters in Brazil and signal senior-level work.
+Single-page, scroll-driven personal portfolio for **Patrick de Almeida Engela** (Full Stack Dev, 5 yrs, FinTechs + SaaS + AI, Botucatu-SP). The site exists to attract PJ/CLT recruiters in Brazil and signal senior-level work.
 
 Tone is **CV-style professional Brazilian Portuguese** — recruiter-friendly, action verbs, quantified results. Reject dry/casual one-liners and LinkedIn clichés ("apaixonado por código", "movido a café", etc).
 
@@ -60,7 +60,7 @@ components/
     for-you/          # ScenarioPanel
   ui/                 # CTAButton, IconCircleButton, SectionEyebrow, RevealText,
                       # SlideIn, ScrollProgress, ThemeToggle, LocaleSwitcher,
-                      # BackToTop
+                      # BackToTop, SectionFigure, FigureCanvas, FiguresPause
   providers/          # LenisProvider, ThemeProvider
 lib/
   data.ts             # profile, contacts, stats, experience, projects, forYouKeys (no copy)
@@ -68,7 +68,9 @@ lib/
   tech-icons.tsx      # name → icon + brand color mapping
   ui-classes.ts       # cardClasses(), monoLabelClasses()
   scenes/             # the 3D behind the projects: workshop (WebGL2), placing (solids), stage (loop), one file per project, catalog
-  motion.ts           # the visitor's one pause for films and scenes
+                      # gl (programs) and pace (slow machines) also serve the figures
+  figures/            # the 3D beside the texts: kit (pieces), sheet (printed words), studio (WebGL2), stage (loop), catalog, frames (sizes), one file per figure in drawings/
+  motion.ts           # the visitor's one pause for films, scenes and figures
   utils.ts            # cn() = clsx + tailwind-merge
 hooks/
   useMounted.ts
@@ -78,8 +80,8 @@ i18n/
   navigation.ts       # Link/redirect/usePathname/useRouter
   request.ts          # async messages loader
 tests/
-  unit/               # content, area and scene checks (vitest)
-  e2e/                # smoke, films and project areas (playwright)
+  unit/               # content, area, scene and figure checks (vitest)
+  e2e/                # smoke, films, project areas and figures (playwright)
 messages/             # pt.json (source of truth) + en.json + es.json
 middleware.ts         # next-intl middleware
 public/
@@ -127,7 +129,18 @@ This order was finalized after user feedback — do not reorder without asking.
 - **The section uses `overflow-clip`**, because `overflow-hidden` would break the sticky canvas.
 - **Films are silent, start alone on the screen and load only when near.** Under `prefers-reduced-motion`, data saver or a browser that refuses to play alone, they wait for the button. The button follows what the visitor wants, not whether the film is moving, and the button of any window pauses all films and scenes (WCAG 2.2.2, `lib/motion.ts`). `film: "localized"` in `lib/data.ts` means `/en` and `/es` get the `-en` files. Only fictional data may appear. The size limits are in `tests/unit/content.test.ts`.
 
+### Section figures
+- **Each figure tells what the text beside it says.** [SectionFigure](components/ui/SectionFigure.tsx) places it. Jobs, differentials and scenarios use their own key as the name; About has `resilience`, Skills `layers` and Contact `reply`. Nothing goes on the two photos (Hero and headshot).
+- **Its words live in the `figures` namespace** and repeat numbers of the text (28 min, 93%, 5s → 0.9s, 1000 companies): change both together, in the three locales. They are printed on the pieces, so look at the longest language, usually Spanish.
+- A new job, differential or scenario needs a file in `lib/figures/drawings/`, a size in `frames.ts`, a line in `catalog.ts` and its words. `tests/unit/figures.test.ts` checks that, and that no figure asks for a print it does not have.
+- **One hidden WebGL2 canvas draws them all** and copies each picture to the canvas of the page, because browsers limit the open contexts. A figure is a pure function of its seconds: it keeps no state. Nothing is drawn off the screen, and the loop sleeps when no picture changes.
+- **Large figures go on while they are seen; small ones (`playsOnce`) play once, one after another,** rest at `pose` and play again under the mouse. `pose` is also the still picture of `prefers-reduced-motion` and of slow machines, so the story must be complete there.
+- **Without WebGL2 or a graphics card (CI included) `<html data-figures="off">` closes their places** and the page looks as it did without them. Whatever makes room for a figure needs its `no-3d:` counterpart (variant in [tailwind.config.ts](tailwind.config.ts)).
+- **Big shaders compile aside** (`buildProgramAside`): waiting for them froze the page for 0.7 s when it opened.
+- [FiguresPause](components/ui/FiguresPause.tsx) shows while a figure is on the screen, and stops the films and the scenes too.
+
 ### Animation & scroll (performance-tuned, don't regress)
+- **An `IntersectionObserver` gets several notices at once on a busy page.** Read the last one (`entries.at(-1)`) or any of them (`entries.some`), never only the first: a figure that came near would never appear.
 - **Animations must respect `prefers-reduced-motion`** — use Framer's `useReducedMotion()` or check inside effects (see [LenisProvider](components/providers/LenisProvider.tsx#L8-L9)).
 - **Lenis config is fixed**: `lerp: 0.12` + `autoRaf: true` + `syncTouch: false`. Disabled when `prefers-reduced-motion: reduce` OR `pointer: coarse`. Don't switch to `duration` mode — heavier on Chrome.
 - **`ScrollProgress` uses `scrollYProgress` directly**. Do NOT add `useSpring` — Lenis already smooths the values and the spring duplicates work each frame. It renders only the active variant (mobile bar or desktop line) after mount via `matchMedia` — keep it that way.
@@ -145,8 +158,8 @@ npm run dev        # http://localhost:3000  (default locale at /, en at /en, es 
 npm run build
 npm run lint
 npm run typecheck  # tsc --noEmit
-npm test           # vitest: content parity across locales, data references, files, links, project areas and scenes
-npm run test:e2e   # playwright: smoke on 3 locales, films and areas (needs `npm run build` first)
+npm test           # vitest: content parity across locales, data references, files, links, project areas, scenes and figures
+npm run test:e2e   # playwright: smoke on 3 locales, films, areas and figures (needs `npm run build` first)
 ```
 
 `tests/unit/content.test.ts` fails when a locale misses a key, or quotes different numbers or dates. A new `repoHref` must be public and added to `PUBLIC_REPOS` there. CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs everything on pull requests.
@@ -158,7 +171,7 @@ Mobile-first, single breakpoint cascade: base → `sm:` (640) → `md:` (768) �
 - Fluid display type via `clamp()` (already baked into the `display-*` font-size tokens)
 - Section padding pattern: `px-6 md:px-12 py-20 md:py-32` (Experience gets `md:py-40`; Projects gets `pt-20 md:pt-40 pb-44 md:pb-72`, room for the last scene and the closing gradient)
 - Hero swaps to a single-column stack on `<md`, portrait first (`order-1`), content second (`order-2`)
-- The fixed UI chrome (ThemeToggle right-5, LocaleSwitcher right-20, ScrollProgress right edge) stays on both sizes — keep their z-index and don't overlap them
+- The fixed UI chrome (ThemeToggle right-5, LocaleSwitcher right-20, ScrollProgress right edge, FiguresPause bottom left, BackToTop bottom right) stays on both sizes — keep their z-index and don't overlap them
 - Touch targets: keep interactive elements ≥ 44 × 44 px on mobile
 - Respect iOS safe areas with `env(safe-area-inset-*)` when adding bottom-anchored UI
 

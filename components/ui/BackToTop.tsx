@@ -18,9 +18,7 @@ export default function BackToTop() {
     document.body.appendChild(sentinel);
 
     const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry) setVisible(!entry.isIntersecting);
-      },
+      (entries) => setVisible(entries.at(-1)?.isIntersecting === false),
       { threshold: 0 },
     );
     obs.observe(sentinel);
