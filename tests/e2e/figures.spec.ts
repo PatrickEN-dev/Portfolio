@@ -39,7 +39,7 @@ test("without a graphics card the page closes the places of the figures", async 
   for (const canvas of await page.locator("canvas[role=img]").all()) await expect(canvas).toBeHidden();
   await expect(pause(page)).toBeHidden();
 
-  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await page.getByRole("link", { name: "EN", exact: true }).click();
   await expect(page).toHaveURL(/\/en$/);
   await page.getByRole("img", { name: en.figures.layers.label, includeHidden: true }).scrollIntoViewIfNeeded({ timeout: 1000 }).catch(() => {});
   await expect(page.locator("html")).toHaveAttribute("data-figures", "off");
