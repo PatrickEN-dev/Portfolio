@@ -28,13 +28,13 @@ export default function ProjectMedia({ project, media, statusLabel, labels }: Pr
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-400/80" />
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-yellow-400/80" />
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500/80" />
-        <span className="ml-3 truncate font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft">
+        <span className="ml-2 sm:ml-3 truncate font-mono text-[0.75rem] uppercase tracking-wider text-ink-soft">
           {displayUrl}
         </span>
         <ProjectStatusBadge
           statusKey={project.statusKey}
           label={statusLabel}
-          className="ml-auto shrink-0 whitespace-nowrap shadow-none"
+          className="ml-auto shrink-0 whitespace-nowrap px-2 sm:px-3 shadow-none"
         />
       </div>
 

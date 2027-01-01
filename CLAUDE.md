@@ -134,10 +134,10 @@ This order was finalized after user feedback — do not reorder without asking.
 - **Its words live in the `figures` namespace** and repeat numbers of the text (28 min, 93%, 5s → 0.9s, 1000 companies): change both together, in the three locales. They are printed on the pieces, so look at the longest language, usually Spanish.
 - A new job needs a file in `lib/figures/drawings/`, a size in `frames.ts`, a line in `catalog.ts` and its words. `tests/unit/figures.test.ts` checks that, and that no figure asks for a print it does not have.
 - **One hidden WebGL2 canvas draws them all** and copies each picture to the canvas of the page, because browsers limit the open contexts. A figure is a pure function of its seconds: it keeps no state. Nothing is drawn off the screen, and the loop sleeps when no picture changes.
-- **A figure plays once and rests at `pose`,** so nothing moves beside a text that is being read. `pose` is also the still picture of `prefers-reduced-motion` and of slow machines, so the story must be complete there.
+- **A figure starts when a good part of it is on the screen, plays once and rests at `pose`,** so nothing moves beside a text that is being read. `pose` is also the still picture of `prefers-reduced-motion` and of slow machines, so the story must be complete there.
 - **Without WebGL2 or a graphics card (CI included) `<html data-figures="off">` closes their places** and the page looks as it did without them. Whatever makes room for a figure needs its `no-3d:` counterpart (variant in [tailwind.config.ts](tailwind.config.ts)).
 - **Big shaders compile aside** (`buildProgramAside`): waiting for them froze the page for 0.7 s when it opened.
-- [FiguresPause](components/ui/FiguresPause.tsx) shows while a figure moves, and stops the films and the scenes too. It is a circle so that it stays in the margin and off the text.
+- [FiguresPause](components/ui/FiguresPause.tsx) shows while a figure moves, and stops the films and the scenes too. It is a circle so that it fits in the 48 px margin and stays off the text from tablets up.
 
 ### Animation & scroll (performance-tuned, don't regress)
 - **An `IntersectionObserver` gets several notices at once on a busy page.** Read the last one (`entries.at(-1)`) or any of them (`entries.some`), never only the first: a figure that came near would never appear.

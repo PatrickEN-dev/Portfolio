@@ -8,8 +8,9 @@ import { createKit } from "./kit";
 import { printSheet, setTypeface, type Spot } from "./sheet";
 import { openStudio, type Wire } from "./studio";
 
-/** How much of a figure is on the screen when it starts. */
+/** How much of a figure is on the screen when it is drawn, and when its story starts: it is told once, so it has to be seen. */
 const ON_SCREEN = 0.12;
+const IN_SIGHT = 0.45;
 const LONGEST_FRAME_MS = 50;
 
 type Studio = NonNullable<Awaited<ReturnType<typeof openStudio>>>;
@@ -24,6 +25,7 @@ type Place = {
   height: number;
   seconds: number;
   isOnScreen: boolean;
+  hasStarted: boolean;
   props: Props | null;
   lastPicture: string;
 };
@@ -119,11 +121,13 @@ function openStage(opened: Studio) {
     for (const place of places) {
       if (!place.isOnScreen) continue;
       const { pose } = place.figure;
-      place.seconds = Math.min(place.seconds + step, pose);
+      if (place.hasStarted) place.seconds = Math.min(place.seconds + step, pose);
       if (draw(place, isStill ? pose : place.seconds)) isBusy = true;
     }
     // While the motion is paused the button stays, or there would be no way to go on.
-    const isTelling = places.some(({ isOnScreen, seconds, figure }) => isOnScreen && (isMotionPaused() || seconds < figure.pose));
+    const isTelling = places.some(
+      ({ isOnScreen, hasStarted, seconds, figure }) => isOnScreen && (isMotionPaused() || (hasStarted && seconds < figure.pose)),
+    );
     root.dataset.figures = isTelling && !isStill ? "moving" : "ready";
     if (isBusy) frame = requestAnimationFrame(tick);
     else last = 0;
@@ -143,10 +147,11 @@ function openStage(opened: Studio) {
         const isOnScreen = intersectionRatio >= ON_SCREEN;
         if (isOnScreen && !place.isOnScreen && isMotionPaused()) place.seconds = place.figure.pose;
         place.isOnScreen = isOnScreen;
+        place.hasStarted ||= intersectionRatio >= IN_SIGHT;
       }
       wake();
     },
-    { threshold: ON_SCREEN },
+    { threshold: [ON_SCREEN, IN_SIGHT] },
   );
 
   const resized = new ResizeObserver((entries) => {
@@ -167,7 +172,7 @@ function openStage(opened: Studio) {
     if (!pen) return () => {};
     const figure = catalog[name];
     const place: Place = {
-      canvas, pen, figure, copy, width: 0, height: 0, seconds: 0, isOnScreen: false, props: null, lastPicture: "",
+      canvas, pen, figure, copy, width: 0, height: 0, seconds: 0, isOnScreen: false, hasStarted: false, props: null, lastPicture: "",
     };
     places.push(place);
     resized.observe(canvas);

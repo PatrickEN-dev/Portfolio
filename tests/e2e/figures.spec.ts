@@ -64,6 +64,21 @@ test("a figure moves while it is on the screen, and its button stops it", async 
   await expect.poll(() => isMoving(page, "paytheory")).toBe(false);
 });
 
+test("a figure waits until a good part of it can be seen", async ({ page }) => {
+  await pretendGraphicsCard(page);
+  await page.goto("/");
+  const show = (part: number) =>
+    figure(page, "sttart").evaluate((canvas, shown) => {
+      const { top, height } = canvas.getBoundingClientRect();
+      window.scrollBy({ top: top - window.innerHeight + height * shown, behavior: "instant" });
+    }, part);
+  await show(0.25);
+  await expect.poll(() => drawings(page, "sttart")).toBeGreaterThan(0);
+  expect(await isMoving(page, "sttart")).toBe(false);
+  await show(0.8);
+  await expect.poll(() => isMoving(page, "sttart")).toBe(true);
+});
+
 test("a figure tells its story once, rests, and its button leaves", async ({ page }) => {
   await pretendGraphicsCard(page);
   await page.goto("/");
