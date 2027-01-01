@@ -38,7 +38,7 @@ O repositório é tratado como demonstração técnica: arquitetura, tipagem, pe
   - **`BackToTop` via IntersectionObserver** com sentinela em `top:90vh` em vez de listener de scroll — zero trabalho durante scroll.
   - **`transition-[transform,color,...]`** com propriedades específicas em vez de `transition-all` (paint cost menor).
   - **3D próprio em WebGL2 na seção de projetos**, sem biblioteca: um único canvas, carregado só quando a seção se aproxima e parado fora da tela ou em aba oculta.
-  - **Figuras 3D ao lado dos textos**, no mesmo espírito: um contexto WebGL2 oculto desenha as 6 (uma por experiência e a da stack) e copia cada uma para o seu lugar na página. Cada uma toca uma vez e para. Só o que está na tela é desenhado, e o laço dorme quando nenhuma imagem muda. Sem placa de vídeo, o espaço delas se fecha.
+  - **Figuras 3D ao lado dos textos**, no mesmo espírito: um contexto WebGL2 oculto desenha as 7 (uma por experiência, a da stack e a do contato) e copia cada uma para o seu lugar na página. Cada uma toca uma vez e para. Só o que está na tela é desenhado, e o laço dorme quando nenhuma imagem muda. Sem placa de vídeo, o espaço delas se fecha.
   - **Vídeos dos projetos** carregam só perto da tela, com uma versão menor para celular.
   - **`next/image` em toda imagem**, com `quality` calibrada por uso (Hero 85 + `fetchPriority="high"`, projetos 80 lazy, headshot 80 lazy).
 - **Áreas temáticas.** Cada projeto tem cor e cena 3D próprias. Só o fundo desliza de uma cor para a outra; os tokens de texto trocam em um único quadro, para o texto nunca sumir no meio da passagem.

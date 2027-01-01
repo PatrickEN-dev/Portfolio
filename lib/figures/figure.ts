@@ -31,6 +31,8 @@ export type Figure<Name extends FigureName = FigureName, Wires = unknown> = {
   pose: number;
   /** How far from the middle the lamp casts shadows. */
   reach: number;
+  /** Stands on a surface that is dark in both themes. */
+  isAlwaysDark?: boolean;
   prints?(copy: FigureCopy<Name>): Record<string, Print>;
   wires?(make: MakeWire): Wires;
   /** A pure function of time: it puts pieces and keeps nothing. */
